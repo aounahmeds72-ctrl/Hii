@@ -61,7 +61,6 @@ svg{width:20px;height:20px;display:block;flex:none;}
 .brand-mark{width:34px;height:34px;border-radius:11px;background:var(--accent);color:var(--accent-text);display:grid;place-items:center;font-weight:800;font-size:15px;letter-spacing:-.03em;transition:background-color .45s,color .45s;}
 .brand-name{font-weight:650;font-size:16px;letter-spacing:-.02em;}
 
-/* ===== Sync status dot ===== */
 .sync-dot{
   width:8px;height:8px;border-radius:50%;flex:none;
   margin-left:auto;background:var(--text-3);
@@ -412,6 +411,14 @@ const ICON = {
 };
 
 /* ============================================================
+   PRE-CONFIGURED SUPABASE DEFAULTS
+   ============================================================ */
+const DEFAULT_CLOUD = {
+  url: 'https://bcwmxxyzxigkaxmiwuzv.supabase.co',
+  anonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJjd214eHl6eGlna2F4bWl3dXp2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcyMzIxODcsImV4cCI6MjExMjgwODE4N30.oGc6rAiHwGNELjh0P4zaj3_xzqSmdMPiXHN3jtyHoEQ',
+};
+
+/* ============================================================
    FIELD META
    ============================================================ */
 const FIELD_META = {
@@ -633,7 +640,7 @@ async function deriveAndVerify(password) {
 async function unlockVault(password) { state.key = await deriveAndVerify(password); }
 
 /* ============================================================
-   GENERIC STORAGE
+   STORAGE
    ============================================================ */
 async function loadCollection(key) {
   const cfg = COLLECTIONS[key];
@@ -697,41 +704,74 @@ function updateSyncIndicator(status) {
     return;
   }
   dot.className = 'sync-dot visible ' + status;
-  const labels = { idle: 'Cloud sync: up to date', syncing: 'Syncing…', error: 'Sync error — tap Sync now' };
-  dot.title = labels[status] || '';
+  const labels = { idle: 'Cloud sync: up to date', syncing: 'Syncing…', error: 'Sync error — click Sync now' };
+  let title = labels[status] || '';
+  const pending = state.tombstones.length;
+  if (pending > 0) {
+    title += ` · ${pending} pending delete${pending === 1 ? '' : 's'}`;
+  }
+  dot.title = title;
 }
 
 /* ============================================================
    SUPABASE CLOUD SYNC
    ============================================================ */
 const SQL_SETUP = `-- Run once in Supabase → SQL Editor
+-- Full setup: tables, indexes, RLS, triggers, functions
 
-create table if not exists vault_meta (
-  id text primary key,
-  payload jsonb not null,
-  updated_at timestamptz default now()
+create extension if not exists "pgcrypto";
+
+create table if not exists public.vault_meta (
+  id          text        primary key,
+  payload     jsonb       not null,
+  created_at  timestamptz not null default now(),
+  updated_at  timestamptz not null default now(),
+  constraint vault_meta_id_len      check (char_length(id) between 1 and 200),
+  constraint vault_meta_payload_obj check (jsonb_typeof(payload) = 'object')
 );
 
-create table if not exists vault_items (
-  id uuid primary key,
-  vault_id text not null,
-  collection text not null,
-  created_at bigint,
-  updated_at bigint,
-  deleted boolean default false,
-  blob jsonb not null
+create table if not exists public.vault_items (
+  id           uuid        primary key,
+  vault_id     text        not null,
+  collection   text        not null,
+  created_at   bigint      not null default 0,
+  updated_at   bigint      not null default 0,
+  deleted      boolean     not null default false,
+  blob         jsonb       not null,
+  constraint vault_items_collection_chk check (collection in ('accounts','banks','phones','notes')),
+  constraint vault_items_blob_obj       check (jsonb_typeof(blob) = 'object')
 );
 
-create index if not exists vault_items_vault_idx on vault_items (vault_id);
+create index if not exists vault_items_vault_idx         on public.vault_items (vault_id);
+create index if not exists vault_items_vault_coll_idx    on public.vault_items (vault_id, collection);
+create index if not exists vault_items_vault_updated_idx on public.vault_items (vault_id, updated_at desc);
+create index if not exists vault_items_deleted_idx       on public.vault_items (deleted) where deleted = true;
 
-alter table vault_meta enable row level security;
-alter table vault_items enable row level security;
+alter table public.vault_meta  enable row level security;
+alter table public.vault_items enable row level security;
 
-drop policy if exists "vault_meta_all" on vault_meta;
-drop policy if exists "vault_items_all" on vault_items;
+drop policy if exists "vault_meta_all" on public.vault_meta;
+drop policy if exists "vault_items_all" on public.vault_items;
 
-create policy "vault_meta_all" on vault_meta for all using (true) with check (true);
-create policy "vault_items_all" on vault_items for all using (true) with check (true);`;
+create policy "vault_meta_all" on public.vault_meta  for all to anon, authenticated using (true) with check (true);
+create policy "vault_items_all" on public.vault_items for all to anon, authenticated using (true) with check (true);
+
+grant usage on schema public to anon, authenticated;
+grant select, insert, update, delete on public.vault_meta  to anon, authenticated;
+grant select, insert, update, delete on public.vault_items to anon, authenticated;
+
+create or replace function public.touch_vault_meta()
+returns trigger language plpgsql as $$
+begin
+  new.updated_at = now();
+  return new;
+end;
+$$;
+
+drop trigger if exists vault_meta_touch on public.vault_meta;
+create trigger vault_meta_touch
+  before update on public.vault_meta
+  for each row execute function public.touch_vault_meta();`;
 
 let sbClient = null;
 let sbConfigKey = '';
@@ -768,11 +808,19 @@ async function cloudPull() {
   const list = rows || [];
   if (!list.length) return { changed: 0, total: 0 };
 
+  // Build a set of IDs with pending local deletes — these MUST NOT be re-added
+  const tombstoneIds = new Set(state.tombstones.map(t => t.id));
+
   let changed = 0, processed = 0;
   for (const row of list) {
     const key = row.collection;
     if (!COLLECTIONS[key]) continue;
     processed++;
+
+    // FIX: skip incoming items that have a local tombstone — the tombstone
+    // will be pushed on the next step, permanently deleting it from cloud.
+    // This prevents the "deleted item comes back" bug.
+    if (tombstoneIds.has(row.id)) continue;
 
     if (row.deleted) {
       const local = state.collections[key].find(x => x.id === row.id);
@@ -833,6 +881,11 @@ async function cloudPush(force = false) {
   if (metaErr) throw metaErr;
 
   const rows = [];
+  // Push tombstones FIRST (deletes propagate immediately)
+  for (const t of state.tombstones) {
+    rows.push({ id: t.id, vault_id: cfg.vaultId, collection: t.collection, created_at: t.at, updated_at: t.at, deleted: true, blob: { iv: '', ct: '' } });
+  }
+  // Then items
   for (const key of ALL_STORES) {
     for (const item of state.collections[key]) {
       const cfgC = COLLECTIONS[key];
@@ -841,9 +894,6 @@ async function cloudPush(force = false) {
       const blob = await encryptObj(state.key, data);
       rows.push({ id: item.id, vault_id: cfg.vaultId, collection: key, created_at: item.createdAt, updated_at: item.updatedAt, deleted: false, blob });
     }
-  }
-  for (const t of state.tombstones) {
-    rows.push({ id: t.id, vault_id: cfg.vaultId, collection: t.collection, created_at: t.at, updated_at: t.at, deleted: true, blob: { iv: '', ct: '' } });
   }
 
   for (let i = 0; i < rows.length; i += 200) {
@@ -922,12 +972,10 @@ function startAutoSync() {
     }
   }, AUTO_SYNC_INTERVAL_MS);
 }
-
 function stopAutoSync() {
   if (autoSyncInterval) { clearInterval(autoSyncInterval); autoSyncInterval = null; }
   if (syncTimer) { clearTimeout(syncTimer); syncTimer = null; }
 }
-
 function triggerAutoSyncFromEvent() {
   if (!state.key || !cloudConfigured() || !state.cloud.autoSync) return;
   if (syncInProgress || hasOpenModal()) return;
@@ -1020,7 +1068,7 @@ function renderLockScreen(mode) {
         <button type="button" class="btn btn-primary btn-lg" data-act="cloud-restore">${ICON.cloud}<span>Restore vault from cloud</span></button>
         <div class="lock-divider"><span class="line"></span><span class="text">OR</span><span class="line"></span></div>
         <button type="button" class="btn btn-lg" data-act="setup-new">${ICON.plus}<span>Create a new vault</span></button>
-        <p class="lock-foot">${ICON.shield}<span>AES-256-GCM · PBKDF2 · Stored locally only</span></p>
+        <p class="lock-foot">${ICON.shield}<span>AES-256-GCM · PBKDF2 · Cloud sync enabled</span></p>
       </div>`;
     ls.querySelector('[data-act="setup-new"]').addEventListener('click', () => renderLockScreen('setup-form'));
     return;
@@ -1084,7 +1132,16 @@ function bindPasswordForm(container, isSetup) {
         await loadAllCollections();
         await loadTombstones();
         await loadCloudConfig();
+
+        // Auto-connect: if URL/anonKey are set but no vaultId, generate one
+        // so cloud sync starts working immediately
+        if (state.cloud.url && state.cloud.anonKey && !state.cloud.vaultId) {
+          const newVaultId = uid();
+          await saveCloudConfig({ ...state.cloud, vaultId: newVaultId, autoSync: true });
+        }
+
         showApp();
+        toast(cloudConfigured() ? 'Vault created · cloud sync enabled' : 'Vault created');
       } catch (err) {
         errEl.textContent = err.message || 'Could not create vault.';
         btn.disabled = false; btn.textContent = 'Create Vault';
@@ -1098,15 +1155,15 @@ function bindPasswordForm(container, isSetup) {
         await loadTombstones();
         await loadCloudConfig();
 
-        // Pull any cloud updates on unlock (if configured)
-        if (cloudConfigured()) {
+        // On unlock, if cloud is configured and local is empty, sync first
+        // so the user sees their data immediately
+        const totalLocal = ALL_STORES.reduce((s, k) => s + state.collections[k].length, 0);
+        if (cloudConfigured() && totalLocal === 0) {
+          btn.textContent = 'Syncing…';
           try {
-            const res = await cloudPull();
-            if (res.changed > 0) {
-              setTimeout(() => toast(`Pulled ${res.changed} item${res.changed === 1 ? '' : 's'} from cloud`), 500);
-            }
+            await cloudSync(true);
           } catch (err) {
-            console.warn('Initial cloud pull failed:', err);
+            console.warn('Initial sync failed:', err);
           }
         }
 
@@ -1507,7 +1564,7 @@ function confirmDeleteItem(key, id) {
   const modal = openModal(`
     <div class="modal confirm-modal">
       <h2 class="confirm-title">Delete this ${cfg.singular.toLowerCase()}?</h2>
-      <p class="confirm-text">“${esc(cfg.title(item))}” will be permanently removed from this device. This cannot be undone.</p>
+      <p class="confirm-text">“${esc(cfg.title(item))}” will be permanently removed from this device${cloudConfigured() ? ' and from the cloud backup' : ''}. This cannot be undone.</p>
       <div class="modal-actions">
         <button class="btn" data-act="close-modal">Cancel</button>
         <button class="btn btn-danger" id="confirmDeleteBtn">${ICON.trash}<span>Delete</span></button>
@@ -1515,12 +1572,17 @@ function confirmDeleteItem(key, id) {
     </div>`);
   modal.querySelector('#confirmDeleteBtn').addEventListener('click', async () => {
     const now = Date.now();
+    // 1. Delete locally
     await idbDel(cfg.store, id);
+    // 2. Store tombstone so sync knows to delete from cloud
     await idbPut('tombstones', { id, collection: key, at: now });
     state.tombstones.push({ id, collection: key, at: now });
+    // 3. Remove from in-memory state
     state.collections[key] = state.collections[key].filter(x => x.id !== id);
     state.revealed.delete(id);
-    closeAllModals(); render(); toast(cfg.singular + ' deleted'); maybeAutoSync();
+    // 4. Re-render and trigger sync
+    closeAllModals(); render(); toast(cfg.singular + ' deleted');
+    maybeAutoSync();
   });
 }
 
@@ -1548,6 +1610,8 @@ function openQuickAdd() {
    ============================================================ */
 function openCloudConfig() {
   const cfg = state.cloud || {};
+  const url = cfg.url || DEFAULT_CLOUD.url;
+  const anonKey = cfg.anonKey || DEFAULT_CLOUD.anonKey;
   const vaultId = cfg.vaultId || uid();
   const modal = openModal(`
     <div class="modal form-modal">
@@ -1555,11 +1619,11 @@ function openCloudConfig() {
       <form id="cloudForm" autocomplete="off">
         <div class="field">
           <label for="cf_url">Supabase URL</label>
-          <div class="input-wrap">${ICON.cloud}<input id="cf_url" type="url" placeholder="https://xxxxx.supabase.co" value="${esc(cfg.url || '')}"></div>
+          <div class="input-wrap">${ICON.cloud}<input id="cf_url" type="url" placeholder="https://xxxxx.supabase.co" value="${esc(url)}"></div>
         </div>
         <div class="field">
           <label for="cf_key">Anon public key</label>
-          <div class="input-wrap">${ICON.key}<input id="cf_key" type="text" placeholder="eyJhbGciOiJIUzI1NiIs…" value="${esc(cfg.anonKey || '')}" spellcheck="false"></div>
+          <div class="input-wrap">${ICON.key}<input id="cf_key" type="text" placeholder="eyJhbGciOiJIUzI1NiIs…" value="${esc(anonKey)}" spellcheck="false"></div>
         </div>
         <div class="field">
           <label for="cf_vault">Vault ID</label>
@@ -1584,17 +1648,17 @@ function openCloudConfig() {
   setTimeout(() => modal.querySelector('#cf_url').focus(), 160);
   form.addEventListener('submit', async (e) => {
     e.preventDefault(); errEl.textContent = '';
-    const url = modal.querySelector('#cf_url').value.trim();
-    const anonKey = modal.querySelector('#cf_key').value.trim();
-    const vaultId = modal.querySelector('#cf_vault').value.trim();
-    if (!url || !anonKey || !vaultId) { errEl.textContent = 'URL, anon key and vault ID are all required.'; return; }
-    if (!/^https?:\/\//i.test(url)) { errEl.textContent = 'Supabase URL must start with https://'; return; }
+    const urlVal = modal.querySelector('#cf_url').value.trim();
+    const anonKeyVal = modal.querySelector('#cf_key').value.trim();
+    const vaultIdVal = modal.querySelector('#cf_vault').value.trim();
+    if (!urlVal || !anonKeyVal || !vaultIdVal) { errEl.textContent = 'URL, anon key and vault ID are all required.'; return; }
+    if (!/^https?:\/\//i.test(urlVal)) { errEl.textContent = 'Supabase URL must start with https://'; return; }
     btn.disabled = true; btn.textContent = 'Testing…';
     try {
-      const client = await cloudClient({ url, anonKey });
+      const client = await cloudClient({ url: urlVal, anonKey: anonKeyVal });
       const { error } = await client.from('vault_meta').select('id').limit(1);
       if (error) throw new Error(error.message || 'Connection failed');
-      const newCfg = { url, anonKey, vaultId, autoSync: state.cloud ? !!state.cloud.autoSync : false };
+      const newCfg = { url: urlVal, anonKey: anonKeyVal, vaultId: vaultIdVal, autoSync: state.cloud ? !!state.cloud.autoSync : true };
       await saveCloudConfig(newCfg);
       updateSyncIndicator('idle');
       if (newCfg.autoSync) startAutoSync();
@@ -1634,6 +1698,9 @@ function openCloudRestore() {
 }
 
 function showRestoreModal(hasLocal) {
+  const urlDefault = (state.cloud && state.cloud.url) || DEFAULT_CLOUD.url;
+  const keyDefault = (state.cloud && state.cloud.anonKey) || DEFAULT_CLOUD.anonKey;
+
   const modal = openModal(`
     <div class="modal form-modal">
       <div class="modal-head">
@@ -1644,7 +1711,7 @@ function showRestoreModal(hasLocal) {
       ${hasLocal ? `<p class="confirm-text" style="color:var(--danger);">This device already has a vault. Restoring will replace it. Make sure you know the original master password.</p>` : ''}
 
       <p class="confirm-text">
-        Paste a vault code from another device, or enter your Supabase details manually.
+        Paste a vault code from another device, or enter your vault ID. URL and anon key are pre-filled.
         You will still need your master password to decrypt the data.
       </p>
 
@@ -1652,20 +1719,20 @@ function showRestoreModal(hasLocal) {
         <div class="field">
           <label for="rs_code">Vault code (optional)</label>
           <div class="input-wrap">${ICON.key}<input id="rs_code" type="text" placeholder="VAULT1:…" spellcheck="false"></div>
-          <p class="hint">Copy it from Settings → Cloud Sync → Copy vault code on your other device. Pasting fills the fields below automatically.</p>
+          <p class="hint">Paste the code from Settings → Cloud Sync → Copy vault code on your other device.</p>
         </div>
 
         <div class="field">
           <label for="rs_url">Supabase URL</label>
-          <div class="input-wrap">${ICON.cloud}<input id="rs_url" type="url" placeholder="https://xxxxx.supabase.co"></div>
+          <div class="input-wrap">${ICON.cloud}<input id="rs_url" type="url" value="${esc(urlDefault)}"></div>
         </div>
         <div class="field">
           <label for="rs_key">Anon public key</label>
-          <div class="input-wrap">${ICON.key}<input id="rs_key" type="text" placeholder="eyJhbGciOiJIUzI1NiIs…" spellcheck="false"></div>
+          <div class="input-wrap">${ICON.key}<input id="rs_key" type="text" value="${esc(keyDefault)}" spellcheck="false"></div>
         </div>
         <div class="field">
           <label for="rs_vault">Vault ID</label>
-          <div class="input-wrap">${ICON.at}<input id="rs_vault" type="text" placeholder="Paste your vault ID" spellcheck="false"></div>
+          <div class="input-wrap">${ICON.at}<input id="rs_vault" type="text" placeholder="Paste your vault ID" spellcheck="false" autofocus></div>
         </div>
 
         <div class="lock-error" id="rsError"></div>
@@ -1694,7 +1761,7 @@ function showRestoreModal(hasLocal) {
     }
   });
 
-  setTimeout(() => codeInput.focus(), 160);
+  setTimeout(() => vaultInput.focus(), 160);
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault(); errEl.textContent = '';
@@ -1752,6 +1819,7 @@ function settingsView() {
 
   const lastSyncText = lastSyncAt ? `Last synced ${timeAgo(lastSyncAt)}` : 'Never synced';
   const autoOn = !!(state.cloud && state.cloud.autoSync);
+  const pending = state.tombstones.length;
 
   return `
     <div class="page-head">
@@ -1798,7 +1866,7 @@ function settingsView() {
           <span class="detail-ic">${ICON.cloud}</span>
           <div class="spacer">
             <div class="setting-title">Supabase</div>
-            <div class="setting-sub">${configured ? 'Connected · ' + esc(cloudHost) : 'Not configured — data stays on this device'}</div>
+            <div class="setting-sub">${configured ? 'Connected · ' + esc(cloudHost) + (pending > 0 ? ` · ${pending} pending delete${pending === 1 ? '' : 's'}` : '') : 'Not configured'}</div>
           </div>
           <button class="btn" data-act="cloud-config">${configured ? 'Change' : 'Connect'}</button>
         </div>
