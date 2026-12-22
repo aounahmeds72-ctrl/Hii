@@ -6,6 +6,9 @@
 <meta name="theme-color" content="#000000">
 <title>Vault — Personal Account Manager</title>
 <style>
+/* ============================================================
+   THEME TOKENS
+   ============================================================ */
 :root{
   --bg:#f4f4f6; --surface:#ffffff; --surface-2:#fafafa;
   --sidebar-bg:rgba(255,255,255,.72);
@@ -17,6 +20,7 @@
   --shadow:0 4px 16px rgba(0,0,0,.07),0 1px 3px rgba(0,0,0,.04);
   --shadow-lg:0 24px 64px rgba(0,0,0,.18),0 4px 12px rgba(0,0,0,.06);
   --danger:#d70015;
+  --success:#30d158;
 }
 [data-theme="dark"]{
   --bg:#000000; --surface:#0e0e10; --surface-2:#161618;
@@ -29,12 +33,13 @@
   --shadow:0 4px 16px rgba(0,0,0,.55);
   --shadow-lg:0 24px 64px rgba(0,0,0,.75),0 4px 12px rgba(0,0,0,.5);
   --danger:#ff453a;
+  --success:#30d158;
 }
 body,.sidebar,.card,.stat,.panel,.settings-card,.modal,.input-wrap,
 .search input,.select-wrap select,.avatar,.detail-ic,.card-menu,.recent-item,.setting-row{
-  transition:background-color .45s cubic-bezier(.4,0,.2,1),
-             color .45s cubic-bezier(.4,0,.2,1),
-             border-color .45s cubic-bezier(.4,0,.2,1);
+  transition:background-color .45s cubic-bezier(.25,.1,.25,1),
+             color .45s cubic-bezier(.25,.1,.25,1),
+             border-color .45s cubic-bezier(.25,.1,.25,1);
 }
 *,*::before,*::after{box-sizing:border-box;}
 html,body{margin:0;padding:0;height:100%;}
@@ -43,7 +48,8 @@ body{
   font-size:15px;line-height:1.5;background:var(--bg);color:var(--text);
   -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
   overflow:hidden;
-  transition:background-color .45s cubic-bezier(.4,0,.2,1),color .45s cubic-bezier(.4,0,.2,1);
+  transition:background-color .45s cubic-bezier(.25,.1,.25,1),color .45s cubic-bezier(.25,.1,.25,1);
+  -webkit-tap-highlight-color:transparent;
 }
 button,input,select,textarea{font:inherit;color:inherit;}
 button{cursor:pointer;border:none;background:none;padding:0;}
@@ -54,41 +60,47 @@ svg{width:20px;height:20px;display:block;flex:none;}
 ::-webkit-scrollbar-track{background:transparent;}
 ::-webkit-scrollbar-thumb{background:var(--border-2);border-radius:10px;border:3px solid transparent;background-clip:content-box;}
 
-.app{display:grid;grid-template-columns:250px 1fr;height:100dvh;opacity:0;pointer-events:none;transition:opacity .5s cubic-bezier(.4,0,.2,1);}
+/* ============================================================
+   APP SHELL
+   ============================================================ */
+.app{display:grid;grid-template-columns:250px 1fr;height:100dvh;opacity:0;pointer-events:none;transition:opacity .5s cubic-bezier(.25,.1,.25,1);}
 .app.ready{opacity:1;pointer-events:auto;}
 .sidebar{display:flex;flex-direction:column;gap:4px;padding:22px 14px 18px;border-right:1px solid var(--border);background:var(--sidebar-bg);backdrop-filter:blur(26px) saturate(180%);-webkit-backdrop-filter:blur(26px) saturate(180%);overflow-y:auto;}
 .brand{display:flex;align-items:center;gap:11px;padding:4px 8px 20px;}
 .brand-mark{width:34px;height:34px;border-radius:11px;background:var(--accent);color:var(--accent-text);display:grid;place-items:center;font-weight:800;font-size:15px;letter-spacing:-.03em;transition:background-color .45s,color .45s;}
 .brand-name{font-weight:650;font-size:16px;letter-spacing:-.02em;}
 
+/* ===== Sync status dot ===== */
 .sync-dot{
   width:8px;height:8px;border-radius:50%;flex:none;
   margin-left:auto;background:var(--text-3);
-  transition:background-color .3s;
-  display:none;
+  transition:background-color .3s, transform .3s;
 }
-.sync-dot.visible{display:block;}
-.sync-dot.idle{background:var(--text-2);}
-.sync-dot.syncing{background:var(--accent);animation:syncPulse 1s ease-in-out infinite;}
+.sync-dot.idle{background:var(--success);}
+.sync-dot.syncing{background:var(--text-2);animation:syncPulse 1s ease-in-out infinite;}
 .sync-dot.error{background:var(--danger);}
-@keyframes syncPulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.35;transform:scale(.75);}}
+.sync-dot.offline{background:var(--text-3);}
+@keyframes syncPulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.35;transform:scale(.7);}}
 
-.nav-item{display:flex;align-items:center;gap:11px;width:100%;padding:10px 12px;border-radius:12px;color:var(--text-2);font-weight:520;font-size:14.5px;text-align:left;transition:background-color .2s,color .2s,transform .15s cubic-bezier(.2,.8,.2,1);}
+.nav-item{display:flex;align-items:center;gap:11px;width:100%;padding:10px 12px;border-radius:12px;color:var(--text-2);font-weight:520;font-size:14.5px;text-align:left;transition:background-color .2s,color .2s,transform .15s cubic-bezier(.34,1.56,.64,1);}
 .nav-item svg{width:18px;height:18px;}
 .nav-item:hover{background:var(--btn);color:var(--text);}
-.nav-item:active{transform:scale(.975);}
+.nav-item:active{transform:scale(.97);}
 .nav-item.active{background:var(--btn);color:var(--text);font-weight:640;}
 .sidebar-foot{margin-top:auto;padding-top:14px;display:flex;flex-direction:column;gap:4px;}
 .main{display:flex;flex-direction:column;min-width:0;height:100dvh;}
 .view-root{flex:1;width:100%;max-width:1120px;margin:0 auto;overflow-y:auto;overflow-x:hidden;padding:30px 34px 70px;}
-.view-enter{animation:viewIn .42s cubic-bezier(.2,.8,.2,1) both;}
-@keyframes viewIn{from{opacity:0;translate:0 10px;}to{opacity:1;translate:0 0;}}
+.view-enter{animation:viewIn .42s cubic-bezier(.25,.1,.25,1) both;}
+@keyframes viewIn{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
 
 .page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:26px;}
 .page-title{font-size:30px;font-weight:720;letter-spacing:-.032em;line-height:1.15;}
 .page-sub{color:var(--text-2);font-size:14px;margin-top:5px;}
 
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 17px;border-radius:13px;background:var(--btn);color:var(--text);font-weight:560;font-size:14.5px;white-space:nowrap;transition:background-color .2s,transform .15s cubic-bezier(.2,.8,.2,1),opacity .2s,box-shadow .2s;}
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 17px;border-radius:13px;background:var(--btn);color:var(--text);font-weight:560;font-size:14.5px;white-space:nowrap;transition:background-color .2s,transform .15s cubic-bezier(.34,1.56,.64,1),opacity .2s,box-shadow .2s;}
 .btn svg{width:17px;height:17px;}
 .btn:hover{background:var(--btn-hover);}
 .btn:active{transform:scale(.955);}
@@ -99,7 +111,7 @@ svg{width:20px;height:20px;display:block;flex:none;}
 .btn-danger:hover{background:color-mix(in srgb,var(--danger) 12%,transparent);}
 .btn-lg{padding:13px 20px;border-radius:16px;font-size:15px;width:100%;}
 
-.icon-btn{width:32px;height:32px;border-radius:10px;flex:none;display:grid;place-items:center;color:var(--text-2);transition:background-color .2s,color .2s,transform .15s cubic-bezier(.2,.8,.2,1);}
+.icon-btn{width:32px;height:32px;border-radius:10px;flex:none;display:grid;place-items:center;color:var(--text-2);transition:background-color .2s,color .2s,transform .15s cubic-bezier(.34,1.56,.64,1);}
 .icon-btn svg{width:17px;height:17px;}
 .icon-btn:hover{background:var(--btn);color:var(--text);}
 .icon-btn:active{transform:scale(.88);}
@@ -108,17 +120,19 @@ svg{width:20px;height:20px;display:block;flex:none;}
 .link-btn{color:var(--text-2);font-size:13px;font-weight:600;padding:5px 9px;border-radius:9px;transition:background-color .2s,color .2s;}
 .link-btn:hover{background:var(--btn);color:var(--text);}
 
+/* ============================================================
+   DASHBOARD
+   ============================================================ */
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-bottom:22px;}
-.stat{background:var(--surface);border:1px solid var(--border);border-radius:22px;padding:18px 20px;box-shadow:var(--shadow-sm);transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s,border-color .3s,background-color .45s,color .45s;}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:22px;padding:18px 20px;box-shadow:var(--shadow-sm);transition:transform .3s cubic-bezier(.25,.1,.25,1),box-shadow .3s,border-color .3s,background-color .45s,color .45s;}
 .stat:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:var(--border-2);}
 .stat-label{display:block;font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--text-3);}
 .stat-value{display:block;font-size:32px;font-weight:730;letter-spacing:-.035em;margin-top:7px;line-height:1;}
-.stat-value.small{font-size:17px;font-weight:620;letter-spacing:-.02em;margin-top:12px;}
 
 .panel{background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:8px;box-shadow:var(--shadow-sm);}
 .panel-head{display:flex;align-items:center;justify-content:space-between;padding:13px 14px 9px;}
 .panel-head h2{font-size:14.5px;font-weight:660;letter-spacing:-.015em;}
-.recent-item{display:flex;align-items:center;gap:12px;width:100%;padding:11px 13px;border-radius:16px;text-align:left;transition:background-color .2s,transform .15s cubic-bezier(.2,.8,.2,1);}
+.recent-item{display:flex;align-items:center;gap:12px;width:100%;padding:11px 13px;border-radius:16px;text-align:left;transition:background-color .2s,transform .15s cubic-bezier(.34,1.56,.64,1);}
 .recent-item:hover{background:var(--btn);}
 .recent-item:active{transform:scale(.99);}
 .recent-text{flex:1;min-width:0;}
@@ -127,9 +141,15 @@ svg{width:20px;height:20px;display:block;flex:none;}
 .recent-item .chev{color:var(--text-3);flex:none;}
 .recent-item .chev svg{width:16px;height:16px;}
 
+/* ============================================================
+   AVATAR
+   ============================================================ */
 .avatar{width:38px;height:38px;border-radius:12px;flex:none;display:grid;place-items:center;background:var(--surface-2);border:1px solid var(--border);font-weight:740;font-size:15px;letter-spacing:-.03em;}
 .avatar.lg{width:52px;height:52px;border-radius:17px;font-size:20px;}
 
+/* ============================================================
+   TOOLBAR
+   ============================================================ */
 .toolbar{display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap;}
 .search{position:relative;flex:1;min-width:210px;}
 .search > svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:var(--text-3);pointer-events:none;}
@@ -141,9 +161,12 @@ svg{width:20px;height:20px;display:block;flex:none;}
 .select-wrap select:focus{border-color:var(--border-2);box-shadow:0 0 0 4px var(--btn);}
 .select-wrap > svg{position:absolute;right:14px;top:50%;transform:translateY(-50%);width:15px;height:15px;color:var(--text-3);pointer-events:none;}
 
+/* ============================================================
+   GRID & CARDS
+   ============================================================ */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px;}
-.card{position:relative;background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:16px;cursor:pointer;box-shadow:var(--shadow-sm);transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s,border-color .3s,background-color .45s;animation:cardIn .42s cubic-bezier(.2,.8,.2,1) both;}
-@keyframes cardIn{from{opacity:0;translate:0 12px;}to{opacity:1;translate:0 0;}}
+.card{position:relative;background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:16px;cursor:pointer;box-shadow:var(--shadow-sm);transition:transform .3s cubic-bezier(.25,.1,.25,1),box-shadow .3s,border-color .3s,background-color .45s;animation:cardIn .42s cubic-bezier(.25,.1,.25,1) both;}
+@keyframes cardIn{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
 .card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:var(--border-2);}
 .card:active{transform:translateY(-1px) scale(.995);}
 .card-top{display:flex;align-items:center;gap:11px;margin-bottom:12px;}
@@ -158,24 +181,30 @@ svg{width:20px;height:20px;display:block;flex:none;}
 .card-row-val{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;}
 .note-preview{margin:4px 4px 0;font-size:13px;color:var(--text-2);line-height:1.55;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-wrap;word-break:break-word;}
 
-.card-menu{position:absolute;top:54px;right:12px;z-index:30;min-width:176px;background:var(--surface);border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow-lg);padding:6px;opacity:0;pointer-events:none;transform:translateY(-8px) scale(.95);transform-origin:top right;transition:opacity .18s ease,transform .2s cubic-bezier(.2,.8,.2,1),background-color .45s;}
+.card-menu{position:absolute;top:54px;right:12px;z-index:30;min-width:176px;background:var(--surface);border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow-lg);padding:6px;opacity:0;pointer-events:none;transform:translateY(-8px) scale(.95);transform-origin:top right;transition:opacity .18s ease,transform .2s cubic-bezier(.25,.1,.25,1),background-color .45s;}
 .card-menu.open{opacity:1;pointer-events:auto;transform:none;}
 .card-menu button{display:flex;align-items:center;gap:10px;width:100%;padding:9px 11px;border-radius:11px;text-align:left;font-size:13.5px;font-weight:520;transition:background-color .15s;}
 .card-menu button svg{width:16px;height:16px;color:var(--text-2);}
 .card-menu button:hover{background:var(--btn);}
 .card-menu button.danger,.card-menu button.danger svg{color:var(--danger);}
 
-.empty{display:flex;flex-direction:column;align-items:center;text-align:center;padding:56px 24px;gap:6px;animation:viewIn .4s cubic-bezier(.2,.8,.2,1) both;}
+/* ============================================================
+   EMPTY STATE
+   ============================================================ */
+.empty{display:flex;flex-direction:column;align-items:center;text-align:center;padding:56px 24px;gap:6px;animation:viewIn .4s cubic-bezier(.25,.1,.25,1) both;}
 .empty-icon{width:62px;height:62px;border-radius:20px;margin-bottom:12px;display:grid;place-items:center;background:var(--surface);border:1px solid var(--border);color:var(--text-2);box-shadow:var(--shadow-sm);}
 .empty-icon svg{width:26px;height:26px;}
 .empty h3{font-size:17px;font-weight:660;letter-spacing:-.02em;}
 .empty p{font-size:13.5px;color:var(--text-2);max-width:300px;margin-bottom:14px;}
 
-.modal-backdrop{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.28);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);opacity:0;transition:opacity .3s cubic-bezier(.2,.8,.2,1);}
+/* ============================================================
+   MODALS — iOS-style spring
+   ============================================================ */
+.modal-backdrop{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.28);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);opacity:0;transition:opacity .28s cubic-bezier(.25,.1,.25,1);}
 [data-theme="dark"] .modal-backdrop{background:rgba(0,0,0,.62);}
 .modal-backdrop.open{opacity:1;}
-.modal{width:100%;max-width:530px;max-height:88dvh;overflow-y:auto;background:var(--surface);border:1px solid var(--border);border-radius:28px;box-shadow:var(--shadow-lg);padding:24px;opacity:0;transform:translateY(18px) scale(.96);transition:opacity .32s cubic-bezier(.2,.8,.2,1),transform .32s cubic-bezier(.2,.8,.2,1),background-color .45s;}
-.modal-backdrop.open .modal{opacity:1;transform:none;}
+.modal{width:100%;max-width:530px;max-height:88dvh;overflow-y:auto;background:var(--surface);border:1px solid var(--border);border-radius:28px;box-shadow:var(--shadow-lg);padding:24px;opacity:0;transform:translateY(24px) scale(.94);transition:opacity .3s cubic-bezier(.25,.1,.25,1),transform .32s cubic-bezier(.34,1.56,.64,1),background-color .45s;}
+.modal-backdrop.open .modal{opacity:1;transform:translateY(0) scale(1);}
 .modal.confirm-modal{max-width:400px;}
 .modal-head{display:flex;align-items:center;gap:13px;margin-bottom:18px;}
 .modal-head h2{font-size:19px;font-weight:720;letter-spacing:-.025em;}
@@ -186,10 +215,13 @@ svg{width:20px;height:20px;display:block;flex:none;}
 .confirm-text{font-size:14px;color:var(--text-2);line-height:1.6;margin-bottom:20px;}
 .modal-actions{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:10px;}
 .quick-add-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px;}
-.quick-add-item{display:flex;align-items:center;gap:11px;padding:13px;border-radius:16px;background:var(--btn);color:var(--text);font-weight:560;font-size:14px;text-align:left;transition:background-color .2s,transform .15s cubic-bezier(.2,.8,.2,1);}
+.quick-add-item{display:flex;align-items:center;gap:11px;padding:13px;border-radius:16px;background:var(--btn);color:var(--text);font-weight:560;font-size:14px;text-align:left;transition:background-color .2s,transform .15s cubic-bezier(.34,1.56,.64,1);}
 .quick-add-item:hover{background:var(--btn-hover);}
 .quick-add-item:active{transform:scale(.97);}
 
+/* ============================================================
+   FORM
+   ============================================================ */
 .field{margin-bottom:12px;}
 .field > label{display:block;font-size:12px;font-weight:640;color:var(--text-2);margin-bottom:6px;padding-left:4px;letter-spacing:.015em;}
 .input-wrap{display:flex;align-items:center;gap:10px;padding:0 14px;border-radius:16px;border:1px solid var(--border);background:var(--surface-2);transition:border-color .2s,box-shadow .2s,background-color .45s;}
@@ -200,8 +232,10 @@ svg{width:20px;height:20px;display:block;flex:none;}
 .input-wrap input::placeholder,.input-wrap textarea::placeholder{color:var(--text-3);}
 .input-wrap.area{align-items:flex-start;}
 .input-wrap.area > svg{margin-top:14px;}
-.hint{font-size:11.5px;color:var(--text-3);margin-top:6px;padding-left:4px;line-height:1.5;}
 
+/* ============================================================
+   DETAIL VIEW
+   ============================================================ */
 .detail-list{display:flex;flex-direction:column;gap:2px;margin:6px 0 16px;}
 .detail-row{display:flex;align-items:center;gap:12px;padding:10px 11px;border-radius:15px;transition:background-color .2s;}
 .detail-row:hover{background:var(--btn);}
@@ -214,6 +248,9 @@ svg{width:20px;height:20px;display:block;flex:none;}
 .detail-val.wrap{white-space:pre-wrap;word-break:break-word;}
 .muted{color:var(--text-3);font-size:14px;padding:14px;text-align:center;}
 
+/* ============================================================
+   SETTINGS
+   ============================================================ */
 .settings-group{margin-bottom:22px;}
 .settings-group > h2{font-size:11.5px;font-weight:720;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3);margin:0 0 9px 6px;}
 .settings-card{background:var(--surface);border:1px solid var(--border);border-radius:22px;overflow:hidden;box-shadow:var(--shadow-sm);}
@@ -226,15 +263,18 @@ svg{width:20px;height:20px;display:block;flex:none;}
 .setting-sub{font-size:12.5px;color:var(--text-2);margin-top:2px;word-break:break-word;}
 .spacer{flex:1;min-width:0;}
 .segmented{display:flex;gap:2px;padding:3px;border-radius:12px;background:var(--btn);}
-.segmented button{padding:6px 15px;border-radius:9px;font-size:13px;font-weight:620;color:var(--text-2);transition:background-color .25s,color .25s,transform .15s;}
+.segmented button{padding:6px 15px;border-radius:9px;font-size:13px;font-weight:620;color:var(--text-2);transition:background-color .25s,color .25s,transform .15s cubic-bezier(.34,1.56,.64,1);}
 .segmented button:active{transform:scale(.95);}
 .segmented button.active{background:var(--surface);color:var(--text);box-shadow:var(--shadow-sm);}
 .settings-foot{font-size:12.5px;color:var(--text-3);text-align:center;padding:10px 0 0;}
 
-.lock-screen{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:24px;background:var(--bg);transition:opacity .5s cubic-bezier(.4,0,.2,1),visibility .5s;overflow-y:auto;}
+/* ============================================================
+   LOCK SCREEN
+   ============================================================ */
+.lock-screen{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:24px;background:var(--bg);transition:opacity .5s cubic-bezier(.25,.1,.25,1),visibility .5s;overflow-y:auto;}
 .lock-screen::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 38%,var(--btn),transparent 62%);}
 .lock-screen.hidden{opacity:0;visibility:hidden;pointer-events:none;}
-.lock-card{position:relative;width:100%;max-width:400px;text-align:center;animation:viewIn .55s cubic-bezier(.2,.8,.2,1) both;}
+.lock-card{position:relative;width:100%;max-width:400px;text-align:center;animation:viewIn .55s cubic-bezier(.25,.1,.25,1) both;}
 .lock-badge{width:66px;height:66px;border-radius:22px;margin:0 auto 22px;display:grid;place-items:center;background:var(--accent);color:var(--accent-text);box-shadow:var(--shadow);transition:background-color .45s,color .45s;}
 .lock-badge svg{width:28px;height:28px;}
 .lock-title{font-size:25px;font-weight:730;letter-spacing:-.03em;}
@@ -246,25 +286,29 @@ svg{width:20px;height:20px;display:block;flex:none;}
 .lock-error{min-height:18px;font-size:12.5px;font-weight:560;color:var(--danger);padding-left:4px;text-align:left;}
 .lock-foot{display:flex;align-items:center;justify-content:center;gap:7px;font-size:11.5px;color:var(--text-3);margin-top:26px;letter-spacing:.01em;}
 .lock-foot svg{width:14px;height:14px;}
-.lock-restore{display:block;margin:14px auto 0;font-size:12.5px;font-weight:600;color:var(--text-2);padding:7px 14px;border-radius:10px;transition:background-color .2s,color .2s;}
-.lock-restore:hover{background:var(--btn);color:var(--text);}
-.lock-divider{display:flex;align-items:center;gap:10px;margin:20px 0 14px;}
-.lock-divider .line{flex:1;height:1px;background:var(--border);}
-.lock-divider .text{font-size:11px;color:var(--text-3);font-weight:700;letter-spacing:.08em;}
 .shake{animation:shake .5s cubic-bezier(.36,.07,.19,.97);}
 @keyframes shake{10%,90%{transform:translateX(-2px);}20%,80%{transform:translateX(4px);}30%,50%,70%{transform:translateX(-6px);}40%,60%{transform:translateX(6px);}}
 
+/* ============================================================
+   TOASTS
+   ============================================================ */
 .toast-root{position:fixed;left:50%;bottom:34px;transform:translateX(-50%);z-index:400;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none;}
-.toast{background:var(--accent);color:var(--accent-text);padding:11px 20px;border-radius:15px;font-size:13.5px;font-weight:580;letter-spacing:-.01em;box-shadow:var(--shadow-lg);animation:toastIn .34s cubic-bezier(.2,.8,.2,1) both;transition:opacity .3s,transform .3s;max-width:90vw;text-align:center;}
+.toast{background:var(--accent);color:var(--accent-text);padding:11px 20px;border-radius:15px;font-size:13.5px;font-weight:580;letter-spacing:-.01em;box-shadow:var(--shadow-lg);animation:toastIn .34s cubic-bezier(.34,1.56,.64,1) both;transition:opacity .3s,transform .3s;max-width:90vw;text-align:center;}
 .toast.out{opacity:0;transform:translateY(10px) scale(.96);}
 @keyframes toastIn{from{opacity:0;transform:translateY(14px) scale(.94);}to{opacity:1;transform:none;}}
 
+/* ============================================================
+   MOBILE TAB BAR
+   ============================================================ */
 .tabbar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:7px 6px calc(7px + env(safe-area-inset-bottom));gap:2px;background:var(--sidebar-bg);backdrop-filter:blur(26px) saturate(180%);-webkit-backdrop-filter:blur(26px) saturate(180%);border-top:1px solid var(--border);}
-.tabbar button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px;border-radius:12px;color:var(--text-3);font-size:9px;font-weight:650;letter-spacing:.01em;transition:color .2s,background-color .2s,transform .15s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.tabbar button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px;border-radius:12px;color:var(--text-3);font-size:9px;font-weight:650;letter-spacing:.01em;transition:color .2s,background-color .2s,transform .15s cubic-bezier(.34,1.56,.64,1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .tabbar button svg{width:19px;height:19px;}
 .tabbar button:active{transform:scale(.93);}
 .tabbar button.active{color:var(--text);background:var(--btn);}
 
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
 @media (max-width:860px){
   .app{grid-template-columns:1fr;}
   .sidebar{display:none;}
@@ -296,7 +340,7 @@ svg{width:20px;height:20px;display:block;flex:none;}
     <div class="brand">
       <div class="brand-mark">V</div>
       <div class="brand-name">Vault</div>
-      <span class="sync-dot" id="syncDot"></span>
+      <span class="sync-dot" id="syncDot" title="Cloud sync"></span>
     </div>
 
     <button class="nav-item" data-act="nav" data-view="dashboard">
@@ -374,6 +418,12 @@ svg{width:20px;height:20px;display:block;flex:none;}
 "use strict";
 
 /* ============================================================
+   SUPABASE — FIXED CONFIG (no setup required)
+   ============================================================ */
+const SUPABASE_URL = 'https://bcwmxxyzxigkaxmiwuzv.supabase.co';
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJjd214eHl6eGlna2F4bWl3dXp2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcyMzIxODcsImV4cCI6MjExMjgwODE4N30.oGc6rAiHwGNELjh0P4zaj3_xzqSmdMPiXHN3jtyHoEQ';
+
+/* ============================================================
    ICONS
    ============================================================ */
 const svg = (p) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
@@ -407,16 +457,7 @@ const ICON = {
   check: svg(`<path d="m5 12.5 4.5 4.5L19 7"/>`),
   cloud: svg(`<path d="M7 18h10a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.2 9.4 4.5 4.5 0 0 0 7 18Z"/>`),
   sync: svg(`<path d="M20 12a8 8 0 0 1-14.3 4.9"/><path d="M4 12a8 8 0 0 1 14.3-4.9"/><path d="M18 3v5h-5"/><path d="M6 21v-5h5"/>`),
-  refresh: svg(`<path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/>`),
   excel: svg(`<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h8M8 9h2"/>`),
-};
-
-/* ============================================================
-   PRE-CONFIGURED SUPABASE DEFAULTS
-   ============================================================ */
-const DEFAULT_CLOUD = {
-  url: 'https://bcwmxxyzxigkaxmiwuzv.supabase.co',
-  anonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJjd214eHl6eGlna2F4bWl3dXp2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcyMzIxODcsImV4cCI6MjExMjgwODE4N30.oGc6rAiHwGNELjh0P4zaj3_xzqSmdMPiXHN3jtyHoEQ',
 };
 
 /* ============================================================
@@ -510,8 +551,6 @@ const enc = new TextEncoder();
 const dec = new TextDecoder();
 const b64 = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf)));
 const unb64 = (s) => Uint8Array.from(atob(s), c => c.charCodeAt(0));
-const b64encodeUtf8 = (str) => { const bytes = new TextEncoder().encode(str); let bin = ''; bytes.forEach(b => bin += String.fromCharCode(b)); return btoa(bin); };
-const b64decodeUtf8 = (s) => { const bin = atob(s); const bytes = Uint8Array.from(bin, c => c.charCodeAt(0)); return new TextDecoder().decode(bytes); };
 
 function timeAgo(ts) {
   if (!ts) return 'never';
@@ -527,23 +566,13 @@ function timeAgo(ts) {
 }
 
 /* ============================================================
-   VAULT CODE
+   VAULT ID DERIVATION (deterministic from password)
    ============================================================ */
-function encodeVaultCode(cfg) {
-  if (!cfg || !cfg.url || !cfg.anonKey || !cfg.vaultId) return '';
-  const json = JSON.stringify({ u: cfg.url, k: cfg.anonKey, v: cfg.vaultId });
-  return 'VAULT1:' + b64encodeUtf8(json);
-}
-function decodeVaultCode(code) {
-  if (!code || typeof code !== 'string') return null;
-  const trimmed = code.trim();
-  if (!trimmed.startsWith('VAULT1:')) return null;
-  try {
-    const json = b64decodeUtf8(trimmed.slice(7));
-    const o = JSON.parse(json);
-    if (!o.u || !o.k || !o.v) return null;
-    return { url: o.u, anonKey: o.k, vaultId: o.v };
-  } catch { return null; }
+async function deriveVaultId(password) {
+  const data = enc.encode(password + ':vault-id-v1');
+  const hash = await crypto.subtle.digest('SHA-256', data);
+  const hex = [...new Uint8Array(hash)].map(b => b.toString(16).padStart(2, '0')).join('');
+  return 'vault-' + hex.slice(0, 32);
 }
 
 /* ============================================================
@@ -551,9 +580,10 @@ function decodeVaultCode(code) {
    ============================================================ */
 const state = {
   key: null,
+  vaultId: '',
   collections: { accounts: [], banks: [], phones: [], notes: [] },
   tombstones: [],
-  cloud: { url:'', anonKey:'', vaultId:'', autoSync:false },
+  autoSync: true,
   filters: {
     accounts: { query: '', filter: 'all' },
     banks:    { query: '', filter: 'all' },
@@ -565,13 +595,14 @@ const state = {
 };
 
 /* ============================================================
-   AUTO-SYNC STATE
+   SYNC STATE
    ============================================================ */
 let syncInProgress = false;
 let autoSyncInterval = null;
 let syncTimer = null;
 let lastSyncAt = 0;
 let lastAutoSyncAttempt = 0;
+let cloudState = new Map();
 const AUTO_SYNC_INTERVAL_MS = 30000;
 const MIN_SYNC_INTERVAL_MS = 10000;
 
@@ -580,7 +611,7 @@ const MIN_SYNC_INTERVAL_MS = 10000;
    ============================================================ */
 let db = null;
 const DB_NAME = 'personal_account_manager';
-const DB_VERSION = 3;
+const DB_VERSION = 4;
 
 function openDB() {
   return new Promise((resolve, reject) => {
@@ -621,24 +652,6 @@ async function decryptObj(key, blob) {
   const pt = await crypto.subtle.decrypt({ name:'AES-GCM', iv: unb64(blob.iv) }, key, unb64(blob.ct));
   return JSON.parse(dec.decode(pt));
 }
-async function setupVault(password) {
-  const salt = crypto.getRandomValues(new Uint8Array(16));
-  const key = await deriveKey(password, salt, ITERATIONS);
-  const verifier = await encryptObj(key, { magic: VERIFIER_MAGIC });
-  await idbPut('meta', { key:'vault', salt: b64(salt), iters: ITERATIONS, verifier });
-  state.key = key;
-}
-async function deriveAndVerify(password) {
-  const vault = await idbGet('meta', 'vault');
-  if (!vault) throw new Error('No vault found');
-  const key = await deriveKey(password, unb64(vault.salt), vault.iters);
-  try {
-    const v = await decryptObj(key, vault.verifier);
-    if (v.magic !== VERIFIER_MAGIC) throw new Error('bad');
-  } catch { throw new Error('Incorrect master password'); }
-  return key;
-}
-async function unlockVault(password) { state.key = await deriveAndVerify(password); }
 
 /* ============================================================
    STORAGE
@@ -658,31 +671,13 @@ async function loadCollection(key) {
 async function loadAllCollections() { for (const key of ALL_STORES) state.collections[key] = await loadCollection(key); }
 async function loadTombstones() { state.tombstones = await idbAll('tombstones'); }
 
-async function loadCloudConfig() {
-  const cfg = await idbGet('meta', 'cloud');
-  if (cfg) {
-    state.cloud = { url: cfg.url || '', anonKey: cfg.anonKey || '', vaultId: cfg.vaultId || '', autoSync: !!cfg.autoSync };
-    return;
-  }
-  try {
-    const raw = localStorage.getItem('pam-cloud');
-    if (raw) {
-      const parsed = JSON.parse(raw);
-      state.cloud = { url: parsed.url || '', anonKey: parsed.anonKey || '', vaultId: parsed.vaultId || '', autoSync: !!parsed.autoSync };
-      await idbPut('meta', { key: 'cloud', ...state.cloud });
-      return;
-    }
-  } catch {}
-  state.cloud = { url:'', anonKey:'', vaultId:'', autoSync:false };
+async function loadAutoSyncPref() {
+  const cfg = await idbGet('meta', 'sync-pref');
+  state.autoSync = cfg ? !!cfg.autoSync : true;
 }
-
-async function saveCloudConfig(cfg) {
-  state.cloud = cfg;
-  await idbPut('meta', { key: 'cloud', ...cfg });
-  try {
-    if (cfg.url || cfg.anonKey || cfg.vaultId) localStorage.setItem('pam-cloud', JSON.stringify(cfg));
-    else localStorage.removeItem('pam-cloud');
-  } catch {}
+async function saveAutoSyncPref(val) {
+  state.autoSync = val;
+  await idbPut('meta', { key: 'sync-pref', autoSync: val });
 }
 
 async function persistItem(key, item) {
@@ -694,435 +689,29 @@ async function persistItem(key, item) {
 }
 
 /* ============================================================
-   SYNC STATUS INDICATOR
+   SYNC INDICATOR
    ============================================================ */
 function updateSyncIndicator(status) {
   const dot = document.getElementById('syncDot');
   if (!dot) return;
-  if (status === 'off') {
-    dot.className = 'sync-dot';
-    dot.title = 'Cloud sync not configured';
-    return;
-  }
-  dot.className = 'sync-dot visible ' + status;
-  const labels = { idle: 'Cloud sync: up to date', syncing: 'Syncing…', error: 'Sync error — click Sync now' };
+  const labels = {
+    idle: 'Cloud sync: up to date',
+    syncing: 'Syncing…',
+    error: 'Sync error',
+    offline: 'Offline — changes will sync when online'
+  };
   let title = labels[status] || '';
+  if (lastSyncAt && status !== 'syncing') title += ` · ${timeAgo(lastSyncAt)}`;
   const pending = state.tombstones.length;
-  if (pending > 0) {
-    title += ` · ${pending} pending delete${pending === 1 ? '' : 's'}`;
-  }
+  if (pending > 0) title += ` · ${pending} pending delete${pending === 1 ? '' : 's'}`;
+  dot.className = 'sync-dot ' + status;
   dot.title = title;
 }
 
 /* ============================================================
-   EXCELJS LOADER
+   SUPABASE SDK LOADER
    ============================================================ */
-function loadExcelJS() {
-  return new Promise((resolve, reject) => {
-    if (window.ExcelJS) return resolve(window.ExcelJS);
-    const s = document.createElement('script');
-    s.src = 'https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js';
-    s.onload = () => {
-      if (window.ExcelJS) resolve(window.ExcelJS);
-      else reject(new Error('ExcelJS did not load correctly'));
-    };
-    s.onerror = () => reject(new Error('Could not load Excel library — check your internet connection'));
-    document.head.appendChild(s);
-  });
-}
-
-/* ============================================================
-   EXCEL EXPORT — detailed, categorized, formatted
-   ============================================================ */
-async function exportExcel() {
-  if (!state.key) { toast('Vault is locked'); return; }
-
-  const ExcelJS = await loadExcelJS();
-  const workbook = new ExcelJS.Workbook();
-  workbook.creator = 'Vault — Personal Account Manager';
-  workbook.created = new Date();
-  workbook.modified = new Date();
-
-  // Palette
-  const HEADER_BG   = 'FF1D1D1F';
-  const HEADER_FG   = 'FFFFFFFF';
-  const ROW_ALT     = 'FFFAFAFC';
-  const ROW_BORDER  = 'FFE5E5EA';
-  const WARN_FG     = 'FFD70015';
-  const WARN_BG     = 'FFFFF2F2';
-  const TITLE_FG    = 'FF000000';
-  const SUB_FG      = 'FF6E6E73';
-  const MUTED_FG    = 'FFA1A1A6';
-
-  // =========================================================
-  // SUMMARY SHEET
-  // =========================================================
-  const summary = workbook.addWorksheet('Summary', {
-    properties: { defaultRowHeight: 22, tabColor: { argb: 'FF000000' } },
-    views: [{ showGridLines: false }],
-  });
-  summary.getColumn(1).width = 32;
-  summary.getColumn(2).width = 16;
-  summary.getColumn(3).width = 16;
-
-  // Title
-  summary.mergeCells('A1:C1');
-  const titleCell = summary.getCell('A1');
-  titleCell.value = 'Vault Export';
-  titleCell.font = { size: 22, bold: true, color: { argb: TITLE_FG } };
-  titleCell.alignment = { horizontal: 'left', vertical: 'middle' };
-  summary.getRow(1).height = 46;
-
-  // Subtitle with date
-  summary.mergeCells('A2:C2');
-  const dateCell = summary.getCell('A2');
-  dateCell.value = `Exported ${new Date().toLocaleString()}`;
-  dateCell.font = { size: 11, color: { argb: SUB_FG } };
-  dateCell.alignment = { horizontal: 'left', vertical: 'middle' };
-  summary.getRow(2).height = 22;
-
-  // Spacer
-  summary.getRow(3).height = 10;
-
-  // Warning banner
-  summary.mergeCells('A4:C4');
-  const warnCell = summary.getCell('A4');
-  warnCell.value = '⚠  WARNING — This file contains DECRYPTED data. Anyone with access to it can read your passwords, account numbers, and notes. Store it securely, and delete it after use.';
-  warnCell.font = { size: 11, bold: true, color: { argb: WARN_FG } };
-  warnCell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: WARN_BG } };
-  warnCell.alignment = { horizontal: 'left', vertical: 'middle', wrapText: true, indent: 1 };
-  warnCell.border = {
-    top:    { style: 'thin', color: { argb: WARN_FG } },
-    bottom: { style: 'thin', color: { argb: WARN_FG } },
-    left:   { style: 'thin', color: { argb: WARN_FG } },
-    right:  { style: 'thin', color: { argb: WARN_FG } },
-  };
-  summary.getRow(4).height = 52;
-
-  // Spacer
-  summary.getRow(5).height = 14;
-
-  // Contents heading
-  summary.mergeCells('A6:C6');
-  const catTitle = summary.getCell('A6');
-  catTitle.value = 'Contents';
-  catTitle.font = { size: 14, bold: true, color: { argb: TITLE_FG } };
-  catTitle.alignment = { horizontal: 'left', vertical: 'middle' };
-  summary.getRow(6).height = 28;
-
-  // Contents table header
-  const tblHeader = summary.getRow(7);
-  tblHeader.values = ['Category', 'Items', 'Sheet Name'];
-  tblHeader.height = 26;
-  tblHeader.eachCell(cell => {
-    cell.font = { size: 11, bold: true, color: { argb: HEADER_FG } };
-    cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: HEADER_BG } };
-    cell.alignment = { horizontal: 'left', vertical: 'middle', indent: 1 };
-    cell.border = { bottom: { style: 'medium', color: { argb: 'FF000000' } } };
-  });
-
-  // Contents rows
-  let grandTotal = 0;
-  const catRows = [];
-  for (const key of ALL_STORES) {
-    const cfg = COLLECTIONS[key];
-    const count = state.collections[key].length;
-    grandTotal += count;
-    catRows.push({ label: cfg.label, count });
-  }
-  catRows.forEach((c, idx) => {
-    const row = summary.getRow(8 + idx);
-    row.values = [c.label, c.count, c.label];
-    row.height = 22;
-    row.eachCell((cell, colIdx) => {
-      cell.font = { size: 11, name: 'Calibri' };
-      cell.alignment = { horizontal: 'left', vertical: 'middle', indent: 1 };
-      cell.border = { bottom: { style: 'hair', color: { argb: ROW_BORDER } } };
-      if (idx % 2 === 1) {
-        cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: ROW_ALT } };
-      }
-    });
-    row.getCell(2).font = { size: 11, bold: true, name: 'Calibri' };
-  });
-
-  // Grand total row
-  const grandRow = summary.getRow(8 + catRows.length);
-  grandRow.values = ['Total', grandTotal, ''];
-  grandRow.height = 26;
-  grandRow.eachCell(cell => {
-    cell.font = { size: 11, bold: true, name: 'Calibri' };
-    cell.alignment = { horizontal: 'left', vertical: 'middle', indent: 1 };
-    cell.border = {
-      top:    { style: 'thin', color: { argb: 'FF000000' } },
-      bottom: { style: 'double', color: { argb: 'FF000000' } },
-    };
-  });
-
-  // =========================================================
-  // COLLECTION SHEETS (one per category)
-  // =========================================================
-  for (const key of ALL_STORES) {
-    const cfg = COLLECTIONS[key];
-    const items = state.collections[key].slice();
-
-    // Sort alphabetically, matching the UI
-    const sortKey = cfg.sortField || 'title';
-    items.sort((a, b) => (a[sortKey] || '').toLowerCase().localeCompare((b[sortKey] || '').toLowerCase()));
-
-    const sheet = workbook.addWorksheet(cfg.label, {
-      properties: { defaultRowHeight: 22, tabColor: { argb: 'FF6E6E73' } },
-      views: [{ state: 'frozen', ySplit: 1, showGridLines: false }],
-    });
-
-    // Column definitions
-    const cols = [];
-    cfg.fields.forEach(field => {
-      const meta = FIELD_META[field];
-      const isWrap = field === 'notes' || field === 'body';
-      const isMono = ['email','password','username','phone','number','accountNumber','countryCode'].includes(field);
-      cols.push({
-        key: field,
-        header: meta ? meta.label : field,
-        isWrap,
-        isMono,
-      });
-    });
-    cols.push({ key: '__createdAt', header: 'Created', isDate: true, isMono: false, isWrap: false });
-    cols.push({ key: '__updatedAt', header: 'Updated', isDate: true, isMono: false, isWrap: false });
-
-    // Header row
-    const headerRow = sheet.getRow(1);
-    headerRow.height = 28;
-    cols.forEach((col, idx) => {
-      const cell = headerRow.getCell(idx + 1);
-      cell.value = col.header;
-      cell.font = { size: 11, bold: true, color: { argb: HEADER_FG } };
-      cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: HEADER_BG } };
-      cell.alignment = { horizontal: 'left', vertical: 'middle', indent: 1 };
-      cell.border = { bottom: { style: 'medium', color: { argb: 'FF000000' } } };
-    });
-
-    // Empty state row
-    if (items.length === 0) {
-      sheet.mergeCells(2, 1, 2, cols.length);
-      const emptyCell = sheet.getCell(2, 1);
-      emptyCell.value = `No ${cfg.label.toLowerCase()} saved yet`;
-      emptyCell.font = { size: 11, italic: true, color: { argb: MUTED_FG } };
-      emptyCell.alignment = { horizontal: 'center', vertical: 'middle' };
-      sheet.getRow(2).height = 44;
-    } else {
-      // Data rows
-      items.forEach((item, rowIdx) => {
-        const row = sheet.getRow(rowIdx + 2);
-        row.height = 22;
-
-        cols.forEach((col, colIdx) => {
-          const cell = row.getCell(colIdx + 1);
-
-          let val;
-          if (col.key === '__createdAt') {
-            val = item.createdAt ? new Date(item.createdAt) : null;
-          } else if (col.key === '__updatedAt') {
-            val = item.updatedAt ? new Date(item.updatedAt) : null;
-          } else {
-            val = item[col.key] || '';
-          }
-
-          cell.value = val;
-
-          // Font
-          cell.font = {
-            size: 10,
-            name: col.isMono ? 'Consolas' : 'Calibri',
-          };
-
-          // Alignment
-          cell.alignment = {
-            horizontal: 'left',
-            vertical: 'middle',
-            wrapText: col.isWrap,
-            indent: 1,
-          };
-
-          // Date format
-          if (col.isDate && val instanceof Date) {
-            cell.numFmt = 'yyyy-mm-dd hh:mm';
-          }
-
-          // Border
-          cell.border = { bottom: { style: 'hair', color: { argb: ROW_BORDER } } };
-
-          // Alternating row banding
-          if (rowIdx % 2 === 1) {
-            cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: ROW_ALT } };
-          }
-        });
-
-        // Grow row height for wrapped content
-        let maxLines = 1;
-        cols.forEach(c => {
-          if (c.isWrap && item[c.key]) {
-            const text = String(item[c.key]);
-            const lineCount = text.split('\n').length + Math.floor(text.length / 60);
-            if (lineCount > maxLines) maxLines = lineCount;
-          }
-        });
-        if (maxLines > 1) row.height = Math.min(maxLines * 15 + 8, 240);
-      });
-
-      // Auto-filter on the header row
-      sheet.autoFilter = {
-        from: { row: 1, column: 1 },
-        to:   { row: 1, column: cols.length },
-      };
-    }
-
-    // Column widths — auto-sized based on content
-    cols.forEach((col, idx) => {
-      let maxLen = String(col.header).length;
-      items.forEach(item => {
-        let val;
-        if (col.key === '__createdAt' || col.key === '__updatedAt') {
-          val = '2024-01-01 00:00';
-        } else {
-          val = String(item[col.key] || '');
-        }
-        const firstLineLen = val.split('\n')[0].length;
-        if (firstLineLen > maxLen) maxLen = firstLineLen;
-      });
-
-      let width;
-      if (col.isWrap) {
-        width = Math.min(Math.max(maxLen + 2, 30), 70);
-      } else if (col.isMono) {
-        width = Math.min(Math.max(maxLen + 3, 16), 44);
-      } else {
-        width = Math.min(Math.max(maxLen + 4, 14), 40);
-      }
-      sheet.getColumn(idx + 1).width = width;
-    });
-  }
-
-  // =========================================================
-  // WRITE & DOWNLOAD
-  // =========================================================
-  const buffer = await workbook.xlsx.writeBuffer();
-  const blob = new Blob([buffer], {
-    type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-  });
-
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  const dateStr = new Date().toISOString().slice(0, 10);
-  a.download = `vault-export-${dateStr}.xlsx`;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 2000);
-
-  return true;
-}
-
-function openExcelExportConfirm() {
-  const total = ALL_STORES.reduce((sum, k) => sum + state.collections[k].length, 0);
-  if (total === 0) {
-    toast('No data to export');
-    return;
-  }
-
-  const modal = openModal(`
-    <div class="modal confirm-modal">
-      <h2 class="confirm-title">Export to Excel?</h2>
-      <p class="confirm-text">
-        This creates an <strong>.xlsx</strong> file with all <strong>${total}</strong> saved item${total === 1 ? '' : 's'} — including
-        <strong style="color:var(--danger)">decrypted passwords</strong>, account numbers, and notes.
-        <br><br>
-        Anyone who opens the file can read everything. Keep it secure and delete it when you're done.
-      </p>
-      <div class="modal-actions">
-        <button class="btn" data-act="close-modal">Cancel</button>
-        <button class="btn btn-primary" id="excelExportConfirmBtn">${ICON.excel}<span>Export</span></button>
-      </div>
-    </div>
-  `);
-
-  modal.querySelector('#excelExportConfirmBtn').addEventListener('click', async () => {
-    const btn = modal.querySelector('#excelExportConfirmBtn');
-    btn.disabled = true;
-    btn.innerHTML = 'Generating…';
-    try {
-      await exportExcel();
-      closeModal(modal);
-      toast('Excel file downloaded');
-    } catch (err) {
-      console.error(err);
-      closeModal(modal);
-      toast('Export failed: ' + (err.message || 'unknown'));
-    }
-  });
-}
-
-/* ============================================================
-   SUPABASE CLOUD SYNC
-   ============================================================ */
-const SQL_SETUP = `-- Run once in Supabase → SQL Editor
-create extension if not exists "pgcrypto";
-
-create table if not exists public.vault_meta (
-  id text primary key,
-  payload jsonb not null,
-  created_at timestamptz not null default now(),
-  updated_at timestamptz not null default now(),
-  constraint vault_meta_id_len      check (char_length(id) between 1 and 200),
-  constraint vault_meta_payload_obj check (jsonb_typeof(payload) = 'object')
-);
-
-create table if not exists public.vault_items (
-  id uuid primary key,
-  vault_id text not null,
-  collection text not null,
-  created_at bigint not null default 0,
-  updated_at bigint not null default 0,
-  deleted boolean not null default false,
-  blob jsonb not null,
-  constraint vault_items_collection_chk check (collection in ('accounts','banks','phones','notes')),
-  constraint vault_items_blob_obj       check (jsonb_typeof(blob) = 'object')
-);
-
-create index if not exists vault_items_vault_idx         on public.vault_items (vault_id);
-create index if not exists vault_items_vault_coll_idx    on public.vault_items (vault_id, collection);
-create index if not exists vault_items_vault_updated_idx on public.vault_items (vault_id, updated_at desc);
-create index if not exists vault_items_deleted_idx       on public.vault_items (deleted) where deleted = true;
-
-alter table public.vault_meta  enable row level security;
-alter table public.vault_items enable row level security;
-
-drop policy if exists "vault_meta_all" on public.vault_meta;
-drop policy if exists "vault_items_all" on public.vault_items;
-
-create policy "vault_meta_all"  on public.vault_meta  for all to anon, authenticated using (true) with check (true);
-create policy "vault_items_all" on public.vault_items for all to anon, authenticated using (true) with check (true);
-
-grant usage on schema public to anon, authenticated;
-grant select, insert, update, delete on public.vault_meta  to anon, authenticated;
-grant select, insert, update, delete on public.vault_items to anon, authenticated;
-
-create or replace function public.touch_vault_meta()
-returns trigger language plpgsql as $$
-begin
-  new.updated_at = now();
-  return new;
-end;
-$$;
-
-drop trigger if exists vault_meta_touch on public.vault_meta;
-create trigger vault_meta_touch
-  before update on public.vault_meta
-  for each row execute function public.touch_vault_meta();`;
-
 let sbClient = null;
-let sbConfigKey = '';
 
 function loadSupabaseSDK() {
   return new Promise((resolve, reject) => {
@@ -1131,40 +720,41 @@ function loadSupabaseSDK() {
     s.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
     s.onload = () => {
       if (window.supabase && typeof window.supabase.createClient === 'function') resolve(window.supabase);
-      else reject(new Error('Supabase SDK loaded but createClient is missing'));
+      else reject(new Error('Supabase SDK did not load correctly'));
     };
-    s.onerror = () => reject(new Error('Could not load Supabase SDK — are you online?'));
+    s.onerror = () => reject(new Error('Could not load Supabase SDK — check internet'));
     document.head.appendChild(s);
   });
 }
-async function cloudClient(cfg) {
-  const key = cfg.url + '|' + cfg.anonKey;
-  if (sbClient && sbConfigKey === key) return sbClient;
+
+async function cloudClient() {
+  if (sbClient) return sbClient;
   const lib = await loadSupabaseSDK();
-  sbClient = lib.createClient(cfg.url, cfg.anonKey);
-  sbConfigKey = key;
+  sbClient = lib.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
   return sbClient;
 }
-function cloudConfigured() { return !!(state.cloud && state.cloud.url && state.cloud.anonKey && state.cloud.vaultId); }
-function hasOpenModal() { return document.querySelector('.modal-backdrop') !== null; }
 
+/* ============================================================
+   CLOUD SYNC — with tombstone-safe pull and conflict-safe push
+   ============================================================ */
 async function cloudPull() {
-  const cfg = state.cloud;
-  const client = await cloudClient(cfg);
-  const { data: rows, error } = await client.from('vault_items').select('*').eq('vault_id', cfg.vaultId);
+  const client = await cloudClient();
+  const { data: rows, error } = await client
+    .from('vault_items')
+    .select('*')
+    .eq('vault_id', state.vaultId);
   if (error) throw error;
-  const list = rows || [];
-  if (!list.length) return { changed: 0, total: 0 };
 
+  const list = rows || [];
+  cloudState = new Map(list.map(r => [r.id, r]));
+
+  // Skip any cloud item with a matching local tombstone — deletion wins
   const tombstoneIds = new Set(state.tombstones.map(t => t.id));
 
-  let changed = 0, processed = 0;
+  let changed = 0;
   for (const row of list) {
     const key = row.collection;
     if (!COLLECTIONS[key]) continue;
-    processed++;
-
-    // Skip anything we've locally deleted — prevents deleted items from returning
     if (tombstoneIds.has(row.id)) continue;
 
     if (row.deleted) {
@@ -1174,14 +764,12 @@ async function cloudPull() {
         state.collections[key] = state.collections[key].filter(x => x.id !== row.id);
         changed++;
       }
-      const t = state.tombstones.find(t => t.id === row.id);
-      if (t) { await idbDel('tombstones', row.id); state.tombstones = state.tombstones.filter(x => x.id !== row.id); }
       continue;
     }
 
     let data;
     try { data = await decryptObj(state.key, row.blob); }
-    catch { continue; }
+    catch { continue; } // Wrong key for this row, skip
 
     const existing = state.collections[key].find(x => x.id === row.id);
     if (existing && (existing.updatedAt || 0) >= (row.updated_at || 0)) continue;
@@ -1194,52 +782,74 @@ async function cloudPull() {
     else state.collections[key].push(item);
     changed++;
   }
-  return { changed, total: processed };
+  return { changed, total: list.length };
 }
 
-async function cloudPush(force = false) {
-  const cfg = state.cloud;
-  const client = await cloudClient(cfg);
+async function cloudPush() {
+  const client = await cloudClient();
   const vault = await idbGet('meta', 'vault');
   if (!vault) throw new Error('Vault metadata missing');
 
-  if (!force) {
-    const { data: existingMeta, error: metaFetchErr } = await client
-      .from('vault_meta').select('*').eq('id', cfg.vaultId).maybeSingle();
-    if (metaFetchErr) throw metaFetchErr;
+  // Verify this vault belongs to us (unless vault_meta doesn't exist yet)
+  const { data: existingMeta, error: metaErr } = await client
+    .from('vault_meta').select('*').eq('id', state.vaultId).maybeSingle();
+  if (metaErr) throw metaErr;
 
-    if (existingMeta && existingMeta.payload && existingMeta.payload.verifier) {
-      try {
-        const v = await decryptObj(state.key, existingMeta.payload.verifier);
-        if (v.magic !== VERIFIER_MAGIC) throw new Error('bad');
-      } catch {
-        throw new Error('This Vault ID already belongs to a different master password. Restore that vault instead of pushing.');
-      }
+  if (existingMeta && existingMeta.payload && existingMeta.payload.verifier) {
+    try {
+      const v = await decryptObj(state.key, existingMeta.payload.verifier);
+      if (v.magic !== VERIFIER_MAGIC) throw new Error('bad');
+    } catch {
+      throw new Error('Vault metadata mismatch — password may have been changed on another device');
     }
   }
 
-  const { error: metaErr } = await client.from('vault_meta').upsert({
-    id: cfg.vaultId,
+  // Upsert vault metadata
+  const { error: upsertErr } = await client.from('vault_meta').upsert({
+    id: state.vaultId,
     payload: { salt: vault.salt, iters: vault.iters, verifier: vault.verifier },
     updated_at: new Date().toISOString(),
   });
-  if (metaErr) throw metaErr;
+  if (upsertErr) throw upsertErr;
 
   const rows = [];
-  // Tombstones first so deletions propagate immediately
+
+  // Tombstones first — deletions always win
   for (const t of state.tombstones) {
-    rows.push({ id: t.id, vault_id: cfg.vaultId, collection: t.collection, created_at: t.at, updated_at: t.at, deleted: true, blob: { iv: '', ct: '' } });
+    rows.push({
+      id: t.id,
+      vault_id: state.vaultId,
+      collection: t.collection,
+      created_at: t.at,
+      updated_at: Date.now(),
+      deleted: true,
+      blob: { iv: '', ct: '' },
+    });
   }
+
+  // Items: skip if cloud has newer version OR cloud is deleted
   for (const key of ALL_STORES) {
     for (const item of state.collections[key]) {
-      const cfgC = COLLECTIONS[key];
+      const cloudRow = cloudState.get(item.id);
+      if (cloudRow && (cloudRow.deleted || cloudRow.updated_at >= item.updatedAt)) continue;
+
+      const cfg = COLLECTIONS[key];
       const data = {};
-      cfgC.fields.forEach(f => { data[f] = item[f] || ''; });
+      cfg.fields.forEach(f => { data[f] = item[f] || ''; });
       const blob = await encryptObj(state.key, data);
-      rows.push({ id: item.id, vault_id: cfg.vaultId, collection: key, created_at: item.createdAt, updated_at: item.updatedAt, deleted: false, blob });
+      rows.push({
+        id: item.id,
+        vault_id: state.vaultId,
+        collection: key,
+        created_at: item.createdAt,
+        updated_at: item.updatedAt,
+        deleted: false,
+        blob,
+      });
     }
   }
 
+  // Batch upload
   for (let i = 0; i < rows.length; i += 200) {
     const chunk = rows.slice(i, i + 200);
     const { error } = await client.from('vault_items').upsert(chunk);
@@ -1248,23 +858,23 @@ async function cloudPush(force = false) {
   return rows.length;
 }
 
-async function cloudWipeItems() {
-  if (!cloudConfigured()) return false;
+async function cloudDeleteAll() {
   try {
-    const client = await cloudClient(state.cloud);
-    const { error } = await client.from('vault_items').delete().eq('vault_id', state.cloud.vaultId);
-    if (error) throw error;
+    const client = await cloudClient();
+    await client.from('vault_items').delete().eq('vault_id', state.vaultId);
+    await client.from('vault_meta').delete().eq('id', state.vaultId);
     return true;
   } catch (e) { console.warn('Remote wipe failed:', e); return false; }
 }
 
 async function cloudSync(silent) {
-  if (!state.key) return { ok: false };
-  if (!cloudConfigured()) {
-    if (!silent) toast('Cloud sync is not configured');
-    return { ok: false };
-  }
+  if (!state.key || !state.vaultId) return { ok: false };
   if (syncInProgress) return { ok: false, busy: true };
+  if (!navigator.onLine) {
+    updateSyncIndicator('offline');
+    if (!silent) toast('Offline — will sync when connected');
+    return { ok: false, offline: true };
+  }
 
   syncInProgress = true;
   updateSyncIndicator('syncing');
@@ -1272,6 +882,7 @@ async function cloudSync(silent) {
   try {
     const pullRes = await cloudPull();
     const pushed = await cloudPush();
+
     for (const t of state.tombstones) await idbDel('tombstones', t.id);
     state.tombstones = [];
 
@@ -1285,7 +896,7 @@ async function cloudSync(silent) {
 
     return { ok: true, changed: pullRes.changed, pushed };
   } catch (err) {
-    console.error(err);
+    console.error('Sync error:', err);
     updateSyncIndicator('error');
     if (!silent) toast('Sync failed: ' + (err.message || 'unknown error'));
     return { ok: false, error: err };
@@ -1295,13 +906,12 @@ async function cloudSync(silent) {
 }
 
 function maybeAutoSync() {
-  if (!state.cloud || !state.cloud.autoSync) return;
-  if (!cloudConfigured()) return;
+  if (!state.autoSync || !state.key || !state.vaultId) return;
   clearTimeout(syncTimer);
   syncTimer = setTimeout(async () => {
     if (syncInProgress) { setTimeout(maybeAutoSync, 500); return; }
     await cloudSync(true);
-  }, 900);
+  }, 700);
 }
 
 /* ============================================================
@@ -1309,7 +919,7 @@ function maybeAutoSync() {
    ============================================================ */
 function startAutoSync() {
   stopAutoSync();
-  if (!cloudConfigured() || !state.cloud.autoSync) return;
+  if (!state.autoSync) return;
   autoSyncInterval = setInterval(() => {
     if (document.visibilityState === 'visible' && state.key && !syncInProgress && !hasOpenModal()) {
       cloudSync(true);
@@ -1321,7 +931,7 @@ function stopAutoSync() {
   if (syncTimer) { clearTimeout(syncTimer); syncTimer = null; }
 }
 function triggerAutoSyncFromEvent() {
-  if (!state.key || !cloudConfigured() || !state.cloud.autoSync) return;
+  if (!state.key || !state.autoSync) return;
   if (syncInProgress || hasOpenModal()) return;
   if (Date.now() - lastAutoSyncAttempt < MIN_SYNC_INTERVAL_MS) return;
   lastAutoSyncAttempt = Date.now();
@@ -1332,7 +942,7 @@ document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'visible') triggerAutoSyncFromEvent();
 });
 window.addEventListener('online', () => {
-  if (!state.key || !cloudConfigured() || !state.cloud.autoSync) return;
+  if (!state.key || !state.autoSync) return;
   if (syncInProgress) return;
   lastAutoSyncAttempt = Date.now();
   cloudSync(true);
@@ -1359,7 +969,7 @@ function toast(message) {
   const el = document.createElement('div');
   el.className = 'toast'; el.textContent = message;
   root.appendChild(el);
-  setTimeout(() => { el.classList.add('out'); setTimeout(() => el.remove(), 320); }, 1900);
+  setTimeout(() => { el.classList.add('out'); setTimeout(() => el.remove(), 320); }, 2200);
 }
 async function copyText(text) {
   try { if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(text); return true; } } catch {}
@@ -1385,6 +995,7 @@ function openModal(html) {
 }
 function closeModal(backdrop) { if (!backdrop || !backdrop.parentNode) return; backdrop.classList.remove('open'); setTimeout(() => backdrop.remove(), 320); }
 function closeAllModals() { document.querySelectorAll('.modal-backdrop').forEach(closeModal); }
+function hasOpenModal() { return document.querySelector('.modal-backdrop') !== null; }
 
 document.addEventListener('click', (e) => { if (e.target.classList && e.target.classList.contains('modal-backdrop')) closeModal(e.target); });
 document.addEventListener('keydown', (e) => {
@@ -1396,134 +1007,234 @@ document.addEventListener('keydown', (e) => {
 });
 
 /* ============================================================
-   LOCK SCREEN
+   LOCK SCREEN — unified entry
    ============================================================ */
-function renderLockScreen(mode) {
+function renderLockScreen() {
   const ls = document.getElementById('lockScreen');
   ls.classList.remove('hidden');
   ls.scrollTop = 0;
 
-  if (mode === 'setup') {
-    ls.innerHTML = `
-      <div class="lock-card">
-        <div class="lock-badge">${ICON.lock}</div>
-        <h1 class="lock-title">Welcome to Vault</h1>
-        <p class="lock-sub"><strong>Restore your vault</strong> if you already use Vault on another device. Otherwise, create a new vault.</p>
-        <button type="button" class="btn btn-primary btn-lg" data-act="cloud-restore">${ICON.cloud}<span>Restore vault from cloud</span></button>
-        <div class="lock-divider"><span class="line"></span><span class="text">OR</span><span class="line"></span></div>
-        <button type="button" class="btn btn-lg" data-act="setup-new">${ICON.plus}<span>Create a new vault</span></button>
-        <p class="lock-foot">${ICON.shield}<span>AES-256-GCM · PBKDF2 · Cloud sync enabled</span></p>
-      </div>`;
-    ls.querySelector('[data-act="setup-new"]').addEventListener('click', () => renderLockScreen('setup-form'));
-    return;
-  }
-
-  if (mode === 'setup-form') {
-    ls.innerHTML = `
-      <div class="lock-card">
-        <div class="lock-badge">${ICON.lock}</div>
-        <h1 class="lock-title">Create your vault</h1>
-        <p class="lock-sub">Choose a master password. It never leaves this device and cannot be recovered.<br><span style="color:var(--text-3);font-size:12.5px;">A new vault starts empty. If you have data on another device, go back and restore instead.</span></p>
-        <form id="lockForm" class="lock-form" autocomplete="off">
-          <div class="input-wrap">${ICON.lock}<input type="password" id="lockPw" placeholder="Master password" autocomplete="new-password" autofocus></div>
-          <div class="input-wrap">${ICON.check}<input type="password" id="lockPw2" placeholder="Confirm master password" autocomplete="new-password"></div>
-          <div class="lock-error" id="lockError"></div>
-          <button type="submit" class="btn btn-primary lock-btn" id="lockSubmit">Create Vault</button>
-        </form>
-        <button type="button" class="lock-restore" data-act="back-setup">← Back</button>
-        <p class="lock-foot">${ICON.shield}<span>AES-256-GCM · PBKDF2 · Stored locally only</span></p>
-      </div>`;
-    bindPasswordForm(ls, true);
-    ls.querySelector('[data-act="back-setup"]').addEventListener('click', () => renderLockScreen('setup'));
-    return;
-  }
-
   ls.innerHTML = `
     <div class="lock-card">
       <div class="lock-badge">${ICON.lock}</div>
-      <h1 class="lock-title">Welcome back</h1>
-      <p class="lock-sub">Enter your master password to unlock your saved accounts.</p>
+      <h1 class="lock-title">Welcome to Vault</h1>
+      <p class="lock-sub">
+        Enter your master password to unlock or create your vault.
+        <br><span style="color:var(--text-3);font-size:12.5px;">The same password syncs across all your devices.</span>
+      </p>
       <form id="lockForm" class="lock-form" autocomplete="off">
-        <div class="input-wrap">${ICON.lock}<input type="password" id="lockPw" placeholder="Master password" autocomplete="current-password" autofocus></div>
+        <div class="input-wrap">
+          ${ICON.lock}
+          <input type="password" id="lockPw" placeholder="Master password" autocomplete="current-password" autofocus>
+          <button type="button" class="icon-btn sm" id="lockPwToggle" aria-label="Show password">${ICON.eye}</button>
+        </div>
         <div class="lock-error" id="lockError"></div>
-        <button type="submit" class="btn btn-primary lock-btn" id="lockSubmit">Unlock</button>
+        <button type="submit" class="btn btn-primary lock-btn" id="lockSubmit">Enter Vault</button>
       </form>
-      <button type="button" class="lock-restore" data-act="cloud-restore">Restore a different vault</button>
-      <p class="lock-foot">${ICON.shield}<span>AES-256-GCM · PBKDF2 · Stored locally only</span></p>
-    </div>`;
-  bindPasswordForm(ls, false);
-}
+      <p class="lock-foot">${ICON.shield}<span>AES-256-GCM · Auto-sync · No account needed</span></p>
+    </div>
+  `;
 
-function bindPasswordForm(container, isSetup) {
-  const form = container.querySelector('#lockForm');
-  const errEl = container.querySelector('#lockError');
-  const btn = container.querySelector('#lockSubmit');
-  const card = container.querySelector('.lock-card');
-  setTimeout(() => { const i = container.querySelector('#lockPw'); if (i) i.focus(); }, 120);
+  const form = ls.querySelector('#lockForm');
+  const input = ls.querySelector('#lockPw');
+  const toggle = ls.querySelector('#lockPwToggle');
+  const errEl = ls.querySelector('#lockError');
+  const btn = ls.querySelector('#lockSubmit');
+  const card = ls.querySelector('.lock-card');
+
+  toggle.addEventListener('click', () => {
+    const showing = input.type === 'text';
+    input.type = showing ? 'password' : 'text';
+    toggle.innerHTML = showing ? ICON.eye : ICON.eyeOff;
+  });
+
+  setTimeout(() => input.focus(), 120);
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     errEl.textContent = '';
-    const pw = container.querySelector('#lockPw').value;
+    const pw = input.value;
 
-    if (isSetup) {
-      const pw2 = container.querySelector('#lockPw2').value;
-      if (pw.length < 4) { errEl.textContent = 'Use at least 4 characters.'; return; }
-      if (pw !== pw2) { errEl.textContent = 'Passwords do not match.'; return; }
-      btn.disabled = true; btn.textContent = 'Creating vault…';
-      try {
-        await setupVault(pw);
+    if (pw.length < 4) { errEl.textContent = 'Use at least 4 characters.'; return; }
+
+    btn.disabled = true;
+    btn.textContent = 'Please wait…';
+
+    try {
+      const result = await attemptUnlockOrCreate(pw);
+
+      if (result.success) {
         await loadAllCollections();
         await loadTombstones();
-        await loadCloudConfig();
+        await loadAutoSyncPref();
 
-        if (state.cloud.url && state.cloud.anonKey && !state.cloud.vaultId) {
-          const newVaultId = uid();
-          await saveCloudConfig({ ...state.cloud, vaultId: newVaultId, autoSync: true });
-        }
-
-        showApp();
-        toast(cloudConfigured() ? 'Vault created · cloud sync enabled' : 'Vault created');
-      } catch (err) {
-        errEl.textContent = err.message || 'Could not create vault.';
-        btn.disabled = false; btn.textContent = 'Create Vault';
-      }
-    } else {
-      if (!pw) { errEl.textContent = 'Enter your master password.'; return; }
-      btn.disabled = true; btn.textContent = 'Unlocking…';
-      try {
-        await unlockVault(pw);
-        await loadAllCollections();
-        await loadTombstones();
-        await loadCloudConfig();
-
-        const totalLocal = ALL_STORES.reduce((s, k) => s + state.collections[k].length, 0);
-        if (cloudConfigured() && totalLocal === 0) {
+        // Pull any pending remote changes on unlock
+        if (navigator.onLine) {
           btn.textContent = 'Syncing…';
           try { await cloudSync(true); } catch (err) { console.warn('Initial sync failed:', err); }
         }
 
         showApp();
-      } catch {
-        errEl.textContent = 'Incorrect master password.';
-        btn.disabled = false; btn.textContent = 'Unlock';
+        if (result.created) toast('New vault created');
+        else if (result.fromCloud) toast('Vault restored from cloud');
+      } else {
+        errEl.textContent = result.error || 'Could not unlock';
+        btn.disabled = false;
+        btn.textContent = 'Enter Vault';
         card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake');
       }
+    } catch (err) {
+      console.error(err);
+      errEl.textContent = 'Error: ' + (err.message || 'unknown');
+      btn.disabled = false;
+      btn.textContent = 'Enter Vault';
     }
   });
 }
 
+/* ============================================================
+   ATTEMPT UNLOCK OR CREATE
+   ============================================================ */
+async function attemptUnlockOrCreate(password) {
+  const derivedVaultId = await deriveVaultId(password);
+  const localVault = await idbGet('meta', 'vault');
+
+  /* Case 1: local vault exists and matches derived vault ID */
+  if (localVault && localVault.vaultId === derivedVaultId) {
+    try {
+      const key = await deriveKey(password, unb64(localVault.salt), localVault.iters);
+      const v = await decryptObj(key, localVault.verifier);
+      if (v.magic !== VERIFIER_MAGIC) throw new Error('bad');
+
+      state.key = key;
+      state.vaultId = derivedVaultId;
+      return { success: true, fromLocal: true };
+    } catch {
+      return { success: false, error: 'Incorrect password' };
+    }
+  }
+
+  /* Case 2: local vault exists but different vault ID (password changed elsewhere or new password) */
+  if (localVault && localVault.vaultId !== derivedVaultId) {
+    // Try cloud — maybe the password was changed on another device
+    if (!navigator.onLine) {
+      return { success: false, error: 'Wrong password. Connect to internet to check for updates.' };
+    }
+    try {
+      const client = await cloudClient();
+      const { data, error } = await client
+        .from('vault_meta').select('*').eq('id', derivedVaultId).maybeSingle();
+      if (error) throw error;
+      if (!data) {
+        return { success: false, error: 'Incorrect password' };
+      }
+
+      const key = await deriveKey(password, unb64(data.payload.salt), data.payload.iters);
+      try {
+        const v = await decryptObj(key, data.payload.verifier);
+        if (v.magic !== VERIFIER_MAGIC) throw new Error('bad');
+      } catch {
+        return { success: false, error: 'Incorrect password' };
+      }
+
+      // Password was changed elsewhere — clear old local data, use cloud
+      for (const s of ALL_STORES) await idbClear(s);
+      await idbClear('tombstones');
+
+      await idbPut('meta', {
+        key: 'vault',
+        salt: data.payload.salt,
+        iters: data.payload.iters,
+        verifier: data.payload.verifier,
+        vaultId: derivedVaultId,
+      });
+
+      state.key = key;
+      state.vaultId = derivedVaultId;
+      return { success: true, fromCloud: true };
+    } catch (err) {
+      console.error(err);
+      return { success: false, error: 'Could not reach cloud' };
+    }
+  }
+
+  /* Case 3: no local vault — try cloud, else create new */
+  if (!navigator.onLine) {
+    // No local vault + offline → create new local vault, will sync when online
+    return await createNewVault(password, derivedVaultId);
+  }
+
+  try {
+    const client = await cloudClient();
+    const { data, error } = await client
+      .from('vault_meta').select('*').eq('id', derivedVaultId).maybeSingle();
+    if (error) throw error;
+
+    if (data && data.payload) {
+      // Cloud has this vault — verify password
+      const key = await deriveKey(password, unb64(data.payload.salt), data.payload.iters);
+      try {
+        const v = await decryptObj(key, data.payload.verifier);
+        if (v.magic !== VERIFIER_MAGIC) throw new Error('bad');
+      } catch {
+        return { success: false, error: 'Incorrect password' };
+      }
+
+      // Save metadata locally
+      await idbPut('meta', {
+        key: 'vault',
+        salt: data.payload.salt,
+        iters: data.payload.iters,
+        verifier: data.payload.verifier,
+        vaultId: derivedVaultId,
+      });
+
+      state.key = key;
+      state.vaultId = derivedVaultId;
+      return { success: true, fromCloud: true };
+    }
+
+    // No cloud vault found with this password — create new
+    return await createNewVault(password, derivedVaultId);
+  } catch (err) {
+    console.error(err);
+    return { success: false, error: 'Could not reach cloud: ' + (err.message || 'unknown') };
+  }
+}
+
+async function createNewVault(password, derivedVaultId) {
+  const salt = crypto.getRandomValues(new Uint8Array(16));
+  const key = await deriveKey(password, salt, ITERATIONS);
+  const verifier = await encryptObj(key, { magic: VERIFIER_MAGIC });
+
+  await idbPut('meta', {
+    key: 'vault',
+    salt: b64(salt),
+    iters: ITERATIONS,
+    verifier,
+    vaultId: derivedVaultId,
+  });
+
+  state.key = key;
+  state.vaultId = derivedVaultId;
+  return { success: true, created: true };
+}
+
+/* ============================================================
+   APP DISPLAY
+   ============================================================ */
 function showApp() {
   document.getElementById('lockScreen').classList.add('hidden');
   document.getElementById('app').classList.add('ready');
-  updateSyncIndicator(cloudConfigured() ? 'idle' : 'off');
+  updateSyncIndicator(navigator.onLine ? 'idle' : 'offline');
   render();
-  if (cloudConfigured() && state.cloud.autoSync) startAutoSync();
+  if (state.autoSync) startAutoSync();
 }
 
 function lockVault() {
   stopAutoSync();
   state.key = null;
+  state.vaultId = '';
   for (const k of ALL_STORES) state.collections[k] = [];
   for (const k of ALL_STORES) state.filters[k] = { query:'', filter:'all' };
   state.tombstones = [];
@@ -1531,8 +1242,7 @@ function lockVault() {
   closeAllModals(); closeMenus();
   document.getElementById('viewRoot').innerHTML = '';
   document.getElementById('app').classList.remove('ready');
-  updateSyncIndicator('off');
-  renderLockScreen('unlock');
+  renderLockScreen();
 }
 
 /* ============================================================
@@ -1596,7 +1306,7 @@ function dashboardView() {
     <div class="page-head">
       <div>
         <h1 class="page-title">${greeting()}</h1>
-        <p class="page-sub">Your vault is unlocked and everything is stored on this device.</p>
+        <p class="page-sub">Your vault is unlocked and syncing automatically.</p>
       </div>
       <button class="btn btn-primary" data-act="quick-add">${ICON.plus}<span>Quick Add</span></button>
     </div>
@@ -1900,7 +1610,7 @@ function confirmDeleteItem(key, id) {
   const modal = openModal(`
     <div class="modal confirm-modal">
       <h2 class="confirm-title">Delete this ${cfg.singular.toLowerCase()}?</h2>
-      <p class="confirm-text">“${esc(cfg.title(item))}” will be permanently removed from this device${cloudConfigured() ? ' and from the cloud backup' : ''}. This cannot be undone.</p>
+      <p class="confirm-text">“${esc(cfg.title(item))}” will be permanently removed from this device and from the cloud. This cannot be undone.</p>
       <div class="modal-actions">
         <button class="btn" data-act="close-modal">Cancel</button>
         <button class="btn btn-danger" id="confirmDeleteBtn">${ICON.trash}<span>Delete</span></button>
@@ -1938,203 +1648,233 @@ function openQuickAdd() {
 }
 
 /* ============================================================
-   SUPABASE CONFIG MODAL
+   EXCEL EXPORT — detailed, categorized, formatted
    ============================================================ */
-function openCloudConfig() {
-  const cfg = state.cloud || {};
-  const url = cfg.url || DEFAULT_CLOUD.url;
-  const anonKey = cfg.anonKey || DEFAULT_CLOUD.anonKey;
-  const vaultId = cfg.vaultId || uid();
-  const modal = openModal(`
-    <div class="modal form-modal">
-      <div class="modal-head"><h2>Connect Supabase</h2><button class="icon-btn" data-act="close-modal" aria-label="Close">${ICON.x}</button></div>
-      <form id="cloudForm" autocomplete="off">
-        <div class="field">
-          <label for="cf_url">Supabase URL</label>
-          <div class="input-wrap">${ICON.cloud}<input id="cf_url" type="url" placeholder="https://xxxxx.supabase.co" value="${esc(url)}"></div>
-        </div>
-        <div class="field">
-          <label for="cf_key">Anon public key</label>
-          <div class="input-wrap">${ICON.key}<input id="cf_key" type="text" placeholder="eyJhbGciOiJIUzI1NiIs…" value="${esc(anonKey)}" spellcheck="false"></div>
-        </div>
-        <div class="field">
-          <label for="cf_vault">Vault ID</label>
-          <div class="input-wrap">${ICON.at}<input id="cf_vault" type="text" value="${esc(vaultId)}" spellcheck="false"></div>
-          <p class="hint">Share this ID with your other devices to sync. Keep it private — it grants access to your encrypted data.</p>
-        </div>
-        <details class="sql-box" style="margin:14px 0 4px;border:1px solid var(--border);border-radius:14px;overflow:hidden;background:var(--surface-2);">
-          <summary style="padding:11px 14px;font-size:13px;font-weight:620;cursor:pointer;color:var(--text-2);list-style:none;">Show SQL setup (run once)</summary>
-          <pre style="margin:0;padding:0 14px 12px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;line-height:1.65;color:var(--text-2);white-space:pre;overflow-x:auto;">${esc(SQL_SETUP)}</pre>
-          <button type="button" data-act="copy-sql" style="margin:0 14px 12px;font-size:12.5px;font-weight:620;color:var(--text-2);padding:6px 12px;border-radius:9px;background:var(--btn);">Copy SQL</button>
-        </details>
-        <div class="lock-error" id="cfError"></div>
-        <div class="modal-actions">
-          <button type="button" class="btn" data-act="close-modal">Cancel</button>
-          <button type="submit" class="btn btn-primary" id="cfSubmit">Save &amp; Test</button>
-        </div>
-      </form>
-    </div>`);
-  const form = modal.querySelector('#cloudForm');
-  const errEl = modal.querySelector('#cfError');
-  const btn = modal.querySelector('#cfSubmit');
-  setTimeout(() => modal.querySelector('#cf_url').focus(), 160);
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault(); errEl.textContent = '';
-    const urlVal = modal.querySelector('#cf_url').value.trim();
-    const anonKeyVal = modal.querySelector('#cf_key').value.trim();
-    const vaultIdVal = modal.querySelector('#cf_vault').value.trim();
-    if (!urlVal || !anonKeyVal || !vaultIdVal) { errEl.textContent = 'URL, anon key and vault ID are all required.'; return; }
-    if (!/^https?:\/\//i.test(urlVal)) { errEl.textContent = 'Supabase URL must start with https://'; return; }
-    btn.disabled = true; btn.textContent = 'Testing…';
-    try {
-      const client = await cloudClient({ url: urlVal, anonKey: anonKeyVal });
-      const { error } = await client.from('vault_meta').select('id').limit(1);
-      if (error) throw new Error(error.message || 'Connection failed');
-      const newCfg = { url: urlVal, anonKey: anonKeyVal, vaultId: vaultIdVal, autoSync: state.cloud ? !!state.cloud.autoSync : true };
-      await saveCloudConfig(newCfg);
-      updateSyncIndicator('idle');
-      if (newCfg.autoSync) startAutoSync();
-      closeAllModals(); render(); toast('Supabase connected');
-    } catch (err) {
-      console.error(err);
-      errEl.textContent = err.message || 'Could not connect. Check the URL, key and SQL setup.';
-      btn.disabled = false; btn.textContent = 'Save & Test';
-    }
+function loadExcelJS() {
+  return new Promise((resolve, reject) => {
+    if (window.ExcelJS) return resolve(window.ExcelJS);
+    const s = document.createElement('script');
+    s.src = 'https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js';
+    s.onload = () => { if (window.ExcelJS) resolve(window.ExcelJS); else reject(new Error('ExcelJS failed')); };
+    s.onerror = () => reject(new Error('Could not load Excel library'));
+    document.head.appendChild(s);
   });
 }
 
-async function disconnectCloud() {
+async function exportExcel() {
+  if (!state.key) { toast('Vault is locked'); return; }
+  const ExcelJS = await loadExcelJS();
+  const workbook = new ExcelJS.Workbook();
+  workbook.creator = 'Vault'; workbook.created = new Date(); workbook.modified = new Date();
+
+  const HEADER_BG='FF1D1D1F', HEADER_FG='FFFFFFFF', ROW_ALT='FFFAFAFC', ROW_BORDER='FFE5E5EA';
+  const WARN_FG='FFD70015', WARN_BG='FFFFF2F2', TITLE_FG='FF000000', SUB_FG='FF6E6E73', MUTED_FG='FFA1A1A6';
+
+  /* ===== Summary sheet ===== */
+  const summary = workbook.addWorksheet('Summary', {
+    properties: { defaultRowHeight: 22, tabColor: { argb: 'FF000000' } },
+    views: [{ showGridLines: false }],
+  });
+  summary.getColumn(1).width = 32;
+  summary.getColumn(2).width = 16;
+  summary.getColumn(3).width = 16;
+
+  summary.mergeCells('A1:C1');
+  summary.getCell('A1').value = 'Vault Export';
+  summary.getCell('A1').font = { size: 22, bold: true, color: { argb: TITLE_FG } };
+  summary.getCell('A1').alignment = { horizontal: 'left', vertical: 'middle' };
+  summary.getRow(1).height = 46;
+
+  summary.mergeCells('A2:C2');
+  summary.getCell('A2').value = `Exported ${new Date().toLocaleString()}`;
+  summary.getCell('A2').font = { size: 11, color: { argb: SUB_FG } };
+  summary.getCell('A2').alignment = { horizontal: 'left', vertical: 'middle' };
+  summary.getRow(2).height = 22;
+  summary.getRow(3).height = 10;
+
+  summary.mergeCells('A4:C4');
+  const warnCell = summary.getCell('A4');
+  warnCell.value = '⚠  WARNING — This file contains DECRYPTED data. Anyone with access to it can read your passwords, account numbers, and notes. Store it securely, and delete it after use.';
+  warnCell.font = { size: 11, bold: true, color: { argb: WARN_FG } };
+  warnCell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: WARN_BG } };
+  warnCell.alignment = { horizontal: 'left', vertical: 'middle', wrapText: true, indent: 1 };
+  warnCell.border = {
+    top: { style: 'thin', color: { argb: WARN_FG } },
+    bottom: { style: 'thin', color: { argb: WARN_FG } },
+    left: { style: 'thin', color: { argb: WARN_FG } },
+    right: { style: 'thin', color: { argb: WARN_FG } },
+  };
+  summary.getRow(4).height = 52;
+  summary.getRow(5).height = 14;
+
+  summary.mergeCells('A6:C6');
+  summary.getCell('A6').value = 'Contents';
+  summary.getCell('A6').font = { size: 14, bold: true, color: { argb: TITLE_FG } };
+  summary.getCell('A6').alignment = { horizontal: 'left', vertical: 'middle' };
+  summary.getRow(6).height = 28;
+
+  const tblHeader = summary.getRow(7);
+  tblHeader.values = ['Category', 'Items', 'Sheet Name'];
+  tblHeader.height = 26;
+  tblHeader.eachCell(cell => {
+    cell.font = { size: 11, bold: true, color: { argb: HEADER_FG } };
+    cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: HEADER_BG } };
+    cell.alignment = { horizontal: 'left', vertical: 'middle', indent: 1 };
+    cell.border = { bottom: { style: 'medium', color: { argb: 'FF000000' } } };
+  });
+
+  let grandTotal = 0;
+  const catRows = [];
+  for (const key of ALL_STORES) {
+    const cfg = COLLECTIONS[key];
+    const count = state.collections[key].length;
+    grandTotal += count;
+    catRows.push({ label: cfg.label, count });
+  }
+  catRows.forEach((c, idx) => {
+    const row = summary.getRow(8 + idx);
+    row.values = [c.label, c.count, c.label];
+    row.height = 22;
+    row.eachCell(cell => {
+      cell.font = { size: 11, name: 'Calibri' };
+      cell.alignment = { horizontal: 'left', vertical: 'middle', indent: 1 };
+      cell.border = { bottom: { style: 'hair', color: { argb: ROW_BORDER } } };
+      if (idx % 2 === 1) cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: ROW_ALT } };
+    });
+    row.getCell(2).font = { size: 11, bold: true, name: 'Calibri' };
+  });
+
+  const grandRow = summary.getRow(8 + catRows.length);
+  grandRow.values = ['Total', grandTotal, ''];
+  grandRow.height = 26;
+  grandRow.eachCell(cell => {
+    cell.font = { size: 11, bold: true, name: 'Calibri' };
+    cell.alignment = { horizontal: 'left', vertical: 'middle', indent: 1 };
+    cell.border = { top: { style: 'thin', color: { argb: 'FF000000' } }, bottom: { style: 'double', color: { argb: 'FF000000' } } };
+  });
+
+  /* ===== Per-collection sheets ===== */
+  for (const key of ALL_STORES) {
+    const cfg = COLLECTIONS[key];
+    const items = state.collections[key].slice();
+    const sortKey = cfg.sortField || 'title';
+    items.sort((a, b) => (a[sortKey] || '').toLowerCase().localeCompare((b[sortKey] || '').toLowerCase()));
+
+    const sheet = workbook.addWorksheet(cfg.label, {
+      properties: { defaultRowHeight: 22, tabColor: { argb: 'FF6E6E73' } },
+      views: [{ state: 'frozen', ySplit: 1, showGridLines: false }],
+    });
+
+    const cols = [];
+    cfg.fields.forEach(field => {
+      const meta = FIELD_META[field];
+      const isWrap = field === 'notes' || field === 'body';
+      const isMono = ['email','password','username','phone','number','accountNumber','countryCode'].includes(field);
+      cols.push({ key: field, header: meta ? meta.label : field, isWrap, isMono });
+    });
+    cols.push({ key: '__createdAt', header: 'Created', isDate: true });
+    cols.push({ key: '__updatedAt', header: 'Updated', isDate: true });
+
+    const headerRow = sheet.getRow(1);
+    headerRow.height = 28;
+    cols.forEach((col, idx) => {
+      const cell = headerRow.getCell(idx + 1);
+      cell.value = col.header;
+      cell.font = { size: 11, bold: true, color: { argb: HEADER_FG } };
+      cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: HEADER_BG } };
+      cell.alignment = { horizontal: 'left', vertical: 'middle', indent: 1 };
+      cell.border = { bottom: { style: 'medium', color: { argb: 'FF000000' } } };
+    });
+
+    if (items.length === 0) {
+      sheet.mergeCells(2, 1, 2, cols.length);
+      const emptyCell = sheet.getCell(2, 1);
+      emptyCell.value = `No ${cfg.label.toLowerCase()} saved yet`;
+      emptyCell.font = { size: 11, italic: true, color: { argb: MUTED_FG } };
+      emptyCell.alignment = { horizontal: 'center', vertical: 'middle' };
+      sheet.getRow(2).height = 44;
+    } else {
+      items.forEach((item, rowIdx) => {
+        const row = sheet.getRow(rowIdx + 2);
+        row.height = 22;
+        cols.forEach((col, colIdx) => {
+          const cell = row.getCell(colIdx + 1);
+          let val;
+          if (col.key === '__createdAt') val = item.createdAt ? new Date(item.createdAt) : null;
+          else if (col.key === '__updatedAt') val = item.updatedAt ? new Date(item.updatedAt) : null;
+          else val = item[col.key] || '';
+          cell.value = val;
+          cell.font = { size: 10, name: col.isMono ? 'Consolas' : 'Calibri' };
+          cell.alignment = { horizontal: 'left', vertical: 'middle', wrapText: col.isWrap, indent: 1 };
+          if (col.isDate && val instanceof Date) cell.numFmt = 'yyyy-mm-dd hh:mm';
+          cell.border = { bottom: { style: 'hair', color: { argb: ROW_BORDER } } };
+          if (rowIdx % 2 === 1) cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: ROW_ALT } };
+        });
+        let maxLines = 1;
+        cols.forEach(c => {
+          if (c.isWrap && item[c.key]) {
+            const text = String(item[c.key]);
+            const lineCount = text.split('\n').length + Math.floor(text.length / 60);
+            if (lineCount > maxLines) maxLines = lineCount;
+          }
+        });
+        if (maxLines > 1) row.height = Math.min(maxLines * 15 + 8, 240);
+      });
+
+      sheet.autoFilter = { from: { row: 1, column: 1 }, to: { row: 1, column: cols.length } };
+    }
+
+    cols.forEach((col, idx) => {
+      let maxLen = String(col.header).length;
+      items.forEach(item => {
+        let val;
+        if (col.key === '__createdAt' || col.key === '__updatedAt') val = '2024-01-01 00:00';
+        else val = String(item[col.key] || '');
+        const firstLineLen = val.split('\n')[0].length;
+        if (firstLineLen > maxLen) maxLen = firstLineLen;
+      });
+      let width;
+      if (col.isWrap) width = Math.min(Math.max(maxLen + 2, 30), 70);
+      else if (col.isMono) width = Math.min(Math.max(maxLen + 3, 16), 44);
+      else width = Math.min(Math.max(maxLen + 4, 14), 40);
+      sheet.getColumn(idx + 1).width = width;
+    });
+  }
+
+  const buffer = await workbook.xlsx.writeBuffer();
+  const blob = new Blob([buffer], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `vault-export-${new Date().toISOString().slice(0, 10)}.xlsx`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+  return true;
+}
+
+function openExcelExportConfirm() {
+  const total = ALL_STORES.reduce((sum, k) => sum + state.collections[k].length, 0);
+  if (total === 0) { toast('No data to export'); return; }
   const modal = openModal(`
     <div class="modal confirm-modal">
-      <h2 class="confirm-title">Disconnect Supabase?</h2>
-      <p class="confirm-text">Your local data stays untouched. Remote encrypted copies are not deleted — reconnect anytime with the same Vault ID.</p>
+      <h2 class="confirm-title">Export to Excel?</h2>
+      <p class="confirm-text">This creates an <strong>.xlsx</strong> file with all <strong>${total}</strong> saved item${total === 1 ? '' : 's'} — including <strong style="color:var(--danger)">decrypted passwords</strong>, account numbers, and notes.<br><br>Anyone who opens the file can read everything. Keep it secure and delete it when you're done.</p>
       <div class="modal-actions">
         <button class="btn" data-act="close-modal">Cancel</button>
-        <button class="btn btn-danger" id="disconnectBtn">Disconnect</button>
+        <button class="btn btn-primary" id="excelExportConfirmBtn">${ICON.excel}<span>Export</span></button>
       </div>
     </div>`);
-  modal.querySelector('#disconnectBtn').addEventListener('click', async () => {
-    stopAutoSync();
-    await saveCloudConfig({ url:'', anonKey:'', vaultId:'', autoSync:false });
-    sbClient = null; sbConfigKey = '';
-    updateSyncIndicator('off');
-    closeAllModals(); render(); toast('Disconnected');
-  });
-}
-
-/* ============================================================
-   RESTORE VAULT FROM CLOUD
-   ============================================================ */
-function openCloudRestore() {
-  idbGet('meta', 'vault').then(v => showRestoreModal(!!v));
-}
-
-function showRestoreModal(hasLocal) {
-  const urlDefault = (state.cloud && state.cloud.url) || DEFAULT_CLOUD.url;
-  const keyDefault = (state.cloud && state.cloud.anonKey) || DEFAULT_CLOUD.anonKey;
-
-  const modal = openModal(`
-    <div class="modal form-modal">
-      <div class="modal-head">
-        <h2>Restore vault from cloud</h2>
-        <button class="icon-btn" data-act="close-modal" aria-label="Close">${ICON.x}</button>
-      </div>
-
-      ${hasLocal ? `<p class="confirm-text" style="color:var(--danger);">This device already has a vault. Restoring will replace it. Make sure you know the original master password.</p>` : ''}
-
-      <p class="confirm-text">
-        Paste a vault code from another device, or enter your vault ID. URL and anon key are pre-filled.
-        You will still need your master password to decrypt the data.
-      </p>
-
-      <form id="restoreForm" autocomplete="off">
-        <div class="field">
-          <label for="rs_code">Vault code (optional)</label>
-          <div class="input-wrap">${ICON.key}<input id="rs_code" type="text" placeholder="VAULT1:…" spellcheck="false"></div>
-          <p class="hint">Paste the code from Settings → Cloud Sync → Copy vault code on your other device.</p>
-        </div>
-
-        <div class="field">
-          <label for="rs_url">Supabase URL</label>
-          <div class="input-wrap">${ICON.cloud}<input id="rs_url" type="url" value="${esc(urlDefault)}"></div>
-        </div>
-        <div class="field">
-          <label for="rs_key">Anon public key</label>
-          <div class="input-wrap">${ICON.key}<input id="rs_key" type="text" value="${esc(keyDefault)}" spellcheck="false"></div>
-        </div>
-        <div class="field">
-          <label for="rs_vault">Vault ID</label>
-          <div class="input-wrap">${ICON.at}<input id="rs_vault" type="text" placeholder="Paste your vault ID" spellcheck="false" autofocus></div>
-        </div>
-
-        <div class="lock-error" id="rsError"></div>
-        <div class="modal-actions">
-          <button type="button" class="btn" data-act="close-modal">Cancel</button>
-          <button type="submit" class="btn btn-primary" id="rsSubmit">Restore</button>
-        </div>
-      </form>
-    </div>`);
-
-  const form = modal.querySelector('#restoreForm');
-  const errEl = modal.querySelector('#rsError');
-  const btn = modal.querySelector('#rsSubmit');
-  const codeInput = modal.querySelector('#rs_code');
-  const urlInput = modal.querySelector('#rs_url');
-  const keyInput = modal.querySelector('#rs_key');
-  const vaultInput = modal.querySelector('#rs_vault');
-
-  codeInput.addEventListener('input', () => {
-    const parsed = decodeVaultCode(codeInput.value);
-    if (parsed) {
-      urlInput.value = parsed.url;
-      keyInput.value = parsed.anonKey;
-      vaultInput.value = parsed.vaultId;
-      errEl.textContent = '';
-    }
-  });
-
-  setTimeout(() => vaultInput.focus(), 160);
-
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault(); errEl.textContent = '';
-
-    let url, anonKey, vaultId;
-    const parsed = decodeVaultCode(codeInput.value);
-    if (parsed) { url = parsed.url; anonKey = parsed.anonKey; vaultId = parsed.vaultId; }
-    else {
-      url = urlInput.value.trim();
-      anonKey = keyInput.value.trim();
-      vaultId = vaultInput.value.trim();
-    }
-
-    if (!url || !anonKey || !vaultId) { errEl.textContent = 'Paste a vault code, or fill in URL, anon key and vault ID.'; return; }
-    if (!/^https?:\/\//i.test(url)) { errEl.textContent = 'Supabase URL must start with https://'; return; }
-
-    btn.disabled = true; btn.textContent = 'Connecting…';
-
+  modal.querySelector('#excelExportConfirmBtn').addEventListener('click', async () => {
+    const btn = modal.querySelector('#excelExportConfirmBtn');
+    btn.disabled = true; btn.innerHTML = 'Generating…';
     try {
-      const client = await cloudClient({ url, anonKey });
-      const { data, error } = await client.from('vault_meta').select('*').eq('id', vaultId).maybeSingle();
-      if (error) throw new Error(error.message || 'Query failed');
-      if (!data || !data.payload) throw new Error('No vault found with that ID. Check the Vault ID.');
-
-      const oldVault = await idbGet('meta', 'vault');
-      const sameSalt = oldVault && oldVault.salt === data.payload.salt;
-      if (oldVault && !sameSalt) {
-        for (const s of ALL_STORES) await idbClear(s);
-        await idbClear('tombstones');
-      }
-
-      await idbPut('meta', { key: 'vault', salt: data.payload.salt, iters: data.payload.iters, verifier: data.payload.verifier });
-      await saveCloudConfig({ url, anonKey, vaultId, autoSync: true });
-
-      closeAllModals();
-      toast('Vault restored — unlock with your master password');
-      renderLockScreen('unlock');
+      await exportExcel();
+      closeModal(modal);
+      toast('Excel file downloaded');
     } catch (err) {
       console.error(err);
-      errEl.textContent = err.message || 'Could not reach that vault.';
-      btn.disabled = false; btn.textContent = 'Restore';
+      closeModal(modal);
+      toast('Export failed: ' + (err.message || 'unknown'));
     }
   });
 }
@@ -2145,12 +1885,7 @@ function showRestoreModal(hasLocal) {
 function settingsView() {
   const theme = currentTheme();
   const total = ALL_STORES.reduce((sum, k) => sum + state.collections[k].length, 0);
-  const configured = cloudConfigured();
-  let cloudHost = '';
-  if (configured) { try { cloudHost = new URL(state.cloud.url).host; } catch { cloudHost = state.cloud.url; } }
-
   const lastSyncText = lastSyncAt ? `Last synced ${timeAgo(lastSyncAt)}` : 'Never synced';
-  const autoOn = !!(state.cloud && state.cloud.autoSync);
   const pending = state.tombstones.length;
 
   return `
@@ -2180,7 +1915,7 @@ function settingsView() {
       <div class="settings-card">
         <button class="setting-row clickable" data-act="change-pw">
           <span class="detail-ic">${ICON.key}</span>
-          <div class="spacer"><div class="setting-title">Change master password</div><div class="setting-sub">Re-encrypts your entire vault</div></div>
+          <div class="spacer"><div class="setting-title">Change master password</div><div class="setting-sub">Re-encrypts your entire vault and migrates cloud data</div></div>
           ${ICON.chevronR}
         </button>
         <button class="setting-row clickable" data-act="lock">
@@ -2194,41 +1929,25 @@ function settingsView() {
     <div class="settings-group">
       <h2>Cloud Sync</h2>
       <div class="settings-card">
+        <button class="setting-row clickable" data-act="cloud-sync">
+          <span class="detail-ic">${ICON.sync}</span>
+          <div class="spacer">
+            <div class="setting-title">Sync now</div>
+            <div class="setting-sub">${lastSyncText}${pending > 0 ? ` · ${pending} pending delete${pending === 1 ? '' : 's'}` : ''}</div>
+          </div>
+          ${ICON.chevronR}
+        </button>
         <div class="setting-row">
           <span class="detail-ic">${ICON.cloud}</span>
           <div class="spacer">
-            <div class="setting-title">Supabase</div>
-            <div class="setting-sub">${configured ? 'Connected · ' + esc(cloudHost) + (pending > 0 ? ` · ${pending} pending delete${pending === 1 ? '' : 's'}` : '') : 'Not configured'}</div>
+            <div class="setting-title">Auto-sync</div>
+            <div class="setting-sub">Every 30s + after every change + on focus</div>
           </div>
-          <button class="btn" data-act="cloud-config">${configured ? 'Change' : 'Connect'}</button>
-        </div>
-
-        ${configured ? `
-        <button class="setting-row clickable" data-act="cloud-copy-code">
-          <span class="detail-ic">${ICON.copy}</span>
-          <div class="spacer"><div class="setting-title">Copy vault code</div><div class="setting-sub">Paste on a new device to restore this vault</div></div>
-          ${ICON.chevronR}
-        </button>
-
-        <button class="setting-row clickable" data-act="cloud-sync">
-          <span class="detail-ic">${ICON.sync}</span>
-          <div class="spacer"><div class="setting-title">Sync now</div><div class="setting-sub">${lastSyncText}</div></div>
-          ${ICON.chevronR}
-        </button>
-
-        <div class="setting-row">
-          <span class="detail-ic">${ICON.refresh}</span>
-          <div class="spacer"><div class="setting-title">Auto-sync</div><div class="setting-sub">Background sync every 30s + after every change</div></div>
           <div class="segmented">
-            <button data-act="cloud-auto" data-val="off" class="${!autoOn ? 'active' : ''}">Off</button>
-            <button data-act="cloud-auto" data-val="on" class="${autoOn ? 'active' : ''}">On</button>
+            <button data-act="auto-sync" data-val="off" class="${!state.autoSync ? 'active' : ''}">Off</button>
+            <button data-act="auto-sync" data-val="on" class="${state.autoSync ? 'active' : ''}">On</button>
           </div>
         </div>
-
-        <button class="setting-row clickable" data-act="cloud-disable">
-          <span class="detail-ic">${ICON.trash}</span>
-          <div class="spacer"><div class="setting-title" style="color:var(--danger)">Disconnect</div><div class="setting-sub">Remove Supabase config from this device</div></div>
-        </button>` : ''}
       </div>
     </div>
 
@@ -2258,7 +1977,7 @@ function settingsView() {
       <div class="settings-card">
         <button class="setting-row clickable" data-act="wipe">
           <span class="detail-ic">${ICON.trash}</span>
-          <div class="spacer"><div class="setting-title" style="color:var(--danger)">Delete all data</div><div class="setting-sub">Removes every saved item. This cannot be undone.</div></div>
+          <div class="spacer"><div class="setting-title" style="color:var(--danger)">Delete all data</div><div class="setting-sub">Removes every saved item locally and from cloud. This cannot be undone.</div></div>
         </button>
       </div>
     </div>
@@ -2268,7 +1987,7 @@ function settingsView() {
 }
 
 /* ============================================================
-   CHANGE MASTER PASSWORD
+   CHANGE MASTER PASSWORD — with cloud migration
    ============================================================ */
 function openChangePassword() {
   const modal = openModal(`
@@ -2289,6 +2008,7 @@ function openChangePassword() {
   const errEl = modal.querySelector('#cpError');
   const btn = modal.querySelector('#cpSubmit');
   setTimeout(() => modal.querySelector('#cp_current').focus(), 160);
+
   form.addEventListener('submit', async (e) => {
     e.preventDefault(); errEl.textContent = '';
     const current = modal.querySelector('#cp_current').value;
@@ -2302,11 +2022,40 @@ function openChangePassword() {
     stopAutoSync();
 
     try {
-      await deriveAndVerify(current);
+      // Verify current password
+      const localVault = await idbGet('meta', 'vault');
+      const oldKey = await deriveKey(current, unb64(localVault.salt), localVault.iters);
+      const v = await decryptObj(oldKey, localVault.verifier);
+      if (v.magic !== VERIFIER_MAGIC) throw new Error('bad');
+
+      // Derive old and new vault IDs
+      const oldVaultId = await deriveVaultId(current);
+      const newVaultId = await deriveVaultId(next);
+
+      if (oldVaultId !== state.vaultId) {
+        throw new Error('Current password does not match this vault');
+      }
+
+      // Check if new password is already used for another vault
+      if (navigator.onLine) {
+        try {
+          const client = await cloudClient();
+          const { data } = await client.from('vault_meta').select('id').eq('id', newVaultId).maybeSingle();
+          if (data) {
+            throw new Error('The new password is already used for another vault');
+          }
+        } catch (err) {
+          if (err.message.includes('already used')) throw err;
+          console.warn('Could not check new password availability:', err);
+        }
+      }
+
+      // Generate new key
       const salt = crypto.getRandomValues(new Uint8Array(16));
       const newKey = await deriveKey(next, salt, ITERATIONS);
       const verifier = await encryptObj(newKey, { magic: VERIFIER_MAGIC });
 
+      // Re-encrypt all local data
       for (const storeName of ALL_STORES) {
         const rows = await idbAll(storeName);
         for (const row of rows) {
@@ -2315,26 +2064,54 @@ function openChangePassword() {
           await idbPut(storeName, { ...row, blob });
         }
       }
-      await idbPut('meta', { key:'vault', salt: b64(salt), iters: ITERATIONS, verifier });
-      state.key = newKey;
 
-      if (cloudConfigured()) {
+      // Save new vault metadata
+      await idbPut('meta', {
+        key: 'vault',
+        salt: b64(salt),
+        iters: ITERATIONS,
+        verifier,
+        vaultId: newVaultId,
+      });
+
+      state.key = newKey;
+      state.vaultId = newVaultId;
+
+      // Push all data to new vault in cloud
+      if (navigator.onLine) {
         try {
-          await cloudPush(true);
+          await cloudPush();
           for (const t of state.tombstones) await idbDel('tombstones', t.id);
           state.tombstones = [];
+
+          // Delete old vault from cloud (best effort)
+          if (oldVaultId !== newVaultId) {
+            try {
+              const client = await cloudClient();
+              await client.from('vault_items').delete().eq('vault_id', oldVaultId);
+              await client.from('vault_meta').delete().eq('id', oldVaultId);
+            } catch (e) { console.warn('Could not delete old vault:', e); }
+          }
+
           lastSyncAt = Date.now();
           try { localStorage.setItem('pam-last-sync', String(lastSyncAt)); } catch {}
           updateSyncIndicator('idle');
-        } catch (e) { console.warn('Post-password-change cloud push failed:', e); }
+        } catch (e) {
+          console.warn('Post-password-change cloud push failed:', e);
+          // Local password is changed but cloud sync failed
+          // User can retry sync — vault will push to new ID
+        }
       }
 
-      closeAllModals(); toast('Master password updated');
-      if (cloudConfigured() && state.cloud.autoSync) startAutoSync();
+      closeAllModals();
+      toast('Master password updated');
+      if (state.autoSync) startAutoSync();
     } catch (err) {
-      errEl.textContent = err.message === 'Incorrect master password' ? 'Current password is incorrect.' : 'Could not update password.';
+      errEl.textContent = err.message === 'bad' || err.message.includes('Incorrect')
+        ? 'Current password is incorrect.'
+        : (err.message || 'Could not update password.');
       btn.disabled = false; btn.textContent = 'Update Password';
-      if (cloudConfigured() && state.cloud.autoSync) startAutoSync();
+      if (state.autoSync) startAutoSync();
     }
   });
 }
@@ -2432,7 +2209,7 @@ function confirmWipe() {
   const modal = openModal(`
     <div class="modal confirm-modal">
       <h2 class="confirm-title">Delete all data?</h2>
-      <p class="confirm-text">All ${total} saved item${total === 1 ? '' : 's'} will be permanently erased from this device. ${cloudConfigured() ? 'Remote encrypted items in your vault will also be deleted.' : ''} Your master password and cloud connection stay the same.</p>
+      <p class="confirm-text">All ${total} saved item${total === 1 ? '' : 's'} will be permanently erased from this device and from the cloud. Your master password stays the same.</p>
       <div class="modal-actions"><button class="btn" data-act="close-modal">Cancel</button><button class="btn btn-danger" id="wipeConfirmBtn">${ICON.trash}<span>Delete Everything</span></button></div>
     </div>`);
   modal.querySelector('#wipeConfirmBtn').addEventListener('click', async () => {
@@ -2441,7 +2218,7 @@ function confirmWipe() {
     for (const key of ALL_STORES) state.collections[key] = [];
     state.tombstones = [];
     state.revealed.clear();
-    if (cloudConfigured()) await cloudWipeItems();
+    await cloudDeleteAll();
     closeAllModals(); render(); toast('All data deleted');
   });
 }
@@ -2510,33 +2287,13 @@ document.addEventListener('click', async (e) => {
     case 'export-excel': openExcelExportConfirm(); break;
     case 'import': document.getElementById('importFile').click(); break;
     case 'wipe': confirmWipe(); break;
-    case 'cloud-config': openCloudConfig(); break;
     case 'cloud-sync': await cloudSync(false); break;
-    case 'cloud-auto': {
+    case 'auto-sync': {
       const val = el.dataset.val === 'on';
-      const next = { ...state.cloud, autoSync: val };
-      await saveCloudConfig(next);
-      document.querySelectorAll('[data-act="cloud-auto"]').forEach(b => b.classList.toggle('active', (b.dataset.val === 'on') === val));
-      if (val) {
-        startAutoSync();
-        cloudSync(true);
-      } else {
-        stopAutoSync();
-      }
-      break;
-    }
-    case 'cloud-disable': disconnectCloud(); break;
-    case 'cloud-restore': openCloudRestore(); break;
-    case 'cloud-copy-code': {
-      if (!cloudConfigured()) { toast('Cloud sync not configured'); break; }
-      const code = encodeVaultCode(state.cloud);
-      const ok = await copyText(code);
-      toast(ok ? 'Vault code copied — paste it on your new device' : 'Copy failed');
-      break;
-    }
-    case 'copy-sql': {
-      const ok = await copyText(SQL_SETUP);
-      toast(ok ? 'SQL copied to clipboard' : 'Copy failed');
+      await saveAutoSyncPref(val);
+      document.querySelectorAll('[data-act="auto-sync"]').forEach(b => b.classList.toggle('active', (b.dataset.val === 'on') === val));
+      if (val) { startAutoSync(); cloudSync(true); }
+      else { stopAutoSync(); }
       break;
     }
   }
@@ -2571,8 +2328,7 @@ async function boot() {
     document.getElementById('lockScreen').innerHTML = `<div class="lock-card"><div class="lock-badge">${ICON.lock}</div><h1 class="lock-title">Storage unavailable</h1><p class="lock-sub">IndexedDB could not be opened. Private browsing mode may be blocking local storage.</p></div>`;
     return;
   }
-  const vault = await idbGet('meta', 'vault');
-  renderLockScreen(vault ? 'unlock' : 'setup');
+  renderLockScreen();
 }
 
 boot();
