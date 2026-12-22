@@ -408,6 +408,7 @@ const ICON = {
   cloud: svg(`<path d="M7 18h10a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.2 9.4 4.5 4.5 0 0 0 7 18Z"/>`),
   sync: svg(`<path d="M20 12a8 8 0 0 1-14.3 4.9"/><path d="M4 12a8 8 0 0 1 14.3-4.9"/><path d="M18 3v5h-5"/><path d="M6 21v-5h5"/>`),
   refresh: svg(`<path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/>`),
+  excel: svg(`<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h8M8 9h2"/>`),
 };
 
 /* ============================================================
@@ -714,30 +715,377 @@ function updateSyncIndicator(status) {
 }
 
 /* ============================================================
+   EXCELJS LOADER
+   ============================================================ */
+function loadExcelJS() {
+  return new Promise((resolve, reject) => {
+    if (window.ExcelJS) return resolve(window.ExcelJS);
+    const s = document.createElement('script');
+    s.src = 'https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js';
+    s.onload = () => {
+      if (window.ExcelJS) resolve(window.ExcelJS);
+      else reject(new Error('ExcelJS did not load correctly'));
+    };
+    s.onerror = () => reject(new Error('Could not load Excel library — check your internet connection'));
+    document.head.appendChild(s);
+  });
+}
+
+/* ============================================================
+   EXCEL EXPORT — detailed, categorized, formatted
+   ============================================================ */
+async function exportExcel() {
+  if (!state.key) { toast('Vault is locked'); return; }
+
+  const ExcelJS = await loadExcelJS();
+  const workbook = new ExcelJS.Workbook();
+  workbook.creator = 'Vault — Personal Account Manager';
+  workbook.created = new Date();
+  workbook.modified = new Date();
+
+  // Palette
+  const HEADER_BG   = 'FF1D1D1F';
+  const HEADER_FG   = 'FFFFFFFF';
+  const ROW_ALT     = 'FFFAFAFC';
+  const ROW_BORDER  = 'FFE5E5EA';
+  const WARN_FG     = 'FFD70015';
+  const WARN_BG     = 'FFFFF2F2';
+  const TITLE_FG    = 'FF000000';
+  const SUB_FG      = 'FF6E6E73';
+  const MUTED_FG    = 'FFA1A1A6';
+
+  // =========================================================
+  // SUMMARY SHEET
+  // =========================================================
+  const summary = workbook.addWorksheet('Summary', {
+    properties: { defaultRowHeight: 22, tabColor: { argb: 'FF000000' } },
+    views: [{ showGridLines: false }],
+  });
+  summary.getColumn(1).width = 32;
+  summary.getColumn(2).width = 16;
+  summary.getColumn(3).width = 16;
+
+  // Title
+  summary.mergeCells('A1:C1');
+  const titleCell = summary.getCell('A1');
+  titleCell.value = 'Vault Export';
+  titleCell.font = { size: 22, bold: true, color: { argb: TITLE_FG } };
+  titleCell.alignment = { horizontal: 'left', vertical: 'middle' };
+  summary.getRow(1).height = 46;
+
+  // Subtitle with date
+  summary.mergeCells('A2:C2');
+  const dateCell = summary.getCell('A2');
+  dateCell.value = `Exported ${new Date().toLocaleString()}`;
+  dateCell.font = { size: 11, color: { argb: SUB_FG } };
+  dateCell.alignment = { horizontal: 'left', vertical: 'middle' };
+  summary.getRow(2).height = 22;
+
+  // Spacer
+  summary.getRow(3).height = 10;
+
+  // Warning banner
+  summary.mergeCells('A4:C4');
+  const warnCell = summary.getCell('A4');
+  warnCell.value = '⚠  WARNING — This file contains DECRYPTED data. Anyone with access to it can read your passwords, account numbers, and notes. Store it securely, and delete it after use.';
+  warnCell.font = { size: 11, bold: true, color: { argb: WARN_FG } };
+  warnCell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: WARN_BG } };
+  warnCell.alignment = { horizontal: 'left', vertical: 'middle', wrapText: true, indent: 1 };
+  warnCell.border = {
+    top:    { style: 'thin', color: { argb: WARN_FG } },
+    bottom: { style: 'thin', color: { argb: WARN_FG } },
+    left:   { style: 'thin', color: { argb: WARN_FG } },
+    right:  { style: 'thin', color: { argb: WARN_FG } },
+  };
+  summary.getRow(4).height = 52;
+
+  // Spacer
+  summary.getRow(5).height = 14;
+
+  // Contents heading
+  summary.mergeCells('A6:C6');
+  const catTitle = summary.getCell('A6');
+  catTitle.value = 'Contents';
+  catTitle.font = { size: 14, bold: true, color: { argb: TITLE_FG } };
+  catTitle.alignment = { horizontal: 'left', vertical: 'middle' };
+  summary.getRow(6).height = 28;
+
+  // Contents table header
+  const tblHeader = summary.getRow(7);
+  tblHeader.values = ['Category', 'Items', 'Sheet Name'];
+  tblHeader.height = 26;
+  tblHeader.eachCell(cell => {
+    cell.font = { size: 11, bold: true, color: { argb: HEADER_FG } };
+    cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: HEADER_BG } };
+    cell.alignment = { horizontal: 'left', vertical: 'middle', indent: 1 };
+    cell.border = { bottom: { style: 'medium', color: { argb: 'FF000000' } } };
+  });
+
+  // Contents rows
+  let grandTotal = 0;
+  const catRows = [];
+  for (const key of ALL_STORES) {
+    const cfg = COLLECTIONS[key];
+    const count = state.collections[key].length;
+    grandTotal += count;
+    catRows.push({ label: cfg.label, count });
+  }
+  catRows.forEach((c, idx) => {
+    const row = summary.getRow(8 + idx);
+    row.values = [c.label, c.count, c.label];
+    row.height = 22;
+    row.eachCell((cell, colIdx) => {
+      cell.font = { size: 11, name: 'Calibri' };
+      cell.alignment = { horizontal: 'left', vertical: 'middle', indent: 1 };
+      cell.border = { bottom: { style: 'hair', color: { argb: ROW_BORDER } } };
+      if (idx % 2 === 1) {
+        cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: ROW_ALT } };
+      }
+    });
+    row.getCell(2).font = { size: 11, bold: true, name: 'Calibri' };
+  });
+
+  // Grand total row
+  const grandRow = summary.getRow(8 + catRows.length);
+  grandRow.values = ['Total', grandTotal, ''];
+  grandRow.height = 26;
+  grandRow.eachCell(cell => {
+    cell.font = { size: 11, bold: true, name: 'Calibri' };
+    cell.alignment = { horizontal: 'left', vertical: 'middle', indent: 1 };
+    cell.border = {
+      top:    { style: 'thin', color: { argb: 'FF000000' } },
+      bottom: { style: 'double', color: { argb: 'FF000000' } },
+    };
+  });
+
+  // =========================================================
+  // COLLECTION SHEETS (one per category)
+  // =========================================================
+  for (const key of ALL_STORES) {
+    const cfg = COLLECTIONS[key];
+    const items = state.collections[key].slice();
+
+    // Sort alphabetically, matching the UI
+    const sortKey = cfg.sortField || 'title';
+    items.sort((a, b) => (a[sortKey] || '').toLowerCase().localeCompare((b[sortKey] || '').toLowerCase()));
+
+    const sheet = workbook.addWorksheet(cfg.label, {
+      properties: { defaultRowHeight: 22, tabColor: { argb: 'FF6E6E73' } },
+      views: [{ state: 'frozen', ySplit: 1, showGridLines: false }],
+    });
+
+    // Column definitions
+    const cols = [];
+    cfg.fields.forEach(field => {
+      const meta = FIELD_META[field];
+      const isWrap = field === 'notes' || field === 'body';
+      const isMono = ['email','password','username','phone','number','accountNumber','countryCode'].includes(field);
+      cols.push({
+        key: field,
+        header: meta ? meta.label : field,
+        isWrap,
+        isMono,
+      });
+    });
+    cols.push({ key: '__createdAt', header: 'Created', isDate: true, isMono: false, isWrap: false });
+    cols.push({ key: '__updatedAt', header: 'Updated', isDate: true, isMono: false, isWrap: false });
+
+    // Header row
+    const headerRow = sheet.getRow(1);
+    headerRow.height = 28;
+    cols.forEach((col, idx) => {
+      const cell = headerRow.getCell(idx + 1);
+      cell.value = col.header;
+      cell.font = { size: 11, bold: true, color: { argb: HEADER_FG } };
+      cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: HEADER_BG } };
+      cell.alignment = { horizontal: 'left', vertical: 'middle', indent: 1 };
+      cell.border = { bottom: { style: 'medium', color: { argb: 'FF000000' } } };
+    });
+
+    // Empty state row
+    if (items.length === 0) {
+      sheet.mergeCells(2, 1, 2, cols.length);
+      const emptyCell = sheet.getCell(2, 1);
+      emptyCell.value = `No ${cfg.label.toLowerCase()} saved yet`;
+      emptyCell.font = { size: 11, italic: true, color: { argb: MUTED_FG } };
+      emptyCell.alignment = { horizontal: 'center', vertical: 'middle' };
+      sheet.getRow(2).height = 44;
+    } else {
+      // Data rows
+      items.forEach((item, rowIdx) => {
+        const row = sheet.getRow(rowIdx + 2);
+        row.height = 22;
+
+        cols.forEach((col, colIdx) => {
+          const cell = row.getCell(colIdx + 1);
+
+          let val;
+          if (col.key === '__createdAt') {
+            val = item.createdAt ? new Date(item.createdAt) : null;
+          } else if (col.key === '__updatedAt') {
+            val = item.updatedAt ? new Date(item.updatedAt) : null;
+          } else {
+            val = item[col.key] || '';
+          }
+
+          cell.value = val;
+
+          // Font
+          cell.font = {
+            size: 10,
+            name: col.isMono ? 'Consolas' : 'Calibri',
+          };
+
+          // Alignment
+          cell.alignment = {
+            horizontal: 'left',
+            vertical: 'middle',
+            wrapText: col.isWrap,
+            indent: 1,
+          };
+
+          // Date format
+          if (col.isDate && val instanceof Date) {
+            cell.numFmt = 'yyyy-mm-dd hh:mm';
+          }
+
+          // Border
+          cell.border = { bottom: { style: 'hair', color: { argb: ROW_BORDER } } };
+
+          // Alternating row banding
+          if (rowIdx % 2 === 1) {
+            cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: ROW_ALT } };
+          }
+        });
+
+        // Grow row height for wrapped content
+        let maxLines = 1;
+        cols.forEach(c => {
+          if (c.isWrap && item[c.key]) {
+            const text = String(item[c.key]);
+            const lineCount = text.split('\n').length + Math.floor(text.length / 60);
+            if (lineCount > maxLines) maxLines = lineCount;
+          }
+        });
+        if (maxLines > 1) row.height = Math.min(maxLines * 15 + 8, 240);
+      });
+
+      // Auto-filter on the header row
+      sheet.autoFilter = {
+        from: { row: 1, column: 1 },
+        to:   { row: 1, column: cols.length },
+      };
+    }
+
+    // Column widths — auto-sized based on content
+    cols.forEach((col, idx) => {
+      let maxLen = String(col.header).length;
+      items.forEach(item => {
+        let val;
+        if (col.key === '__createdAt' || col.key === '__updatedAt') {
+          val = '2024-01-01 00:00';
+        } else {
+          val = String(item[col.key] || '');
+        }
+        const firstLineLen = val.split('\n')[0].length;
+        if (firstLineLen > maxLen) maxLen = firstLineLen;
+      });
+
+      let width;
+      if (col.isWrap) {
+        width = Math.min(Math.max(maxLen + 2, 30), 70);
+      } else if (col.isMono) {
+        width = Math.min(Math.max(maxLen + 3, 16), 44);
+      } else {
+        width = Math.min(Math.max(maxLen + 4, 14), 40);
+      }
+      sheet.getColumn(idx + 1).width = width;
+    });
+  }
+
+  // =========================================================
+  // WRITE & DOWNLOAD
+  // =========================================================
+  const buffer = await workbook.xlsx.writeBuffer();
+  const blob = new Blob([buffer], {
+    type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+  });
+
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  const dateStr = new Date().toISOString().slice(0, 10);
+  a.download = `vault-export-${dateStr}.xlsx`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+
+  return true;
+}
+
+function openExcelExportConfirm() {
+  const total = ALL_STORES.reduce((sum, k) => sum + state.collections[k].length, 0);
+  if (total === 0) {
+    toast('No data to export');
+    return;
+  }
+
+  const modal = openModal(`
+    <div class="modal confirm-modal">
+      <h2 class="confirm-title">Export to Excel?</h2>
+      <p class="confirm-text">
+        This creates an <strong>.xlsx</strong> file with all <strong>${total}</strong> saved item${total === 1 ? '' : 's'} — including
+        <strong style="color:var(--danger)">decrypted passwords</strong>, account numbers, and notes.
+        <br><br>
+        Anyone who opens the file can read everything. Keep it secure and delete it when you're done.
+      </p>
+      <div class="modal-actions">
+        <button class="btn" data-act="close-modal">Cancel</button>
+        <button class="btn btn-primary" id="excelExportConfirmBtn">${ICON.excel}<span>Export</span></button>
+      </div>
+    </div>
+  `);
+
+  modal.querySelector('#excelExportConfirmBtn').addEventListener('click', async () => {
+    const btn = modal.querySelector('#excelExportConfirmBtn');
+    btn.disabled = true;
+    btn.innerHTML = 'Generating…';
+    try {
+      await exportExcel();
+      closeModal(modal);
+      toast('Excel file downloaded');
+    } catch (err) {
+      console.error(err);
+      closeModal(modal);
+      toast('Export failed: ' + (err.message || 'unknown'));
+    }
+  });
+}
+
+/* ============================================================
    SUPABASE CLOUD SYNC
    ============================================================ */
 const SQL_SETUP = `-- Run once in Supabase → SQL Editor
--- Full setup: tables, indexes, RLS, triggers, functions
-
 create extension if not exists "pgcrypto";
 
 create table if not exists public.vault_meta (
-  id          text        primary key,
-  payload     jsonb       not null,
-  created_at  timestamptz not null default now(),
-  updated_at  timestamptz not null default now(),
+  id text primary key,
+  payload jsonb not null,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
   constraint vault_meta_id_len      check (char_length(id) between 1 and 200),
   constraint vault_meta_payload_obj check (jsonb_typeof(payload) = 'object')
 );
 
 create table if not exists public.vault_items (
-  id           uuid        primary key,
-  vault_id     text        not null,
-  collection   text        not null,
-  created_at   bigint      not null default 0,
-  updated_at   bigint      not null default 0,
-  deleted      boolean     not null default false,
-  blob         jsonb       not null,
+  id uuid primary key,
+  vault_id text not null,
+  collection text not null,
+  created_at bigint not null default 0,
+  updated_at bigint not null default 0,
+  deleted boolean not null default false,
+  blob jsonb not null,
   constraint vault_items_collection_chk check (collection in ('accounts','banks','phones','notes')),
   constraint vault_items_blob_obj       check (jsonb_typeof(blob) = 'object')
 );
@@ -753,7 +1101,7 @@ alter table public.vault_items enable row level security;
 drop policy if exists "vault_meta_all" on public.vault_meta;
 drop policy if exists "vault_items_all" on public.vault_items;
 
-create policy "vault_meta_all" on public.vault_meta  for all to anon, authenticated using (true) with check (true);
+create policy "vault_meta_all"  on public.vault_meta  for all to anon, authenticated using (true) with check (true);
 create policy "vault_items_all" on public.vault_items for all to anon, authenticated using (true) with check (true);
 
 grant usage on schema public to anon, authenticated;
@@ -808,7 +1156,6 @@ async function cloudPull() {
   const list = rows || [];
   if (!list.length) return { changed: 0, total: 0 };
 
-  // Build a set of IDs with pending local deletes — these MUST NOT be re-added
   const tombstoneIds = new Set(state.tombstones.map(t => t.id));
 
   let changed = 0, processed = 0;
@@ -817,9 +1164,7 @@ async function cloudPull() {
     if (!COLLECTIONS[key]) continue;
     processed++;
 
-    // FIX: skip incoming items that have a local tombstone — the tombstone
-    // will be pushed on the next step, permanently deleting it from cloud.
-    // This prevents the "deleted item comes back" bug.
+    // Skip anything we've locally deleted — prevents deleted items from returning
     if (tombstoneIds.has(row.id)) continue;
 
     if (row.deleted) {
@@ -881,11 +1226,10 @@ async function cloudPush(force = false) {
   if (metaErr) throw metaErr;
 
   const rows = [];
-  // Push tombstones FIRST (deletes propagate immediately)
+  // Tombstones first so deletions propagate immediately
   for (const t of state.tombstones) {
     rows.push({ id: t.id, vault_id: cfg.vaultId, collection: t.collection, created_at: t.at, updated_at: t.at, deleted: true, blob: { iv: '', ct: '' } });
   }
-  // Then items
   for (const key of ALL_STORES) {
     for (const item of state.collections[key]) {
       const cfgC = COLLECTIONS[key];
@@ -1133,8 +1477,6 @@ function bindPasswordForm(container, isSetup) {
         await loadTombstones();
         await loadCloudConfig();
 
-        // Auto-connect: if URL/anonKey are set but no vaultId, generate one
-        // so cloud sync starts working immediately
         if (state.cloud.url && state.cloud.anonKey && !state.cloud.vaultId) {
           const newVaultId = uid();
           await saveCloudConfig({ ...state.cloud, vaultId: newVaultId, autoSync: true });
@@ -1155,16 +1497,10 @@ function bindPasswordForm(container, isSetup) {
         await loadTombstones();
         await loadCloudConfig();
 
-        // On unlock, if cloud is configured and local is empty, sync first
-        // so the user sees their data immediately
         const totalLocal = ALL_STORES.reduce((s, k) => s + state.collections[k].length, 0);
         if (cloudConfigured() && totalLocal === 0) {
           btn.textContent = 'Syncing…';
-          try {
-            await cloudSync(true);
-          } catch (err) {
-            console.warn('Initial sync failed:', err);
-          }
+          try { await cloudSync(true); } catch (err) { console.warn('Initial sync failed:', err); }
         }
 
         showApp();
@@ -1572,15 +1908,11 @@ function confirmDeleteItem(key, id) {
     </div>`);
   modal.querySelector('#confirmDeleteBtn').addEventListener('click', async () => {
     const now = Date.now();
-    // 1. Delete locally
     await idbDel(cfg.store, id);
-    // 2. Store tombstone so sync knows to delete from cloud
     await idbPut('tombstones', { id, collection: key, at: now });
     state.tombstones.push({ id, collection: key, at: now });
-    // 3. Remove from in-memory state
     state.collections[key] = state.collections[key].filter(x => x.id !== id);
     state.revealed.delete(id);
-    // 4. Re-render and trigger sync
     closeAllModals(); render(); toast(cfg.singular + ' deleted');
     maybeAutoSync();
   });
@@ -1903,6 +2235,11 @@ function settingsView() {
     <div class="settings-group">
       <h2>Backup</h2>
       <div class="settings-card">
+        <button class="setting-row clickable" data-act="export-excel">
+          <span class="detail-ic">${ICON.excel}</span>
+          <div class="spacer"><div class="setting-title">Export to Excel (.xlsx)</div><div class="setting-sub">${total} item${total === 1 ? '' : 's'} · categorized · formatted</div></div>
+          ${ICON.chevronR}
+        </button>
         <button class="setting-row clickable" data-act="export">
           <span class="detail-ic">${ICON.download}</span>
           <div class="spacer"><div class="setting-title">Export encrypted backup</div><div class="setting-sub">${total} item${total === 1 ? '' : 's'} · AES-256-GCM</div></div>
@@ -1981,7 +2318,6 @@ function openChangePassword() {
       await idbPut('meta', { key:'vault', salt: b64(salt), iters: ITERATIONS, verifier });
       state.key = newKey;
 
-      // Force-push new verifier + re-encrypted items to cloud
       if (cloudConfigured()) {
         try {
           await cloudPush(true);
@@ -2171,6 +2507,7 @@ document.addEventListener('click', async (e) => {
     }
     case 'change-pw': openChangePassword(); break;
     case 'export': exportBackup(); break;
+    case 'export-excel': openExcelExportConfirm(); break;
     case 'import': document.getElementById('importFile').click(); break;
     case 'wipe': confirmWipe(); break;
     case 'cloud-config': openCloudConfig(); break;
