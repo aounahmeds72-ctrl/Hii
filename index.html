@@ -48,7 +48,6 @@
   --danger:#ff453a;
 }
 
-/* Theme-change transitions (declared early so components override) */
 body,.sidebar,.card,.stat,.panel,.settings-card,.modal,.input-wrap,
 .search input,.select-wrap select,.avatar,.detail-ic,.card-menu,.recent-item,.setting-row{
   transition:background-color .45s cubic-bezier(.4,0,.2,1),
@@ -181,7 +180,7 @@ svg{width:20px;height:20px;display:block;flex:none;}
 /* ============================================================
    DASHBOARD
    ============================================================ */
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:14px;margin-bottom:22px;}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-bottom:22px;}
 .stat{
   background:var(--surface);border:1px solid var(--border);
   border-radius:22px;padding:18px 20px;box-shadow:var(--shadow-sm);
@@ -224,7 +223,7 @@ svg{width:20px;height:20px;display:block;flex:none;}
 .avatar.lg{width:52px;height:52px;border-radius:17px;font-size:20px;}
 
 /* ============================================================
-   ACCOUNTS
+   ACCOUNTS / COLLECTION GRID
    ============================================================ */
 .toolbar{display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap;}
 .search{position:relative;flex:1;min-width:210px;}
@@ -281,6 +280,13 @@ svg{width:20px;height:20px;display:block;flex:none;}
 .card-row-val{
   flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
   font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;
+}
+
+/* Notes preview */
+.note-preview{
+  margin:4px 4px 0;font-size:13px;color:var(--text-2);line-height:1.55;
+  display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;
+  overflow:hidden;white-space:pre-wrap;word-break:break-word;
 }
 
 .card-menu{
@@ -355,6 +361,18 @@ svg{width:20px;height:20px;display:block;flex:none;}
 
 .modal-actions{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:10px;}
 
+/* Quick add */
+.quick-add-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px;}
+.quick-add-item{
+  display:flex;align-items:center;gap:11px;
+  padding:13px;border-radius:16px;
+  background:var(--btn);color:var(--text);
+  font-weight:560;font-size:14px;text-align:left;
+  transition:background-color .2s,transform .15s cubic-bezier(.2,.8,.2,1);
+}
+.quick-add-item:hover{background:var(--btn-hover);}
+.quick-add-item:active{transform:scale(.97);}
+
 /* ============================================================
    FORM FIELDS
    ============================================================ */
@@ -399,6 +417,7 @@ svg{width:20px;height:20px;display:block;flex:none;}
 .detail-label{display:block;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3);}
 .detail-val{display:block;font-size:14.5px;margin-top:2px;word-break:break-word;}
 .detail-val.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13.5px;}
+.detail-val.wrap{white-space:pre-wrap;word-break:break-word;}
 .muted{color:var(--text-3);font-size:14px;padding:14px;text-align:center;}
 
 /* ============================================================
@@ -499,25 +518,26 @@ svg{width:20px;height:20px;display:block;flex:none;}
 @keyframes toastIn{from{opacity:0;transform:translateY(14px) scale(.94);}to{opacity:1;transform:none;}}
 
 /* ============================================================
-   MOBILE TAB BAR
+   MOBILE TAB BAR (6 tabs, compact)
    ============================================================ */
 .tabbar{
   display:none;
   position:fixed;left:0;right:0;bottom:0;z-index:60;
-  padding:8px 12px calc(8px + env(safe-area-inset-bottom));
-  gap:4px;
+  padding:7px 6px calc(7px + env(safe-area-inset-bottom));
+  gap:2px;
   background:var(--sidebar-bg);
   backdrop-filter:blur(26px) saturate(180%);
   -webkit-backdrop-filter:blur(26px) saturate(180%);
   border-top:1px solid var(--border);
 }
 .tabbar button{
-  flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;
-  padding:8px 4px;border-radius:13px;
-  color:var(--text-3);font-size:10.5px;font-weight:640;letter-spacing:.01em;
+  flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;
+  padding:7px 2px;border-radius:12px;
+  color:var(--text-3);font-size:9px;font-weight:650;letter-spacing:.01em;
   transition:color .2s,background-color .2s,transform .15s;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
-.tabbar button svg{width:20px;height:20px;}
+.tabbar button svg{width:19px;height:19px;}
 .tabbar button:active{transform:scale(.93);}
 .tabbar button.active{color:var(--text);background:var(--btn);}
 
@@ -527,12 +547,12 @@ svg{width:20px;height:20px;display:block;flex:none;}
 @media (max-width:860px){
   .app{grid-template-columns:1fr;}
   .sidebar{display:none;}
-  .view-root{padding:22px 16px 108px;}
+  .view-root{padding:22px 16px 112px;}
   .page-title{font-size:26px;}
   .tabbar{display:flex;}
   .grid{grid-template-columns:1fr;}
   .modal{padding:20px;border-radius:24px;}
-  .stats{grid-template-columns:repeat(auto-fit,minmax(140px,1fr));}
+  .stats{grid-template-columns:repeat(auto-fit,minmax(135px,1fr));}
   .stat-value{font-size:27px;}
 }
 @media (max-width:420px){
@@ -541,8 +561,8 @@ svg{width:20px;height:20px;display:block;flex:none;}
   .page-head .btn{padding:11px 13px;}
   .toolbar .select-wrap{flex:1;}
   .toolbar .select-wrap select{width:100%;}
+  .quick-add-grid{grid-template-columns:1fr;}
 }
-
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important;}
 }
@@ -572,6 +592,21 @@ svg{width:20px;height:20px;display:block;flex:none;}
       <span>My Accounts</span>
     </button>
 
+    <button class="nav-item" data-act="nav" data-view="banks">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 8.5 5.2H3.5L12 3Z"/><path d="M5 10v8"/><path d="M9.5 10v8"/><path d="M14.5 10v8"/><path d="M19 10v8"/><path d="M3 21h18"/></svg>
+      <span>Bank Accounts</span>
+    </button>
+
+    <button class="nav-item" data-act="nav" data-view="phones">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="3.2"/><path d="M10.8 18.6h2.4"/></svg>
+      <span>Phone Numbers</span>
+    </button>
+
+    <button class="nav-item" data-act="nav" data-view="notes">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h9l4 4v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-16a1 1 0 0 1 1-1Z"/><path d="M15 3.5v4h4"/><path d="M8.5 12.5h7M8.5 16.5h4.5"/></svg>
+      <span>Notes</span>
+    </button>
+
     <button class="nav-item" data-act="nav" data-view="settings">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9"/><path d="M17 7h3"/><circle cx="15" cy="7" r="2"/><path d="M4 17h3"/><path d="M11 17h9"/><circle cx="9" cy="17" r="2"/></svg>
       <span>Settings</span>
@@ -598,11 +633,23 @@ svg{width:20px;height:20px;display:block;flex:none;}
 <nav class="tabbar">
   <button data-act="nav" data-view="dashboard">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7.5" height="7.5" rx="2.2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2.2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2.2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2.2"/></svg>
-    <span>Dashboard</span>
+    <span>Home</span>
   </button>
   <button data-act="nav" data-view="accounts">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 3 7.5 12 12l9-4.5L12 3Z"/><path d="m3 12 9 4.5L21 12"/><path d="m3 16.5 9 4.5 9-4.5"/></svg>
     <span>Accounts</span>
+  </button>
+  <button data-act="nav" data-view="banks">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 8.5 5.2H3.5L12 3Z"/><path d="M5 10v8"/><path d="M9.5 10v8"/><path d="M14.5 10v8"/><path d="M19 10v8"/><path d="M3 21h18"/></svg>
+    <span>Banks</span>
+  </button>
+  <button data-act="nav" data-view="phones">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="3.2"/><path d="M10.8 18.6h2.4"/></svg>
+    <span>Phones</span>
+  </button>
+  <button data-act="nav" data-view="notes">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h9l4 4v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-16a1 1 0 0 1 1-1Z"/><path d="M15 3.5v4h4"/><path d="M8.5 12.5h7M8.5 16.5h4.5"/></svg>
+    <span>Notes</span>
   </button>
   <button data-act="nav" data-view="settings">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9"/><path d="M17 7h3"/><circle cx="15" cy="7" r="2"/><path d="M4 17h3"/><path d="M11 17h9"/><circle cx="9" cy="17" r="2"/></svg>
@@ -636,6 +683,7 @@ const ICON = {
   phone:      svg(`<rect x="7" y="2.5" width="10" height="19" rx="3.2"/><path d="M10.8 18.6h2.4"/>`),
   note:       svg(`<path d="M6 3.5h9l4 4v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-16a1 1 0 0 1 1-1Z"/><path d="M15 3.5v4h4"/><path d="M8.5 12.5h7M8.5 16.5h4.5"/>`),
   layers:     svg(`<path d="M12 3 3 7.5 12 12l9-4.5L12 3Z"/><path d="m3 12 9 4.5L21 12"/><path d="m3 16.5 9 4.5 9-4.5"/>`),
+  bank:       svg(`<path d="m12 3 8.5 5.2H3.5L12 3Z"/><path d="M5 10v8"/><path d="M9.5 10v8"/><path d="M14.5 10v8"/><path d="M19 10v8"/><path d="M3 21h18"/>`),
   trash:      svg(`<path d="M4 7h16"/><path d="M9.5 7V5A1.5 1.5 0 0 1 11 3.5h2A1.5 1.5 0 0 1 14.5 5v2"/><path d="M6.5 7l.9 12.1a2 2 0 0 0 2 1.9h5.2a2 2 0 0 0 2-1.9L17.5 7"/>`),
   edit:       svg(`<path d="M4 20h4L18.5 9.5a2.6 2.6 0 0 0-3.7-3.7L4.5 16.3V20Z"/><path d="m13.6 7.4 3.7 3.7"/>`),
   duplicate:  svg(`<rect x="8" y="8" width="12" height="12" rx="3.2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>`),
@@ -653,19 +701,121 @@ const ICON = {
 };
 
 /* ============================================================
-   CONSTANTS & HELPERS
+   FIELD META (global field definitions)
    ============================================================ */
-const FIELDS = ['platform','accountName','email','password','phone','username','notes'];
 const FIELD_META = {
-  platform:    { label:'Platform',      icon:ICON.layers, ph:'e.g. Google, GitHub, Netflix', type:'text' },
-  accountName: { label:'Account Name',  icon:ICON.user,   ph:'e.g. Personal, Work',          type:'text' },
-  email:       { label:'Email Address', icon:ICON.mail,   ph:'you@example.com',              type:'email' },
-  password:    { label:'Password',      icon:ICON.lock,   ph:'••••••••',                     type:'password', toggle:true },
-  username:    { label:'Username',      icon:ICON.at,     ph:'@username',                    type:'text' },
-  phone:       { label:'Phone Number',  icon:ICON.phone,  ph:'+1 555 000 0000',              type:'tel' },
-  notes:       { label:'Notes',         icon:ICON.note,   ph:'Anything you want to remember…', type:'textarea' },
+  /* Accounts */
+  platform:      { label:'Platform',          icon:ICON.layers, ph:'e.g. Google, GitHub, Netflix', type:'text' },
+  accountName:   { label:'Account Name',      icon:ICON.user,   ph:'e.g. Personal, Work',          type:'text' },
+  email:         { label:'Email Address',     icon:ICON.mail,   ph:'you@example.com',              type:'email' },
+  password:      { label:'Password',          icon:ICON.lock,   ph:'••••••••',                     type:'password', toggle:true },
+  phone:         { label:'Phone Number',      icon:ICON.phone,  ph:'+1 555 000 0000',              type:'tel' },
+  username:      { label:'Username',          icon:ICON.at,     ph:'@username',                    type:'text' },
+  notes:         { label:'Notes',             icon:ICON.note,   ph:'Anything you want to remember…', type:'textarea' },
+  /* Bank accounts */
+  bankName:      { label:'Bank Name',         icon:ICON.bank,   ph:'e.g. Chase, HDFC',             type:'text' },
+  accountNumber: { label:'Account Number',    icon:ICON.at,     ph:'1234567890',                   type:'text' },
+  holderName:    { label:'Holder Name',       icon:ICON.user,   ph:'Full name on account',         type:'text' },
+  ifsc:          { label:'IFSC / Routing',    icon:ICON.note,   ph:'IFSC0001234',                  type:'text' },
+  branch:        { label:'Branch',            icon:ICON.note,   ph:'Branch name',                  type:'text' },
+  /* Phone numbers */
+  label:         { label:'Label',             icon:ICON.layers, ph:'e.g. Personal, Work, SIM 1',   type:'text' },
+  number:        { label:'Phone Number',      icon:ICON.phone,  ph:'+1 555 000 0000',              type:'tel' },
+  carrier:       { label:'Carrier',           icon:ICON.note,   ph:'e.g. Verizon, Airtel',         type:'text' },
+  countryCode:   { label:'Country Code',      icon:ICON.at,     ph:'+1',                           type:'text' },
+  owner:         { label:'Owner / Name',      icon:ICON.user,   ph:'Full name',                    type:'text' },
+  /* Notes */
+  title:         { label:'Title',             icon:ICON.note,   ph:'Note title',                   type:'text' },
+  body:          { label:'Note',              icon:ICON.note,   ph:'Write anything…',              type:'textarea' },
+  category:      { label:'Category',          icon:ICON.layers, ph:'e.g. Ideas, Work, Personal',   type:'text' },
 };
 
+/* ============================================================
+   COLLECTIONS CONFIG
+   ============================================================ */
+const COLLECTIONS = {
+  accounts: {
+    store: 'accounts',
+    label: 'My Accounts',
+    singular: 'Account',
+    navLabel: 'My Accounts',
+    icon: ICON.layers,
+    fields: ['platform','accountName','email','password','phone','username','notes'],
+    titleField: 'platform',
+    sortField: 'platform',
+    title: (a) => a.platform || a.accountName || a.email || a.username || a.phone || 'Untitled',
+    sub:   (a) => (a.platform && a.accountName) ? a.accountName : (a.email || a.username || a.phone || ''),
+    cardRowFields: ['email','password'],
+    searchFields: ['platform','accountName','email','username','phone','notes'],
+    filter: { field:'platform', label:'All platforms' },
+    emptyTitle: 'No accounts yet',
+    emptyText: 'Save your first account — every field is optional.',
+    addLabel: 'Add Account',
+  },
+
+  banks: {
+    store: 'banks',
+    label: 'Bank Accounts',
+    singular: 'Bank Account',
+    navLabel: 'Bank Accounts',
+    icon: ICON.bank,
+    fields: ['bankName','accountName','accountNumber','holderName','ifsc','branch','phone','email','password','notes'],
+    titleField: 'bankName',
+    sortField: 'bankName',
+    title: (b) => b.bankName || b.accountName || b.holderName || b.accountNumber || 'Untitled Bank',
+    sub:   (b) => [b.accountName, b.holderName].filter(Boolean).join(' · ') || b.accountNumber || '',
+    cardRowFields: ['accountNumber','holderName','email'],
+    searchFields: ['bankName','accountName','accountNumber','holderName','ifsc','branch','phone','email','notes'],
+    filter: { field:'bankName', label:'All banks' },
+    emptyTitle: 'No bank accounts yet',
+    emptyText: 'Add your first bank account to keep its details safe.',
+    addLabel: 'Add Bank Account',
+  },
+
+  phones: {
+    store: 'phones',
+    label: 'Phone Numbers',
+    singular: 'Phone Number',
+    navLabel: 'Phone Numbers',
+    icon: ICON.phone,
+    fields: ['label','number','carrier','countryCode','owner','email','notes'],
+    titleField: 'label',
+    sortField: 'label',
+    title: (p) => p.label || p.number || p.owner || 'Untitled Phone',
+    sub:   (p) => p.number || p.owner || '',
+    cardRowFields: ['number','carrier','email'],
+    searchFields: ['label','number','carrier','countryCode','owner','email','notes'],
+    filter: { field:'label', label:'All labels' },
+    emptyTitle: 'No phone numbers yet',
+    emptyText: 'Save your first phone number.',
+    addLabel: 'Add Phone Number',
+  },
+
+  notes: {
+    store: 'notes',
+    label: 'Notes',
+    singular: 'Note',
+    navLabel: 'Notes',
+    icon: ICON.note,
+    fields: ['title','body','category'],
+    titleField: 'title',
+    sortField: 'title',
+    title: (n) => n.title || 'Untitled Note',
+    sub:   (n) => (n.body || '').replace(/\s+/g, ' ').slice(0, 60),
+    cardRowFields: [], // rendered specially
+    searchFields: ['title','body','category'],
+    filter: { field:'category', label:'All categories' },
+    emptyTitle: 'No notes yet',
+    emptyText: 'Write your first note.',
+    addLabel: 'New Note',
+  },
+};
+
+const ALL_STORES = Object.keys(COLLECTIONS);
+
+/* ============================================================
+   HELPERS
+   ============================================================ */
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid = () => (crypto.randomUUID ? crypto.randomUUID()
   : 'id-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10));
@@ -680,10 +830,14 @@ const unb64 = (s) => Uint8Array.from(atob(s), c => c.charCodeAt(0));
    ============================================================ */
 const state = {
   key: null,
-  accounts: [],
+  collections: { accounts: [], banks: [], phones: [], notes: [] },
+  filters: {
+    accounts: { query: '', filter: 'all' },
+    banks:    { query: '', filter: 'all' },
+    phones:   { query: '', filter: 'all' },
+    notes:    { query: '', filter: 'all' },
+  },
   view: 'dashboard',
-  query: '',
-  platformFilter: 'all',
   revealed: new Set(),
 };
 
@@ -692,15 +846,21 @@ const state = {
    ============================================================ */
 let db = null;
 const DB_NAME = 'personal_account_manager';
-const DB_VERSION = 1;
+const DB_VERSION = 2;
 
 function openDB() {
   return new Promise((resolve, reject) => {
     const req = indexedDB.open(DB_NAME, DB_VERSION);
     req.onupgradeneeded = (e) => {
       const d = e.target.result;
-      if (!d.objectStoreNames.contains('accounts')) d.createObjectStore('accounts', { keyPath: 'id' });
-      if (!d.objectStoreNames.contains('meta')) d.createObjectStore('meta', { keyPath: 'key' });
+      ALL_STORES.forEach(name => {
+        if (!d.objectStoreNames.contains(name)) {
+          d.createObjectStore(name, { keyPath: 'id' });
+        }
+      });
+      if (!d.objectStoreNames.contains('meta')) {
+        d.createObjectStore('meta', { keyPath: 'key' });
+      }
     };
     req.onsuccess = () => resolve(req.result);
     req.onerror = () => reject(req.error);
@@ -773,10 +933,11 @@ async function unlockVault(password) {
 }
 
 /* ============================================================
-   ACCOUNT STORAGE
+   GENERIC STORAGE
    ============================================================ */
-async function loadAccounts() {
-  const rows = await idbAll('accounts');
+async function loadCollection(key) {
+  const cfg = COLLECTIONS[key];
+  const rows = await idbAll(cfg.store);
   const out = [];
   for (const row of rows) {
     try {
@@ -791,17 +952,24 @@ async function loadAccounts() {
       console.warn('Skipping undecryptable record:', row.id);
     }
   }
-  state.accounts = out;
+  return out;
 }
 
-async function persistAccount(acc) {
+async function loadAllCollections() {
+  for (const key of ALL_STORES) {
+    state.collections[key] = await loadCollection(key);
+  }
+}
+
+async function persistItem(key, item) {
+  const cfg = COLLECTIONS[key];
   const data = {};
-  FIELDS.forEach(f => { data[f] = acc[f] || ''; });
+  cfg.fields.forEach(f => { data[f] = item[f] || ''; });
   const blob = await encryptObj(state.key, data);
-  await idbPut('accounts', {
-    id: acc.id,
-    createdAt: acc.createdAt,
-    updatedAt: acc.updatedAt,
+  await idbPut(cfg.store, {
+    id: item.id,
+    createdAt: item.createdAt,
+    updatedAt: item.updatedAt,
     blob,
   });
 }
@@ -950,7 +1118,7 @@ function renderLockScreen(mode) {
       btn.textContent = 'Creating vault…';
       try {
         await setupVault(pw);
-        await loadAccounts();
+        await loadAllCollections();
         showApp();
       } catch (err) {
         errEl.textContent = err.message || 'Could not create vault.';
@@ -963,7 +1131,7 @@ function renderLockScreen(mode) {
       btn.textContent = 'Unlocking…';
       try {
         await unlockVault(pw);
-        await loadAccounts();
+        await loadAllCollections();
         showApp();
       } catch {
         errEl.textContent = 'Incorrect master password.';
@@ -985,10 +1153,9 @@ function showApp() {
 
 function lockVault() {
   state.key = null;
-  state.accounts = [];
+  for (const k of ALL_STORES) state.collections[k] = [];
+  for (const k of ALL_STORES) state.filters[k] = { query:'', filter:'all' };
   state.revealed.clear();
-  state.query = '';
-  state.platformFilter = 'all';
   closeAllModals();
   closeMenus();
   document.getElementById('viewRoot').innerHTML = '';
@@ -1005,8 +1172,9 @@ function render() {
 
   let html = '';
   if (state.view === 'dashboard')      html = dashboardView();
-  else if (state.view === 'accounts')  html = accountsView();
-  else                                 html = settingsView();
+  else if (state.view === 'settings')  html = settingsView();
+  else if (COLLECTIONS[state.view])    html = collectionView(state.view);
+  else                                 html = dashboardView();
 
   root.innerHTML = html;
   root.scrollTop = 0;
@@ -1025,21 +1193,24 @@ function updateNav() {
 }
 
 function bindView() {
+  const key = state.view;
+  if (!COLLECTIONS[key]) return;
+
   const search = document.getElementById('searchInput');
   if (search) {
     search.addEventListener('input', () => {
-      state.query = search.value;
-      renderGrid();
+      state.filters[key].query = search.value;
+      renderGrid(key);
     });
   }
   const filter = document.getElementById('platformFilter');
   if (filter) {
     filter.addEventListener('change', () => {
-      state.platformFilter = filter.value;
-      renderGrid();
+      state.filters[key].filter = filter.value;
+      renderGrid(key);
     });
   }
-  renderGrid();
+  renderGrid(key);
 }
 
 /* ============================================================
@@ -1052,47 +1223,38 @@ function greeting() {
   return 'Good evening';
 }
 
-function timeAgo(ts) {
-  if (!ts) return '—';
-  const diff = Date.now() - ts;
-  const m = Math.floor(diff / 60000);
-  if (m < 1) return 'Just now';
-  if (m < 60) return m + 'm ago';
-  const h = Math.floor(m / 60);
-  if (h < 24) return h + 'h ago';
-  const d = Math.floor(h / 24);
-  if (d < 7) return d + 'd ago';
-  return new Date(ts).toLocaleDateString();
-}
-
-function displayTitle(a) {
-  return a.platform || a.accountName || a.email || a.username || 'Untitled';
-}
-function displaySub(a) {
-  if (a.platform && a.accountName) return a.accountName;
-  if (a.email) return a.email;
-  if (a.username) return a.username;
-  if (a.phone) return a.phone;
-  return 'No additional details';
-}
-
 function dashboardView() {
-  const total = state.accounts.length;
-  const platforms = new Set(state.accounts.map(a => a.platform).filter(Boolean)).size;
-  const recent = [...state.accounts].sort((a, b) => b.createdAt - a.createdAt).slice(0, 5);
-  const lastUpdated = state.accounts.reduce((m, a) => Math.max(m, a.updatedAt || 0), 0);
+  const c = state.collections;
+  const totalAccounts = c.accounts.length;
+  const totalBanks    = c.banks.length;
+  const totalPhones   = c.phones.length;
+  const totalNotes    = c.notes.length;
+  const total         = totalAccounts + totalBanks + totalPhones + totalNotes;
+
+  const all = [];
+  ALL_STORES.forEach(key => {
+    state.collections[key].forEach(item => all.push({ ...item, _key: key }));
+  });
+  all.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+  const recent = all.slice(0, 6);
 
   const recentHTML = recent.length
-    ? recent.map(a => `
-        <button class="recent-item" data-act="open" data-id="${a.id}">
-          <span class="avatar">${esc((displayTitle(a)[0] || '?').toUpperCase())}</span>
-          <span class="recent-text">
-            <span class="recent-title">${esc(displayTitle(a))}</span>
-            <span class="recent-sub">${esc(displaySub(a))}</span>
-          </span>
-          <span class="chev">${ICON.chevronR}</span>
-        </button>`).join('')
-    : `<div class="muted">Nothing here yet — add your first account.</div>`;
+    ? recent.map(item => {
+        const cfg = COLLECTIONS[item._key];
+        const title = cfg.title(item);
+        const sub = cfg.sub(item);
+        const initial = (title[0] || '?').toUpperCase();
+        return `
+          <button class="recent-item" data-act="open" data-id="${item.id}" data-coll="${item._key}">
+            <span class="avatar">${esc(initial)}</span>
+            <span class="recent-text">
+              <span class="recent-title">${esc(title)}</span>
+              <span class="recent-sub">${esc(sub)}</span>
+            </span>
+            <span class="chev">${ICON.chevronR}</span>
+          </button>`;
+      }).join('')
+    : `<div class="muted">Nothing here yet — add your first item.</div>`;
 
   return `
     <div class="page-head">
@@ -1100,28 +1262,36 @@ function dashboardView() {
         <h1 class="page-title">${greeting()}</h1>
         <p class="page-sub">Your vault is unlocked and everything is stored on this device.</p>
       </div>
-      <button class="btn btn-primary" data-act="add">${ICON.plus}<span>Quick Add</span></button>
+      <button class="btn btn-primary" data-act="quick-add">${ICON.plus}<span>Quick Add</span></button>
     </div>
 
     <div class="stats">
       <div class="stat">
-        <span class="stat-label">Saved accounts</span>
+        <span class="stat-label">Total saved</span>
         <span class="stat-value">${total}</span>
       </div>
       <div class="stat">
-        <span class="stat-label">Platforms</span>
-        <span class="stat-value">${platforms}</span>
+        <span class="stat-label">Accounts</span>
+        <span class="stat-value">${totalAccounts}</span>
       </div>
       <div class="stat">
-        <span class="stat-label">Last updated</span>
-        <span class="stat-value small">${lastUpdated ? timeAgo(lastUpdated) : '—'}</span>
+        <span class="stat-label">Bank accounts</span>
+        <span class="stat-value">${totalBanks}</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Phone numbers</span>
+        <span class="stat-value">${totalPhones}</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Notes</span>
+        <span class="stat-value">${totalNotes}</span>
       </div>
     </div>
 
     <section class="panel">
       <div class="panel-head">
         <h2>Recently added</h2>
-        <button class="link-btn" data-act="nav" data-view="accounts">View all</button>
+        <button class="link-btn" data-act="nav" data-view="accounts">View accounts</button>
       </div>
       <div>${recentHTML}</div>
     </section>
@@ -1129,30 +1299,36 @@ function dashboardView() {
 }
 
 /* ============================================================
-   ACCOUNTS VIEW
+   COLLECTION VIEW (accounts / banks / phones / notes)
    ============================================================ */
-function accountsView() {
-  const platforms = [...new Set(state.accounts.map(a => a.platform).filter(Boolean))]
-    .sort((a, b) => a.localeCompare(b));
+function collectionView(key) {
+  const cfg = COLLECTIONS[key];
+  const items = state.collections[key];
+  const fstate = state.filters[key];
+  const filterValues = [...new Set(items.map(i => i[cfg.filter.field]).filter(Boolean))]
+    .sort((a, b) => a.localeCompare(b, undefined, { sensitivity:'base' }));
+
+  const plural = cfg.label;
+  const countLabel = `${items.length} saved ${items.length === 1 ? cfg.singular.toLowerCase() : cfg.singular.toLowerCase() + 's'}`;
 
   return `
     <div class="page-head">
       <div>
-        <h1 class="page-title">My Accounts</h1>
-        <p class="page-sub">${state.accounts.length} saved ${state.accounts.length === 1 ? 'account' : 'accounts'} · encrypted on this device</p>
+        <h1 class="page-title">${esc(plural)}</h1>
+        <p class="page-sub">${esc(countLabel)} · encrypted on this device</p>
       </div>
-      <button class="btn btn-primary" data-act="add">${ICON.plus}<span>Add Account</span></button>
+      <button class="btn btn-primary" data-act="add" data-coll="${key}">${ICON.plus}<span>${esc(cfg.addLabel)}</span></button>
     </div>
 
     <div class="toolbar">
       <div class="search">
         ${ICON.search}
-        <input id="searchInput" type="search" placeholder="Search accounts…" value="${esc(state.query)}" autocomplete="off">
+        <input id="searchInput" type="search" placeholder="Search ${esc(plural.toLowerCase())}…" value="${esc(fstate.query)}" autocomplete="off">
       </div>
       <div class="select-wrap">
         <select id="platformFilter">
-          <option value="all">All platforms</option>
-          ${platforms.map(p => `<option value="${esc(p)}" ${state.platformFilter === p ? 'selected' : ''}>${esc(p)}</option>`).join('')}
+          <option value="all">${esc(cfg.filter.label)}</option>
+          ${filterValues.map(v => `<option value="${esc(v)}" ${fstate.filter === v ? 'selected' : ''}>${esc(v)}</option>`).join('')}
         </select>
         ${ICON.chevron}
       </div>
@@ -1162,97 +1338,128 @@ function accountsView() {
   `;
 }
 
-function filteredAccounts() {
-  const q = state.query.trim().toLowerCase();
-  let list = state.accounts.slice();
+function filteredItems(key) {
+  const cfg = COLLECTIONS[key];
+  const fstate = state.filters[key];
+  let list = state.collections[key].slice();
 
-  if (state.platformFilter !== 'all') {
-    list = list.filter(a => a.platform === state.platformFilter);
+  if (fstate.filter !== 'all') {
+    list = list.filter(i => i[cfg.filter.field] === fstate.filter);
   }
-  if (q) {
-    list = list.filter(a =>
-      [a.platform, a.accountName, a.email, a.username, a.phone, a.notes]
-        .some(v => (v || '').toLowerCase().includes(q))
-    );
+  if (fstate.query.trim()) {
+    const q = fstate.query.trim().toLowerCase();
+    list = list.filter(i => cfg.searchFields.some(f => (i[f] || '').toLowerCase().includes(q)));
   }
-  list.sort((a, b) =>
-    (a.platform || '').localeCompare(b.platform || '', undefined, { sensitivity:'base' }) ||
-    (a.accountName || '').localeCompare(b.accountName || '', undefined, { sensitivity:'base' })
-  );
+  const sortKey = cfg.sortField || 'title';
+  list.sort((a, b) => {
+    const ta = (a[sortKey] || '').toLowerCase();
+    const tb = (b[sortKey] || '').toLowerCase();
+    return ta.localeCompare(tb, undefined, { sensitivity:'base' });
+  });
   return list;
 }
 
-function emptyState(title, text, btnLabel) {
-  return `
-    <div class="empty">
-      <div class="empty-icon">${ICON.layers}</div>
-      <h3>${esc(title)}</h3>
-      <p>${esc(text)}</p>
-      ${btnLabel ? `<button class="btn btn-primary" data-act="add">${ICON.plus}<span>${esc(btnLabel)}</span></button>` : ''}
-    </div>
-  `;
-}
-
-function cardHTML(a, index) {
-  const title = displayTitle(a);
-  const sub = a.platform && a.accountName ? a.accountName : '';
+/* ============================================================
+   CARD HTML
+   ============================================================ */
+function cardHTML(key, item, index) {
+  const cfg = COLLECTIONS[key];
+  const title = cfg.title(item);
+  const sub = cfg.sub(item);
   const initial = (title[0] || '?').toUpperCase();
-  const revealed = state.revealed.has(a.id);
+  const revealed = state.revealed.has(item.id);
+  const menuBtn = `<button class="icon-btn" data-act="menu" data-id="${item.id}" data-coll="${key}" aria-label="More options">${ICON.more}</button>`;
+  const delay = Math.min(index, 12) * 26;
+
+  /* Notes get a special card layout */
+  if (key === 'notes') {
+    const preview = item.body ? item.body.slice(0, 160) : '';
+    return `
+      <article class="card note-card" data-id="${item.id}" data-coll="${key}" data-act="open" style="animation-delay:${delay}ms">
+        <div class="card-top">
+          <div class="avatar">${esc(initial)}</div>
+          <div class="card-titles">
+            <h3 class="card-title">${esc(title)}</h3>
+            ${item.category ? `<p class="card-sub">${esc(item.category)}</p>` : ''}
+          </div>
+          ${menuBtn}
+        </div>
+        ${preview ? `<p class="note-preview">${esc(preview)}${item.body.length > 160 ? '…' : ''}</p>` : ''}
+      </article>
+    `;
+  }
 
   const rows = [];
-  if (a.email) {
+  cfg.cardRowFields.forEach(field => {
+    const value = item[field];
+    if (!value) return;
+    const meta = FIELD_META[field];
+    if (!meta) return;
+    const isPw = field === 'password';
+    let displayVal = value;
+
+    if (isPw) displayVal = revealed ? value : '••••••••';
+    if (field === 'accountNumber' && String(value).length > 6) {
+      displayVal = '••••' + String(value).slice(-4);
+    }
+
     rows.push(`
       <div class="card-row">
-        <span class="card-row-ic">${ICON.mail}</span>
-        <span class="card-row-val">${esc(a.email)}</span>
-        <button class="icon-btn sm" data-act="copy" data-id="${a.id}" data-field="email" aria-label="Copy email">${ICON.copy}</button>
-      </div>`);
-  }
-  if (a.password) {
-    rows.push(`
-      <div class="card-row">
-        <span class="card-row-ic">${ICON.lock}</span>
-        <span class="card-row-val">${revealed ? esc(a.password) : '••••••••'}</span>
-        <button class="icon-btn sm" data-act="peek" data-id="${a.id}" aria-label="Toggle password">${revealed ? ICON.eyeOff : ICON.eye}</button>
-        <button class="icon-btn sm" data-act="copy" data-id="${a.id}" data-field="password" aria-label="Copy password">${ICON.copy}</button>
-      </div>`);
-  }
+        <span class="card-row-ic">${meta.icon}</span>
+        <span class="card-row-val">${esc(displayVal)}</span>
+        ${isPw ? `<button class="icon-btn sm" data-act="peek" data-id="${item.id}" data-coll="${key}" aria-label="Toggle password">${revealed ? ICON.eyeOff : ICON.eye}</button>` : ''}
+        <button class="icon-btn sm" data-act="copy" data-id="${item.id}" data-field="${field}" data-coll="${key}" aria-label="Copy ${esc(meta.label)}">${ICON.copy}</button>
+      </div>
+    `);
+  });
 
   return `
-    <article class="card" data-id="${a.id}" data-act="open" style="animation-delay:${Math.min(index, 12) * 26}ms">
+    <article class="card" data-id="${item.id}" data-coll="${key}" data-act="open" style="animation-delay:${delay}ms">
       <div class="card-top">
         <div class="avatar">${esc(initial)}</div>
         <div class="card-titles">
           <h3 class="card-title">${esc(title)}</h3>
           ${sub ? `<p class="card-sub">${esc(sub)}</p>` : ''}
         </div>
-        <button class="icon-btn" data-act="menu" data-id="${a.id}" aria-label="More options">${ICON.more}</button>
+        ${menuBtn}
       </div>
       ${rows.length ? `<div class="card-rows">${rows.join('')}</div>` : ''}
     </article>
   `;
 }
 
-function renderGrid() {
+/* ============================================================
+   GRID RENDER
+   ============================================================ */
+function emptyState(title, text, btnLabel, key) {
+  return `
+    <div class="empty">
+      <div class="empty-icon">${ICON.layers}</div>
+      <h3>${esc(title)}</h3>
+      <p>${esc(text)}</p>
+      ${btnLabel ? `<button class="btn btn-primary" data-act="add" data-coll="${key}">${ICON.plus}<span>${esc(btnLabel)}</span></button>` : ''}
+    </div>
+  `;
+}
+
+function renderGrid(key) {
   const wrap = document.getElementById('gridWrap');
   if (!wrap) return;
+  const cfg = COLLECTIONS[key];
+  const items = state.collections[key];
 
-  if (!state.accounts.length) {
-    wrap.innerHTML = emptyState(
-      'No accounts yet',
-      'Save your first account — every field is optional.',
-      'Add Account'
-    );
+  if (!items.length) {
+    wrap.innerHTML = emptyState(cfg.emptyTitle, cfg.emptyText, cfg.addLabel, key);
     return;
   }
 
-  const list = filteredAccounts();
+  const list = filteredItems(key);
   if (!list.length) {
-    wrap.innerHTML = emptyState('No matches', 'Try a different search term or platform filter.', null);
+    wrap.innerHTML = emptyState('No matches', 'Try a different search term or filter.', null, key);
     return;
   }
 
-  wrap.innerHTML = `<div class="grid">${list.map(cardHTML).join('')}</div>`;
+  wrap.innerHTML = `<div class="grid">${list.map((it, idx) => cardHTML(key, it, idx)).join('')}</div>`;
 }
 
 /* ============================================================
@@ -1262,7 +1469,7 @@ function closeMenus() {
   document.querySelectorAll('.card-menu').forEach(m => m.remove());
 }
 
-function openCardMenu(btn, id) {
+function openCardMenu(btn, key, id) {
   closeMenus();
   const card = btn.closest('.card');
   if (!card) return;
@@ -1270,10 +1477,10 @@ function openCardMenu(btn, id) {
   const menu = document.createElement('div');
   menu.className = 'card-menu';
   menu.innerHTML = `
-    <button data-act="open" data-id="${id}">${ICON.eye}<span>View details</span></button>
-    <button data-act="edit" data-id="${id}">${ICON.edit}<span>Edit</span></button>
-    <button data-act="duplicate" data-id="${id}">${ICON.duplicate}<span>Duplicate</span></button>
-    <button data-act="delete" data-id="${id}" class="danger">${ICON.trash}<span>Delete</span></button>
+    <button data-act="open" data-id="${id}" data-coll="${key}">${ICON.eye}<span>View details</span></button>
+    <button data-act="edit" data-id="${id}" data-coll="${key}">${ICON.edit}<span>Edit</span></button>
+    <button data-act="duplicate" data-id="${id}" data-coll="${key}">${ICON.duplicate}<span>Duplicate</span></button>
+    <button data-act="delete" data-id="${id}" data-coll="${key}" class="danger">${ICON.trash}<span>Delete</span></button>
   `;
   card.appendChild(menu);
   requestAnimationFrame(() => menu.classList.add('open'));
@@ -1289,35 +1496,39 @@ function openCardMenu(btn, id) {
 /* ============================================================
    DETAIL MODAL
    ============================================================ */
-function openDetail(id) {
-  const a = state.accounts.find(x => x.id === id);
-  if (!a) return;
+function openDetail(key, id) {
+  const cfg = COLLECTIONS[key];
+  const item = state.collections[key].find(x => x.id === id);
+  if (!item) return;
   closeMenus();
 
-  const title = displayTitle(a);
-  const sub = displaySub(a);
+  const title = cfg.title(item);
+  const sub = cfg.sub(item);
   const initial = (title[0] || '?').toUpperCase();
+  const revealed = state.revealed.has(id);
+
+  const MONO_FIELDS = ['email','password','username','phone','number','accountNumber','ifsc','countryCode'];
+  const WRAP_FIELDS = ['notes','body'];
 
   const rows = [];
-  const order = ['platform','accountName','email','password','username','phone','notes'];
-
-  order.forEach(field => {
-    const value = a[field];
+  cfg.fields.forEach(field => {
+    const value = item[field];
     if (!value) return;
     const meta = FIELD_META[field];
+    if (!meta) return;
     const isPw = field === 'password';
-    const revealed = state.revealed.has(id);
-    const isMono = field === 'email' || field === 'password' || field === 'username' || field === 'phone';
+    const isMono = MONO_FIELDS.includes(field);
+    const isWrap = WRAP_FIELDS.includes(field);
 
     rows.push(`
       <div class="detail-row">
         <span class="detail-ic">${meta.icon}</span>
         <div class="detail-body">
           <span class="detail-label">${esc(meta.label)}</span>
-          <span class="detail-val ${isMono ? 'mono' : ''}">${isPw && !revealed ? '••••••••' : esc(value)}</span>
+          <span class="detail-val ${isMono ? 'mono' : ''} ${isWrap ? 'wrap' : ''}">${isPw && !revealed ? '••••••••' : esc(value)}</span>
         </div>
-        ${isPw ? `<button class="icon-btn sm" data-act="peek-detail" data-id="${id}" aria-label="Show or hide password">${revealed ? ICON.eyeOff : ICON.eye}</button>` : ''}
-        <button class="icon-btn sm" data-act="copy" data-id="${id}" data-field="${field}" aria-label="Copy ${esc(meta.label)}">${ICON.copy}</button>
+        ${isPw ? `<button class="icon-btn sm" data-act="peek-detail" data-id="${id}" data-coll="${key}" aria-label="Show or hide password">${revealed ? ICON.eyeOff : ICON.eye}</button>` : ''}
+        <button class="icon-btn sm" data-act="copy" data-id="${id}" data-field="${field}" data-coll="${key}" aria-label="Copy ${esc(meta.label)}">${ICON.copy}</button>
       </div>
     `);
   });
@@ -1334,20 +1545,20 @@ function openDetail(id) {
       </div>
 
       <div class="detail-list">
-        ${rows.length ? rows.join('') : '<p class="muted">No details were saved for this account.</p>'}
+        ${rows.length ? rows.join('') : '<p class="muted">No details were saved for this item.</p>'}
       </div>
 
       <div class="modal-actions">
-        <button class="btn" data-act="edit" data-id="${id}">${ICON.edit}<span>Edit</span></button>
-        <button class="btn" data-act="duplicate" data-id="${id}">${ICON.duplicate}<span>Duplicate</span></button>
-        <button class="btn btn-danger" data-act="delete" data-id="${id}">${ICON.trash}<span>Delete</span></button>
+        <button class="btn" data-act="edit" data-id="${id}" data-coll="${key}">${ICON.edit}<span>Edit</span></button>
+        <button class="btn" data-act="duplicate" data-id="${id}" data-coll="${key}">${ICON.duplicate}<span>Duplicate</span></button>
+        <button class="btn btn-danger" data-act="delete" data-id="${id}" data-coll="${key}">${ICON.trash}<span>Delete</span></button>
       </div>
     </div>
   `);
 }
 
 /* ============================================================
-   ADD / EDIT FORM
+   FORM FIELD HTML
    ============================================================ */
 function fieldHTML(name, value) {
   const m = FIELD_META[name];
@@ -1368,31 +1579,35 @@ function fieldHTML(name, value) {
   `;
 }
 
-function openAccountForm(id) {
-  const existing = id ? state.accounts.find(x => x.id === id) : null;
+/* ============================================================
+   ADD / EDIT FORM (generic)
+   ============================================================ */
+function openItemForm(key, id) {
+  const cfg = COLLECTIONS[key];
+  const existing = id ? state.collections[key].find(x => x.id === id) : null;
   const val = (f) => existing ? esc(existing[f] || '') : '';
 
   const modal = openModal(`
     <div class="modal form-modal">
       <div class="modal-head">
-        <h2>${existing ? 'Edit Account' : 'New Account'}</h2>
+        <h2>${existing ? 'Edit ' + cfg.singular : 'New ' + cfg.singular}</h2>
         <button class="icon-btn" data-act="close-modal" aria-label="Close">${ICON.x}</button>
       </div>
 
-      <form id="accountForm" autocomplete="off">
-        ${FIELDS.map(f => fieldHTML(f, val(f))).join('')}
+      <form id="itemForm" autocomplete="off">
+        ${cfg.fields.map(f => fieldHTML(f, val(f))).join('')}
 
         <div class="modal-actions">
           <button type="button" class="btn" data-act="close-modal">Cancel</button>
-          <button type="submit" class="btn btn-primary">${existing ? 'Save Changes' : 'Save Account'}</button>
+          <button type="submit" class="btn btn-primary">${existing ? 'Save Changes' : 'Save ' + cfg.singular}</button>
         </div>
       </form>
     </div>
   `);
 
-  const form = modal.querySelector('#accountForm');
+  const form = modal.querySelector('#itemForm');
   setTimeout(() => {
-    const first = form.querySelector('#f_platform');
+    const first = form.querySelector('input, textarea');
     if (first) first.focus();
   }, 160);
 
@@ -1411,75 +1626,79 @@ function openAccountForm(id) {
 
     const fd = new FormData(form);
     const data = {};
-    FIELDS.forEach(f => { data[f] = String(fd.get(f) || '').trim(); });
+    cfg.fields.forEach(f => { data[f] = String(fd.get(f) || '').trim(); });
 
-    if (!FIELDS.some(f => data[f])) {
+    if (!cfg.fields.some(f => data[f])) {
       toast('Enter at least one field');
       return;
     }
 
     const now = Date.now();
-    let acc;
+    let item;
 
     if (existing) {
-      acc = { ...existing, ...data, updatedAt: now };
+      item = { ...existing, ...data, updatedAt: now };
     } else {
-      acc = { id: uid(), createdAt: now, updatedAt: now, ...data };
+      item = { id: uid(), createdAt: now, updatedAt: now, ...data };
     }
 
     try {
-      await persistAccount(acc);
+      await persistItem(key, item);
     } catch (err) {
       console.error(err);
-      toast('Could not save account');
+      toast('Could not save');
       return;
     }
 
-    const idx = state.accounts.findIndex(x => x.id === acc.id);
-    if (idx >= 0) state.accounts[idx] = acc;
-    else state.accounts.push(acc);
+    const arr = state.collections[key];
+    const idx = arr.findIndex(x => x.id === item.id);
+    if (idx >= 0) arr[idx] = item;
+    else arr.push(item);
 
     closeAllModals();
     render();
-    toast(existing ? 'Account updated' : 'Account saved');
+    toast(existing ? cfg.singular + ' updated' : cfg.singular + ' saved');
   });
 }
 
 /* ============================================================
    DUPLICATE / DELETE
    ============================================================ */
-async function duplicateAccount(id) {
-  const a = state.accounts.find(x => x.id === id);
-  if (!a) return;
+async function duplicateItem(key, id) {
+  const cfg = COLLECTIONS[key];
+  const item = state.collections[key].find(x => x.id === id);
+  if (!item) return;
   closeAllModals();
   closeMenus();
 
   const now = Date.now();
-  const copy = { ...a, id: uid(), createdAt: now, updatedAt: now };
-  if (copy.platform) copy.platform = copy.platform + ' (copy)';
+  const copy = { ...item, id: uid(), createdAt: now, updatedAt: now };
+  const tf = cfg.titleField;
+  if (tf && copy[tf]) copy[tf] = copy[tf] + ' (copy)';
 
   try {
-    await persistAccount(copy);
-    state.accounts.push(copy);
+    await persistItem(key, copy);
+    state.collections[key].push(copy);
     render();
-    toast('Account duplicated');
+    toast(cfg.singular + ' duplicated');
   } catch (err) {
     console.error(err);
     toast('Could not duplicate');
   }
 }
 
-function confirmDelete(id) {
-  const a = state.accounts.find(x => x.id === id);
-  if (!a) return;
+function confirmDeleteItem(key, id) {
+  const cfg = COLLECTIONS[key];
+  const item = state.collections[key].find(x => x.id === id);
+  if (!item) return;
   closeAllModals();
   closeMenus();
 
   const modal = openModal(`
     <div class="modal confirm-modal">
-      <h2 class="confirm-title">Delete this account?</h2>
+      <h2 class="confirm-title">Delete this ${cfg.singular.toLowerCase()}?</h2>
       <p class="confirm-text">
-        “${esc(displayTitle(a))}” will be permanently removed from this device. This cannot be undone.
+        “${esc(cfg.title(item))}” will be permanently removed from this device. This cannot be undone.
       </p>
       <div class="modal-actions">
         <button class="btn" data-act="close-modal">Cancel</button>
@@ -1489,13 +1708,42 @@ function confirmDelete(id) {
   `);
 
   modal.querySelector('#confirmDeleteBtn').addEventListener('click', async () => {
-    await idbDel('accounts', id);
-    state.accounts = state.accounts.filter(x => x.id !== id);
+    await idbDel(cfg.store, id);
+    state.collections[key] = state.collections[key].filter(x => x.id !== id);
     state.revealed.delete(id);
     closeAllModals();
     render();
-    toast('Account deleted');
+    toast(cfg.singular + ' deleted');
   });
+}
+
+/* ============================================================
+   QUICK ADD
+   ============================================================ */
+function openQuickAdd() {
+  const opts = [
+    { key:'accounts', icon:ICON.layers, label:'Account' },
+    { key:'banks',    icon:ICON.bank,   label:'Bank Account' },
+    { key:'phones',   icon:ICON.phone,  label:'Phone Number' },
+    { key:'notes',    icon:ICON.note,   label:'Note' },
+  ];
+
+  openModal(`
+    <div class="modal confirm-modal">
+      <div class="modal-head">
+        <h2>Quick Add</h2>
+        <button class="icon-btn" data-act="close-modal" aria-label="Close">${ICON.x}</button>
+      </div>
+      <div class="quick-add-grid">
+        ${opts.map(o => `
+          <button class="quick-add-item" data-act="add" data-coll="${o.key}">
+            <span class="detail-ic">${o.icon}</span>
+            <span>${esc(o.label)}</span>
+          </button>
+        `).join('')}
+      </div>
+    </div>
+  `);
 }
 
 /* ============================================================
@@ -1503,7 +1751,7 @@ function confirmDelete(id) {
    ============================================================ */
 function settingsView() {
   const theme = currentTheme();
-  const count = state.accounts.length;
+  const total = ALL_STORES.reduce((sum, k) => sum + state.collections[k].length, 0);
 
   return `
     <div class="page-head">
@@ -1559,7 +1807,7 @@ function settingsView() {
           <span class="detail-ic">${ICON.download}</span>
           <div class="spacer">
             <div class="setting-title">Export encrypted backup</div>
-            <div class="setting-sub">${count} account${count === 1 ? '' : 's'} · AES-256-GCM</div>
+            <div class="setting-sub">${total} item${total === 1 ? '' : 's'} · AES-256-GCM</div>
           </div>
           ${ICON.chevronR}
         </button>
@@ -1567,7 +1815,7 @@ function settingsView() {
           <span class="detail-ic">${ICON.upload}</span>
           <div class="spacer">
             <div class="setting-title">Restore from backup</div>
-            <div class="setting-sub">Merge encrypted accounts into this vault</div>
+            <div class="setting-sub">Merge encrypted items into this vault</div>
           </div>
           ${ICON.chevronR}
         </button>
@@ -1580,8 +1828,8 @@ function settingsView() {
         <button class="setting-row clickable" data-act="wipe">
           <span class="detail-ic">${ICON.trash}</span>
           <div class="spacer">
-            <div class="setting-title" style="color:var(--danger)">Delete all accounts</div>
-            <div class="setting-sub">This cannot be undone</div>
+            <div class="setting-title" style="color:var(--danger)">Delete all data</div>
+            <div class="setting-sub">Removes every saved item. This cannot be undone.</div>
           </div>
         </button>
       </div>
@@ -1652,11 +1900,13 @@ function openChangePassword() {
       const newKey = await deriveKey(next, salt, ITERATIONS);
       const verifier = await encryptObj(newKey, { magic: VERIFIER_MAGIC });
 
-      const rows = await idbAll('accounts');
-      for (const row of rows) {
-        const data = await decryptObj(state.key, row.blob);
-        const blob = await encryptObj(newKey, data);
-        await idbPut('accounts', { ...row, blob });
+      for (const storeName of ALL_STORES) {
+        const rows = await idbAll(storeName);
+        for (const row of rows) {
+          const data = await decryptObj(state.key, row.blob);
+          const blob = await encryptObj(newKey, data);
+          await idbPut(storeName, { ...row, blob });
+        }
       }
 
       await idbPut('meta', { key:'vault', salt: b64(salt), iters: ITERATIONS, verifier });
@@ -1680,24 +1930,23 @@ function openChangePassword() {
 async function exportBackup() {
   try {
     const vault = await idbGet('meta', 'vault');
-    const rows = await idbAll('accounts');
-
     const payload = {
       app: 'personal-account-manager',
-      version: 1,
+      version: 2,
       exportedAt: new Date().toISOString(),
-      vault: {
-        salt: vault.salt,
-        iters: vault.iters,
-        verifier: vault.verifier,
-      },
-      accounts: rows.map(r => ({
+      vault: { salt: vault.salt, iters: vault.iters, verifier: vault.verifier },
+      collections: {},
+    };
+
+    for (const storeName of ALL_STORES) {
+      const rows = await idbAll(storeName);
+      payload.collections[storeName] = rows.map(r => ({
         id: r.id,
         createdAt: r.createdAt,
         updatedAt: r.updatedAt,
         blob: r.blob,
-      })),
-    };
+      }));
+    }
 
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
@@ -1718,24 +1967,34 @@ async function exportBackup() {
 
 async function handleImportFile(file) {
   let payload;
-  try {
-    payload = JSON.parse(await file.text());
-  } catch {
+  try { payload = JSON.parse(await file.text()); }
+  catch { toast('Invalid backup file'); return; }
+
+  if (!payload || payload.app !== 'personal-account-manager' || !payload.vault) {
     toast('Invalid backup file');
     return;
   }
 
-  if (!payload || payload.app !== 'personal-account-manager' ||
-      !payload.vault || !Array.isArray(payload.accounts)) {
+  /* Normalize v1 (accounts-only) and v2 (collections) backups */
+  let colls = payload.collections;
+  if (!colls && Array.isArray(payload.accounts)) {
+    colls = { accounts: payload.accounts };
+  }
+  if (!colls || typeof colls !== 'object') {
     toast('Invalid backup file');
     return;
   }
 
-  openImportPasswordModal(payload);
+  openImportPasswordModal(payload, colls);
 }
 
-function openImportPasswordModal(payload) {
-  const count = payload.accounts.length;
+function openImportPasswordModal(payload, colls) {
+  const breakdownParts = Object.keys(colls)
+    .filter(k => COLLECTIONS[k] && Array.isArray(colls[k]) && colls[k].length)
+    .map(k => `${colls[k].length} ${COLLECTIONS[k].label.toLowerCase()}`);
+  const breakdown = breakdownParts.join(' · ') || '0 items';
+  const total = Object.values(colls).reduce((sum, arr) => sum + (Array.isArray(arr) ? arr.length : 0), 0);
+
   const modal = openModal(`
     <div class="modal form-modal">
       <div class="modal-head">
@@ -1744,7 +2003,8 @@ function openImportPasswordModal(payload) {
       </div>
       <p class="confirm-text">
         Enter the master password that was used when this backup was created.
-        ${count} account${count === 1 ? '' : 's'} will be merged into your current vault.
+        ${total} item${total === 1 ? '' : 's'} will be merged into your current vault.
+        <br><span style="color:var(--text-3);font-size:12.5px;">${esc(breakdown)}</span>
       </p>
       <div class="field">
         <label for="importPw">Backup master password</label>
@@ -1782,23 +2042,30 @@ function openImportPasswordModal(payload) {
       }
 
       let restored = 0;
-      for (const row of payload.accounts) {
-        try {
-          const data = await decryptObj(backupKey, row.blob);
-          const now = Date.now();
-          const acc = { id: uid(), createdAt: row.createdAt || now, updatedAt: now };
-          FIELDS.forEach(f => { acc[f] = data[f] || ''; });
-          await persistAccount(acc);
-          state.accounts.push(acc);
-          restored++;
-        } catch (e) {
-          console.warn('Skipping undecryptable backup record', e);
+
+      for (const storeKey of Object.keys(colls)) {
+        const cfg = COLLECTIONS[storeKey];
+        if (!cfg || !Array.isArray(colls[storeKey])) continue;
+
+        for (const row of colls[storeKey]) {
+          try {
+            const data = await decryptObj(backupKey, row.blob);
+            const now = Date.now();
+            const item = { id: uid(), createdAt: row.createdAt || now, updatedAt: now };
+            cfg.fields.forEach(f => { item[f] = data[f] || ''; });
+
+            await persistItem(storeKey, item);
+            state.collections[storeKey].push(item);
+            restored++;
+          } catch (e) {
+            console.warn('Skipping undecryptable backup record', e);
+          }
         }
       }
 
       closeAllModals();
       render();
-      toast(`Restored ${restored} account${restored === 1 ? '' : 's'}`);
+      toast(`Restored ${restored} item${restored === 1 ? '' : 's'}`);
     } catch (err) {
       errEl.textContent = err.message === 'Incorrect backup password'
         ? 'Incorrect backup password.'
@@ -1816,11 +2083,13 @@ function openImportPasswordModal(payload) {
    WIPE
    ============================================================ */
 function confirmWipe() {
+  const total = ALL_STORES.reduce((sum, k) => sum + state.collections[k].length, 0);
+
   const modal = openModal(`
     <div class="modal confirm-modal">
-      <h2 class="confirm-title">Delete all accounts?</h2>
+      <h2 class="confirm-title">Delete all data?</h2>
       <p class="confirm-text">
-        All ${state.accounts.length} saved account${state.accounts.length === 1 ? '' : 's'} will be permanently erased from this device.
+        All ${total} saved item${total === 1 ? '' : 's'} will be permanently erased from this device.
         Your master password will stay the same.
       </p>
       <div class="modal-actions">
@@ -1831,12 +2100,12 @@ function confirmWipe() {
   `);
 
   modal.querySelector('#wipeConfirmBtn').addEventListener('click', async () => {
-    await idbClear('accounts');
-    state.accounts = [];
+    for (const storeName of ALL_STORES) await idbClear(storeName);
+    for (const key of ALL_STORES) state.collections[key] = [];
     state.revealed.clear();
     closeAllModals();
     render();
-    toast('All accounts deleted');
+    toast('All data deleted');
   });
 }
 
@@ -1849,50 +2118,60 @@ document.addEventListener('click', async (e) => {
 
   const act = el.dataset.act;
   const id = el.dataset.id;
+  const coll = el.dataset.coll;
 
   switch (act) {
 
     case 'nav':
       state.view = el.dataset.view;
-      state.query = '';
-      state.platformFilter = 'all';
+      if (state.filters[state.view]) {
+        state.filters[state.view].query = '';
+        state.filters[state.view].filter = 'all';
+      }
       render();
       break;
 
+    case 'quick-add':
+      openQuickAdd();
+      break;
+
     case 'add':
-      openAccountForm(null);
+      openItemForm(coll || state.view, null);
       break;
 
     case 'open':
-      openDetail(id);
+      openDetail(coll || state.view, id);
       break;
 
     case 'menu':
       e.stopPropagation();
-      openCardMenu(el, id);
+      openCardMenu(el, coll || state.view, id);
       break;
 
     case 'copy': {
       e.stopPropagation();
-      const a = state.accounts.find(x => x.id === id);
+      const c = coll || state.view;
+      const item = state.collections[c]?.find(x => x.id === id);
       const field = el.dataset.field;
-      if (!a || !a[field]) { toast('Nothing to copy'); break; }
-      const ok = await copyText(a[field]);
+      if (!item || !item[field]) { toast('Nothing to copy'); break; }
+      const ok = await copyText(item[field]);
       toast(ok ? `${FIELD_META[field].label} copied` : 'Copy failed');
       break;
     }
 
     case 'peek': {
       e.stopPropagation();
+      const c = coll || state.view;
       if (state.revealed.has(id)) state.revealed.delete(id);
       else state.revealed.add(id);
-      renderGrid();
+      renderGrid(c);
       break;
     }
 
     case 'peek-detail': {
-      const a = state.accounts.find(x => x.id === id);
-      if (!a) break;
+      const c = coll || state.view;
+      const item = state.collections[c]?.find(x => x.id === id);
+      if (!item) break;
       const row = el.closest('.detail-row');
       const valEl = row.querySelector('.detail-val');
       if (state.revealed.has(id)) {
@@ -1901,7 +2180,7 @@ document.addEventListener('click', async (e) => {
         el.innerHTML = ICON.eye;
       } else {
         state.revealed.add(id);
-        valEl.textContent = a.password || '';
+        valEl.textContent = item.password || '';
         el.innerHTML = ICON.eyeOff;
       }
       break;
@@ -1909,15 +2188,15 @@ document.addEventListener('click', async (e) => {
 
     case 'edit':
       closeAllModals();
-      openAccountForm(id);
+      openItemForm(coll || state.view, id);
       break;
 
     case 'duplicate':
-      duplicateAccount(id);
+      duplicateItem(coll || state.view, id);
       break;
 
     case 'delete':
-      confirmDelete(id);
+      confirmDeleteItem(coll || state.view, id);
       break;
 
     case 'close-modal': {
