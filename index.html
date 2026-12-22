@@ -223,7 +223,7 @@ svg{width:20px;height:20px;display:block;flex:none;}
 .avatar.lg{width:52px;height:52px;border-radius:17px;font-size:20px;}
 
 /* ============================================================
-   ACCOUNTS / COLLECTION GRID
+   COLLECTION GRID
    ============================================================ */
 .toolbar{display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap;}
 .search{position:relative;flex:1;min-width:210px;}
@@ -330,7 +330,7 @@ svg{width:20px;height:20px;display:block;flex:none;}
    MODALS
    ============================================================ */
 .modal-backdrop{
-  position:fixed;inset:0;z-index:100;
+  position:fixed;inset:0;z-index:300;
   display:flex;align-items:center;justify-content:center;padding:20px;
   background:rgba(0,0,0,.28);
   backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);
@@ -398,6 +398,33 @@ svg{width:20px;height:20px;display:block;flex:none;}
 .input-wrap.area{align-items:flex-start;}
 .input-wrap.area > svg{margin-top:14px;}
 
+.hint{font-size:11.5px;color:var(--text-3);margin-top:6px;padding-left:4px;line-height:1.5;}
+
+/* SQL setup box */
+.sql-box{
+  margin:14px 0 4px;border:1px solid var(--border);border-radius:14px;
+  overflow:hidden;background:var(--surface-2);
+}
+.sql-box summary{
+  padding:11px 14px;font-size:13px;font-weight:620;cursor:pointer;
+  color:var(--text-2);list-style:none;
+}
+.sql-box summary::-webkit-details-marker{display:none;}
+.sql-box summary::before{content:"▸";display:inline-block;margin-right:7px;transition:transform .2s;color:var(--text-3);}
+.sql-box[open] summary::before{transform:rotate(90deg);}
+.sql-box pre{
+  margin:0;padding:0 14px 12px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:11.5px;line-height:1.65;color:var(--text-2);
+  white-space:pre;overflow-x:auto;
+}
+.sql-box button{
+  margin:0 14px 12px;font-size:12.5px;font-weight:620;
+  color:var(--text-2);padding:6px 12px;border-radius:9px;
+  background:var(--btn);transition:background-color .2s;
+}
+.sql-box button:hover{background:var(--btn-hover);color:var(--text);}
+
 /* ============================================================
    DETAIL VIEW
    ============================================================ */
@@ -443,7 +470,7 @@ svg{width:20px;height:20px;display:block;flex:none;}
 .setting-row.clickable:active{background:var(--btn-hover);}
 .setting-row > svg{color:var(--text-3);width:16px;height:16px;flex:none;}
 .setting-title{font-size:14.5px;font-weight:560;letter-spacing:-.01em;}
-.setting-sub{font-size:12.5px;color:var(--text-2);margin-top:2px;}
+.setting-sub{font-size:12.5px;color:var(--text-2);margin-top:2px;word-break:break-word;}
 .spacer{flex:1;min-width:0;}
 
 .segmented{display:flex;gap:2px;padding:3px;border-radius:12px;background:var(--btn);}
@@ -490,6 +517,8 @@ svg{width:20px;height:20px;display:block;flex:none;}
   font-size:11.5px;color:var(--text-3);margin-top:26px;letter-spacing:.01em;
 }
 .lock-foot svg{width:14px;height:14px;}
+.lock-restore{display:block;margin:14px auto 0;font-size:12.5px;font-weight:600;color:var(--text-2);padding:6px 12px;border-radius:10px;transition:background-color .2s,color .2s;}
+.lock-restore:hover{background:var(--btn);color:var(--text);}
 .shake{animation:shake .5s cubic-bezier(.36,.07,.19,.97);}
 @keyframes shake{
   10%,90%{transform:translateX(-2px);}
@@ -518,7 +547,7 @@ svg{width:20px;height:20px;display:block;flex:none;}
 @keyframes toastIn{from{opacity:0;transform:translateY(14px) scale(.94);}to{opacity:1;transform:none;}}
 
 /* ============================================================
-   MOBILE TAB BAR (6 tabs, compact)
+   MOBILE TAB BAR
    ============================================================ */
 .tabbar{
   display:none;
@@ -698,36 +727,38 @@ const ICON = {
   shield:     svg(`<path d="M12 3 5 6v6c0 4.6 3 7.8 7 9.2 4-1.4 7-4.6 7-9.2V6l-7-3Z"/>`),
   key:        svg(`<circle cx="7.5" cy="15.5" r="4"/><path d="M10.6 12.4 20 3l1.5 1.5-2 2 2 2-3 3-2-2-2 2"/>`),
   check:      svg(`<path d="m5 12.5 4.5 4.5L19 7"/>`),
+  cloud:      svg(`<path d="M7 18h10a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.2 9.4 4.5 4.5 0 0 0 7 18Z"/>`),
+  sync:       svg(`<path d="M20 12a8 8 0 0 1-14.3 4.9"/><path d="M4 12a8 8 0 0 1 14.3-4.9"/><path d="M18 3v5h-5"/><path d="M6 21v-5h5"/>`),
+  refresh:    svg(`<path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/>`),
 };
 
 /* ============================================================
-   FIELD META (global field definitions)
+   FIELD META
    ============================================================ */
 const FIELD_META = {
   /* Accounts */
-  platform:      { label:'Platform',          icon:ICON.layers, ph:'e.g. Google, GitHub, Netflix', type:'text' },
-  accountName:   { label:'Account Name',      icon:ICON.user,   ph:'e.g. Personal, Work',          type:'text' },
-  email:         { label:'Email Address',     icon:ICON.mail,   ph:'you@example.com',              type:'email' },
-  password:      { label:'Password',          icon:ICON.lock,   ph:'••••••••',                     type:'password', toggle:true },
-  phone:         { label:'Phone Number',      icon:ICON.phone,  ph:'+1 555 000 0000',              type:'tel' },
-  username:      { label:'Username',          icon:ICON.at,     ph:'@username',                    type:'text' },
-  notes:         { label:'Notes',             icon:ICON.note,   ph:'Anything you want to remember…', type:'textarea' },
+  platform:      { label:'Platform',              icon:ICON.layers, ph:'e.g. Google, GitHub, Netflix', type:'text' },
+  accountName:   { label:'Account Name',          icon:ICON.user,   ph:'e.g. Personal, Work',          type:'text' },
+  email:         { label:'Email Address',         icon:ICON.mail,   ph:'you@example.com',              type:'email' },
+  password:      { label:'Password',              icon:ICON.lock,   ph:'••••••••',                     type:'password', toggle:true },
+  phone:         { label:'Phone Number',          icon:ICON.phone,  ph:'+1 555 000 0000',              type:'tel' },
+  username:      { label:'Username',              icon:ICON.at,     ph:'@username',                    type:'text' },
+  notes:         { label:'Notes',                 icon:ICON.note,   ph:'Anything you want to remember…', type:'textarea' },
   /* Bank accounts */
-  bankName:      { label:'Bank Name',         icon:ICON.bank,   ph:'e.g. Chase, HDFC',             type:'text' },
-  accountNumber: { label:'Account Number',    icon:ICON.at,     ph:'1234567890',                   type:'text' },
-  holderName:    { label:'Holder Name',       icon:ICON.user,   ph:'Full name on account',         type:'text' },
-  ifsc:          { label:'IFSC / Routing',    icon:ICON.note,   ph:'IFSC0001234',                  type:'text' },
-  branch:        { label:'Branch',            icon:ICON.note,   ph:'Branch name',                  type:'text' },
+  bankName:      { label:'Bank Name',             icon:ICON.bank,   ph:'e.g. Chase, HDFC',             type:'text' },
+  accountNumber: { label:'Account Number / IBAN', icon:ICON.at,     ph:'Account number or IBAN',       type:'text' },
+  holderName:    { label:'Holder Name',           icon:ICON.user,   ph:'Full name on account',         type:'text' },
+  branch:        { label:'Branch',                icon:ICON.note,   ph:'Branch name',                  type:'text' },
   /* Phone numbers */
-  label:         { label:'Label',             icon:ICON.layers, ph:'e.g. Personal, Work, SIM 1',   type:'text' },
-  number:        { label:'Phone Number',      icon:ICON.phone,  ph:'+1 555 000 0000',              type:'tel' },
-  carrier:       { label:'Carrier',           icon:ICON.note,   ph:'e.g. Verizon, Airtel',         type:'text' },
-  countryCode:   { label:'Country Code',      icon:ICON.at,     ph:'+1',                           type:'text' },
-  owner:         { label:'Owner / Name',      icon:ICON.user,   ph:'Full name',                    type:'text' },
+  label:         { label:'Label',                 icon:ICON.layers, ph:'e.g. Personal, Work, SIM 1',   type:'text' },
+  number:        { label:'Phone Number',          icon:ICON.phone,  ph:'+1 555 000 0000',              type:'tel' },
+  carrier:       { label:'Carrier',               icon:ICON.note,   ph:'e.g. Verizon, Airtel',         type:'text' },
+  countryCode:   { label:'Country Code',          icon:ICON.at,     ph:'+1',                           type:'text' },
+  owner:         { label:'Owner / Name',          icon:ICON.user,   ph:'Full name',                    type:'text' },
   /* Notes */
-  title:         { label:'Title',             icon:ICON.note,   ph:'Note title',                   type:'text' },
-  body:          { label:'Note',              icon:ICON.note,   ph:'Write anything…',              type:'textarea' },
-  category:      { label:'Category',          icon:ICON.layers, ph:'e.g. Ideas, Work, Personal',   type:'text' },
+  title:         { label:'Title',                 icon:ICON.note,   ph:'Note title',                   type:'text' },
+  body:          { label:'Note',                  icon:ICON.note,   ph:'Write anything…',              type:'textarea' },
+  category:      { label:'Category',              icon:ICON.layers, ph:'e.g. Ideas, Work, Personal',   type:'text' },
 };
 
 /* ============================================================
@@ -738,7 +769,6 @@ const COLLECTIONS = {
     store: 'accounts',
     label: 'My Accounts',
     singular: 'Account',
-    navLabel: 'My Accounts',
     icon: ICON.layers,
     fields: ['platform','accountName','email','password','phone','username','notes'],
     titleField: 'platform',
@@ -757,15 +787,14 @@ const COLLECTIONS = {
     store: 'banks',
     label: 'Bank Accounts',
     singular: 'Bank Account',
-    navLabel: 'Bank Accounts',
     icon: ICON.bank,
-    fields: ['bankName','accountName','accountNumber','holderName','ifsc','branch','phone','email','password','notes'],
+    fields: ['bankName','accountName','accountNumber','holderName','branch','phone','email','password','notes'],
     titleField: 'bankName',
     sortField: 'bankName',
     title: (b) => b.bankName || b.accountName || b.holderName || b.accountNumber || 'Untitled Bank',
     sub:   (b) => [b.accountName, b.holderName].filter(Boolean).join(' · ') || b.accountNumber || '',
     cardRowFields: ['accountNumber','holderName','email'],
-    searchFields: ['bankName','accountName','accountNumber','holderName','ifsc','branch','phone','email','notes'],
+    searchFields: ['bankName','accountName','accountNumber','holderName','branch','phone','email','notes'],
     filter: { field:'bankName', label:'All banks' },
     emptyTitle: 'No bank accounts yet',
     emptyText: 'Add your first bank account to keep its details safe.',
@@ -776,7 +805,6 @@ const COLLECTIONS = {
     store: 'phones',
     label: 'Phone Numbers',
     singular: 'Phone Number',
-    navLabel: 'Phone Numbers',
     icon: ICON.phone,
     fields: ['label','number','carrier','countryCode','owner','email','notes'],
     titleField: 'label',
@@ -795,14 +823,13 @@ const COLLECTIONS = {
     store: 'notes',
     label: 'Notes',
     singular: 'Note',
-    navLabel: 'Notes',
     icon: ICON.note,
     fields: ['title','body','category'],
     titleField: 'title',
     sortField: 'title',
     title: (n) => n.title || 'Untitled Note',
     sub:   (n) => (n.body || '').replace(/\s+/g, ' ').slice(0, 60),
-    cardRowFields: [], // rendered specially
+    cardRowFields: [],
     searchFields: ['title','body','category'],
     filter: { field:'category', label:'All categories' },
     emptyTitle: 'No notes yet',
@@ -817,8 +844,15 @@ const ALL_STORES = Object.keys(COLLECTIONS);
    HELPERS
    ============================================================ */
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const uid = () => (crypto.randomUUID ? crypto.randomUUID()
-  : 'id-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10));
+
+const uid = () => {
+  if (crypto.randomUUID) return crypto.randomUUID();
+  const b = crypto.getRandomValues(new Uint8Array(16));
+  b[6] = (b[6] & 0x0f) | 0x40;
+  b[8] = (b[8] & 0x3f) | 0x80;
+  const hex = [...b].map(x => x.toString(16).padStart(2,'0')).join('');
+  return `${hex.slice(0,8)}-${hex.slice(8,12)}-${hex.slice(12,16)}-${hex.slice(16,20)}-${hex.slice(20)}`;
+};
 
 const enc = new TextEncoder();
 const dec = new TextDecoder();
@@ -831,6 +865,8 @@ const unb64 = (s) => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 const state = {
   key: null,
   collections: { accounts: [], banks: [], phones: [], notes: [] },
+  tombstones: [],
+  cloud: { url:'', anonKey:'', vaultId:'', autoSync:false },
   filters: {
     accounts: { query: '', filter: 'all' },
     banks:    { query: '', filter: 'all' },
@@ -846,7 +882,7 @@ const state = {
    ============================================================ */
 let db = null;
 const DB_NAME = 'personal_account_manager';
-const DB_VERSION = 2;
+const DB_VERSION = 3;
 
 function openDB() {
   return new Promise((resolve, reject) => {
@@ -860,6 +896,9 @@ function openDB() {
       });
       if (!d.objectStoreNames.contains('meta')) {
         d.createObjectStore('meta', { keyPath: 'key' });
+      }
+      if (!d.objectStoreNames.contains('tombstones')) {
+        d.createObjectStore('tombstones', { keyPath: 'id' });
       }
     };
     req.onsuccess = () => resolve(req.result);
@@ -961,6 +1000,17 @@ async function loadAllCollections() {
   }
 }
 
+async function loadTombstones() {
+  state.tombstones = await idbAll('tombstones');
+}
+
+async function loadCloudConfig() {
+  const cfg = await idbGet('meta', 'cloud');
+  state.cloud = cfg
+    ? { url: cfg.url || '', anonKey: cfg.anonKey || '', vaultId: cfg.vaultId || '', autoSync: !!cfg.autoSync }
+    : { url: '', anonKey: '', vaultId: '', autoSync: false };
+}
+
 async function persistItem(key, item) {
   const cfg = COLLECTIONS[key];
   const data = {};
@@ -972,6 +1022,214 @@ async function persistItem(key, item) {
     updatedAt: item.updatedAt,
     blob,
   });
+}
+
+/* ============================================================
+   SUPABASE CLOUD SYNC
+   ============================================================ */
+const SQL_SETUP = `-- Run once in Supabase → SQL Editor
+
+create table if not exists vault_meta (
+  id text primary key,
+  payload jsonb not null,
+  updated_at timestamptz default now()
+);
+
+create table if not exists vault_items (
+  id uuid primary key,
+  vault_id text not null,
+  collection text not null,
+  created_at bigint,
+  updated_at bigint,
+  deleted boolean default false,
+  blob jsonb not null
+);
+
+create index if not exists vault_items_vault_idx on vault_items (vault_id);
+
+alter table vault_meta enable row level security;
+alter table vault_items enable row level security;
+
+drop policy if exists "vault_meta_all" on vault_meta;
+drop policy if exists "vault_items_all" on vault_items;
+
+create policy "vault_meta_all" on vault_meta
+  for all using (true) with check (true);
+
+create policy "vault_items_all" on vault_items
+  for all using (true) with check (true);
+
+-- NOTE: every payload in vault_items.blob and vault_meta.payload
+-- is AES-256-GCM encrypted in your browser. The database only
+-- ever sees ciphertext.`;
+
+let sbClient = null;
+let sbConfigKey = '';
+
+function loadSupabaseSDK() {
+  return new Promise((resolve, reject) => {
+    if (window.supabase && typeof window.supabase.createClient === 'function') {
+      return resolve(window.supabase);
+    }
+    const s = document.createElement('script');
+    s.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
+    s.onload = () => {
+      if (window.supabase && typeof window.supabase.createClient === 'function') resolve(window.supabase);
+      else reject(new Error('Supabase SDK loaded but createClient is missing'));
+    };
+    s.onerror = () => reject(new Error('Could not load Supabase SDK — are you online?'));
+    document.head.appendChild(s);
+  });
+}
+
+async function cloudClient(cfg) {
+  const key = cfg.url + '|' + cfg.anonKey;
+  if (sbClient && sbConfigKey === key) return sbClient;
+  const lib = await loadSupabaseSDK();
+  sbClient = lib.createClient(cfg.url, cfg.anonKey);
+  sbConfigKey = key;
+  return sbClient;
+}
+
+function cloudConfigured() {
+  return !!(state.cloud && state.cloud.url && state.cloud.anonKey && state.cloud.vaultId);
+}
+
+async function cloudPull() {
+  const cfg = state.cloud;
+  const client = await cloudClient(cfg);
+  const { data: rows, error } = await client
+    .from('vault_items')
+    .select('*')
+    .eq('vault_id', cfg.vaultId);
+  if (error) throw error;
+
+  let changed = 0;
+  for (const row of (rows || [])) {
+    const key = row.collection;
+    if (!COLLECTIONS[key]) continue;
+
+    if (row.deleted) {
+      const local = state.collections[key].find(x => x.id === row.id);
+      if (local) {
+        await idbDel(COLLECTIONS[key].store, row.id);
+        state.collections[key] = state.collections[key].filter(x => x.id !== row.id);
+        changed++;
+      }
+      const t = state.tombstones.find(t => t.id === row.id);
+      if (t) {
+        await idbDel('tombstones', row.id);
+        state.tombstones = state.tombstones.filter(x => x.id !== row.id);
+      }
+      continue;
+    }
+
+    let data;
+    try { data = await decryptObj(state.key, row.blob); }
+    catch { continue; }
+
+    const existing = state.collections[key].find(x => x.id === row.id);
+    if (existing && (existing.updatedAt || 0) >= (row.updated_at || 0)) continue;
+
+    const item = {
+      id: row.id,
+      createdAt: row.created_at || Date.now(),
+      updatedAt: row.updated_at || Date.now(),
+    };
+    COLLECTIONS[key].fields.forEach(f => { item[f] = data[f] || ''; });
+
+    await persistItem(key, item);
+    if (existing) {
+      const idx = state.collections[key].indexOf(existing);
+      state.collections[key][idx] = item;
+    } else {
+      state.collections[key].push(item);
+    }
+    changed++;
+  }
+  return changed;
+}
+
+async function cloudPush() {
+  const cfg = state.cloud;
+  const client = await cloudClient(cfg);
+  const vault = await idbGet('meta', 'vault');
+  if (!vault) throw new Error('Vault metadata missing');
+
+  const { error: metaErr } = await client.from('vault_meta').upsert({
+    id: cfg.vaultId,
+    payload: { salt: vault.salt, iters: vault.iters, verifier: vault.verifier },
+    updated_at: new Date().toISOString(),
+  });
+  if (metaErr) throw metaErr;
+
+  const rows = [];
+  for (const key of ALL_STORES) {
+    for (const item of state.collections[key]) {
+      const cfgC = COLLECTIONS[key];
+      const data = {};
+      cfgC.fields.forEach(f => { data[f] = item[f] || ''; });
+      const blob = await encryptObj(state.key, data);
+      rows.push({
+        id: item.id,
+        vault_id: cfg.vaultId,
+        collection: key,
+        created_at: item.createdAt,
+        updated_at: item.updatedAt,
+        deleted: false,
+        blob,
+      });
+    }
+  }
+  for (const t of state.tombstones) {
+    rows.push({
+      id: t.id,
+      vault_id: cfg.vaultId,
+      collection: t.collection,
+      created_at: t.at,
+      updated_at: t.at,
+      deleted: true,
+      blob: { iv: '', ct: '' },
+    });
+  }
+
+  for (let i = 0; i < rows.length; i += 200) {
+    const chunk = rows.slice(i, i + 200);
+    const { error } = await client.from('vault_items').upsert(chunk);
+    if (error) throw error;
+  }
+  return rows.length;
+}
+
+let syncTimer = null;
+
+async function cloudSync(silent) {
+  if (!state.key) return;
+  if (!cloudConfigured()) {
+    if (!silent) toast('Cloud sync is not configured');
+    return;
+  }
+
+  try {
+    const pulled = await cloudPull();
+    const pushed = await cloudPush();
+
+    for (const t of state.tombstones) await idbDel('tombstones', t.id);
+    state.tombstones = [];
+
+    if (!silent) toast(`Synced · ${pulled} pulled · ${pushed} pushed`);
+    render(false);
+  } catch (err) {
+    console.error(err);
+    if (!silent) toast('Sync failed: ' + (err.message || 'unknown error'));
+  }
+}
+
+function maybeAutoSync() {
+  if (!state.cloud || !state.cloud.autoSync) return;
+  if (!cloudConfigured()) return;
+  clearTimeout(syncTimer);
+  syncTimer = setTimeout(() => { cloudSync(true); }, 900);
 }
 
 /* ============================================================
@@ -1094,6 +1352,9 @@ function renderLockScreen(mode) {
           ${isSetup ? 'Create Vault' : 'Unlock'}
         </button>
       </form>
+      ${isSetup
+        ? `<button type="button" class="lock-restore" data-act="cloud-restore">Restore vault from cloud</button>`
+        : ''}
       <p class="lock-foot">${ICON.shield}<span>AES-256-GCM · PBKDF2 · Stored locally only</span></p>
     </div>
   `;
@@ -1119,6 +1380,8 @@ function renderLockScreen(mode) {
       try {
         await setupVault(pw);
         await loadAllCollections();
+        await loadTombstones();
+        await loadCloudConfig();
         showApp();
       } catch (err) {
         errEl.textContent = err.message || 'Could not create vault.';
@@ -1132,6 +1395,8 @@ function renderLockScreen(mode) {
       try {
         await unlockVault(pw);
         await loadAllCollections();
+        await loadTombstones();
+        await loadCloudConfig();
         showApp();
       } catch {
         errEl.textContent = 'Incorrect master password.';
@@ -1155,6 +1420,7 @@ function lockVault() {
   state.key = null;
   for (const k of ALL_STORES) state.collections[k] = [];
   for (const k of ALL_STORES) state.filters[k] = { query:'', filter:'all' };
+  state.tombstones = [];
   state.revealed.clear();
   closeAllModals();
   closeMenus();
@@ -1166,8 +1432,9 @@ function lockVault() {
 /* ============================================================
    RENDER ROUTER
    ============================================================ */
-function render() {
+function render(resetScroll = true) {
   const root = document.getElementById('viewRoot');
+  const prevScroll = root.scrollTop;
   closeMenus();
 
   let html = '';
@@ -1177,7 +1444,9 @@ function render() {
   else                                 html = dashboardView();
 
   root.innerHTML = html;
-  root.scrollTop = 0;
+  if (resetScroll) root.scrollTop = 0;
+  else root.scrollTop = prevScroll;
+
   root.classList.remove('view-enter');
   void root.offsetWidth;
   root.classList.add('view-enter');
@@ -1225,15 +1494,11 @@ function greeting() {
 
 function dashboardView() {
   const c = state.collections;
-  const totalAccounts = c.accounts.length;
-  const totalBanks    = c.banks.length;
-  const totalPhones   = c.phones.length;
-  const totalNotes    = c.notes.length;
-  const total         = totalAccounts + totalBanks + totalPhones + totalNotes;
+  const total = ALL_STORES.reduce((sum, k) => sum + c[k].length, 0);
 
   const all = [];
   ALL_STORES.forEach(key => {
-    state.collections[key].forEach(item => all.push({ ...item, _key: key }));
+    c[key].forEach(item => all.push({ ...item, _key: key }));
   });
   all.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
   const recent = all.slice(0, 6);
@@ -1256,6 +1521,10 @@ function dashboardView() {
       }).join('')
     : `<div class="muted">Nothing here yet — add your first item.</div>`;
 
+  const syncBadge = cloudConfigured()
+    ? `<span style="color:var(--text-2);font-size:12.5px;font-weight:560;">${ICON.cloud}</span>`
+    : '';
+
   return `
     <div class="page-head">
       <div>
@@ -1272,19 +1541,19 @@ function dashboardView() {
       </div>
       <div class="stat">
         <span class="stat-label">Accounts</span>
-        <span class="stat-value">${totalAccounts}</span>
+        <span class="stat-value">${c.accounts.length}</span>
       </div>
       <div class="stat">
         <span class="stat-label">Bank accounts</span>
-        <span class="stat-value">${totalBanks}</span>
+        <span class="stat-value">${c.banks.length}</span>
       </div>
       <div class="stat">
         <span class="stat-label">Phone numbers</span>
-        <span class="stat-value">${totalPhones}</span>
+        <span class="stat-value">${c.phones.length}</span>
       </div>
       <div class="stat">
         <span class="stat-label">Notes</span>
-        <span class="stat-value">${totalNotes}</span>
+        <span class="stat-value">${c.notes.length}</span>
       </div>
     </div>
 
@@ -1299,7 +1568,7 @@ function dashboardView() {
 }
 
 /* ============================================================
-   COLLECTION VIEW (accounts / banks / phones / notes)
+   COLLECTION VIEW
    ============================================================ */
 function collectionView(key) {
   const cfg = COLLECTIONS[key];
@@ -1308,13 +1577,12 @@ function collectionView(key) {
   const filterValues = [...new Set(items.map(i => i[cfg.filter.field]).filter(Boolean))]
     .sort((a, b) => a.localeCompare(b, undefined, { sensitivity:'base' }));
 
-  const plural = cfg.label;
   const countLabel = `${items.length} saved ${items.length === 1 ? cfg.singular.toLowerCase() : cfg.singular.toLowerCase() + 's'}`;
 
   return `
     <div class="page-head">
       <div>
-        <h1 class="page-title">${esc(plural)}</h1>
+        <h1 class="page-title">${esc(cfg.label)}</h1>
         <p class="page-sub">${esc(countLabel)} · encrypted on this device</p>
       </div>
       <button class="btn btn-primary" data-act="add" data-coll="${key}">${ICON.plus}<span>${esc(cfg.addLabel)}</span></button>
@@ -1323,7 +1591,7 @@ function collectionView(key) {
     <div class="toolbar">
       <div class="search">
         ${ICON.search}
-        <input id="searchInput" type="search" placeholder="Search ${esc(plural.toLowerCase())}…" value="${esc(fstate.query)}" autocomplete="off">
+        <input id="searchInput" type="search" placeholder="Search ${esc(cfg.label.toLowerCase())}…" value="${esc(fstate.query)}" autocomplete="off">
       </div>
       <div class="select-wrap">
         <select id="platformFilter">
@@ -1371,7 +1639,6 @@ function cardHTML(key, item, index) {
   const menuBtn = `<button class="icon-btn" data-act="menu" data-id="${item.id}" data-coll="${key}" aria-label="More options">${ICON.more}</button>`;
   const delay = Math.min(index, 12) * 26;
 
-  /* Notes get a special card layout */
   if (key === 'notes') {
     const preview = item.body ? item.body.slice(0, 160) : '';
     return `
@@ -1507,7 +1774,7 @@ function openDetail(key, id) {
   const initial = (title[0] || '?').toUpperCase();
   const revealed = state.revealed.has(id);
 
-  const MONO_FIELDS = ['email','password','username','phone','number','accountNumber','ifsc','countryCode'];
+  const MONO_FIELDS = ['email','password','username','phone','number','accountNumber','countryCode'];
   const WRAP_FIELDS = ['notes','body'];
 
   const rows = [];
@@ -1580,7 +1847,7 @@ function fieldHTML(name, value) {
 }
 
 /* ============================================================
-   ADD / EDIT FORM (generic)
+   ADD / EDIT FORM
    ============================================================ */
 function openItemForm(key, id) {
   const cfg = COLLECTIONS[key];
@@ -1658,6 +1925,7 @@ function openItemForm(key, id) {
     closeAllModals();
     render();
     toast(existing ? cfg.singular + ' updated' : cfg.singular + ' saved');
+    maybeAutoSync();
   });
 }
 
@@ -1681,6 +1949,7 @@ async function duplicateItem(key, id) {
     state.collections[key].push(copy);
     render();
     toast(cfg.singular + ' duplicated');
+    maybeAutoSync();
   } catch (err) {
     console.error(err);
     toast('Could not duplicate');
@@ -1708,12 +1977,16 @@ function confirmDeleteItem(key, id) {
   `);
 
   modal.querySelector('#confirmDeleteBtn').addEventListener('click', async () => {
+    const now = Date.now();
     await idbDel(cfg.store, id);
+    await idbPut('tombstones', { id, collection: key, at: now });
+    state.tombstones.push({ id, collection: key, at: now });
     state.collections[key] = state.collections[key].filter(x => x.id !== id);
     state.revealed.delete(id);
     closeAllModals();
     render();
     toast(cfg.singular + ' deleted');
+    maybeAutoSync();
   });
 }
 
@@ -1747,11 +2020,238 @@ function openQuickAdd() {
 }
 
 /* ============================================================
+   SUPABASE CONFIG MODAL
+   ============================================================ */
+function openCloudConfig() {
+  const cfg = state.cloud || {};
+  const vaultId = cfg.vaultId || uid();
+
+  const modal = openModal(`
+    <div class="modal form-modal">
+      <div class="modal-head">
+        <h2>Connect Supabase</h2>
+        <button class="icon-btn" data-act="close-modal" aria-label="Close">${ICON.x}</button>
+      </div>
+
+      <form id="cloudForm" autocomplete="off">
+        <div class="field">
+          <label for="cf_url">Supabase URL</label>
+          <div class="input-wrap">${ICON.cloud}<input id="cf_url" type="url" placeholder="https://xxxxx.supabase.co" value="${esc(cfg.url || '')}"></div>
+        </div>
+
+        <div class="field">
+          <label for="cf_key">Anon public key</label>
+          <div class="input-wrap">${ICON.key}<input id="cf_key" type="text" placeholder="eyJhbGciOiJIUzI1NiIs…" value="${esc(cfg.anonKey || '')}" spellcheck="false"></div>
+        </div>
+
+        <div class="field">
+          <label for="cf_vault">Vault ID</label>
+          <div class="input-wrap">${ICON.at}<input id="cf_vault" type="text" value="${esc(vaultId)}" spellcheck="false"></div>
+          <p class="hint">Share this ID with your other devices to sync. Keep it private — it grants access to your encrypted data.</p>
+        </div>
+
+        <details class="sql-box">
+          <summary>Show SQL setup (run once)</summary>
+          <pre id="sqlSnippet">${esc(SQL_SETUP)}</pre>
+          <button type="button" data-act="copy-sql">Copy SQL</button>
+        </details>
+
+        <div class="lock-error" id="cfError"></div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn" data-act="close-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="cfSubmit">Save &amp; Test</button>
+        </div>
+      </form>
+    </div>
+  `);
+
+  const form = modal.querySelector('#cloudForm');
+  const errEl = modal.querySelector('#cfError');
+  const btn = modal.querySelector('#cfSubmit');
+  setTimeout(() => modal.querySelector('#cf_url').focus(), 160);
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    errEl.textContent = '';
+
+    const url = modal.querySelector('#cf_url').value.trim();
+    const anonKey = modal.querySelector('#cf_key').value.trim();
+    const vaultId = modal.querySelector('#cf_vault').value.trim();
+
+    if (!url || !anonKey || !vaultId) {
+      errEl.textContent = 'URL, anon key and vault ID are all required.';
+      return;
+    }
+    if (!/^https?:\/\//i.test(url)) {
+      errEl.textContent = 'Supabase URL must start with https://';
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = 'Testing…';
+
+    try {
+      const client = await cloudClient({ url, anonKey });
+      const { error } = await client.from('vault_meta').select('id').limit(1);
+      if (error) throw new Error(error.message || 'Connection failed');
+
+      const newCfg = {
+        key: 'cloud',
+        url,
+        anonKey,
+        vaultId,
+        autoSync: state.cloud ? !!state.cloud.autoSync : false,
+      };
+      await idbPut('meta', newCfg);
+      state.cloud = { url, anonKey, vaultId, autoSync: newCfg.autoSync };
+
+      closeAllModals();
+      render();
+      toast('Supabase connected');
+    } catch (err) {
+      console.error(err);
+      errEl.textContent = err.message || 'Could not connect. Check the URL, key and SQL setup.';
+      btn.disabled = false;
+      btn.textContent = 'Save & Test';
+    }
+  });
+}
+
+async function disconnectCloud() {
+  const modal = openModal(`
+    <div class="modal confirm-modal">
+      <h2 class="confirm-title">Disconnect Supabase?</h2>
+      <p class="confirm-text">
+        Your local data stays untouched. Remote encrypted copies are not deleted — reconnect anytime with the same Vault ID.
+      </p>
+      <div class="modal-actions">
+        <button class="btn" data-act="close-modal">Cancel</button>
+        <button class="btn btn-danger" id="disconnectBtn">Disconnect</button>
+      </div>
+    </div>
+  `);
+
+  modal.querySelector('#disconnectBtn').addEventListener('click', async () => {
+    await idbPut('meta', { key:'cloud', url:'', anonKey:'', vaultId:'', autoSync:false });
+    state.cloud = { url:'', anonKey:'', vaultId:'', autoSync:false };
+    sbClient = null;
+    sbConfigKey = '';
+    closeAllModals();
+    render();
+    toast('Disconnected');
+  });
+}
+
+/* ============================================================
+   RESTORE VAULT FROM CLOUD (setup screen)
+   ============================================================ */
+function openCloudRestore() {
+  const modal = openModal(`
+    <div class="modal form-modal">
+      <div class="modal-head">
+        <h2>Restore vault from cloud</h2>
+        <button class="icon-btn" data-act="close-modal" aria-label="Close">${ICON.x}</button>
+      </div>
+
+      <p class="confirm-text">
+        Connect to your Supabase backup to bring the vault onto this device.
+        You will still need your master password to decrypt it.
+      </p>
+
+      <form id="restoreForm" autocomplete="off">
+        <div class="field">
+          <label for="rs_url">Supabase URL</label>
+          <div class="input-wrap">${ICON.cloud}<input id="rs_url" type="url" placeholder="https://xxxxx.supabase.co"></div>
+        </div>
+        <div class="field">
+          <label for="rs_key">Anon public key</label>
+          <div class="input-wrap">${ICON.key}<input id="rs_key" type="text" placeholder="eyJhbGciOiJIUzI1NiIs…" spellcheck="false"></div>
+        </div>
+        <div class="field">
+          <label for="rs_vault">Vault ID</label>
+          <div class="input-wrap">${ICON.at}<input id="rs_vault" type="text" placeholder="Paste your vault ID" spellcheck="false"></div>
+        </div>
+        <div class="lock-error" id="rsError"></div>
+        <div class="modal-actions">
+          <button type="button" class="btn" data-act="close-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="rsSubmit">Connect</button>
+        </div>
+      </form>
+    </div>
+  `);
+
+  const form = modal.querySelector('#restoreForm');
+  const errEl = modal.querySelector('#rsError');
+  const btn = modal.querySelector('#rsSubmit');
+  setTimeout(() => modal.querySelector('#rs_url').focus(), 160);
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    errEl.textContent = '';
+
+    const url = modal.querySelector('#rs_url').value.trim();
+    const anonKey = modal.querySelector('#rs_key').value.trim();
+    const vaultId = modal.querySelector('#rs_vault').value.trim();
+
+    if (!url || !anonKey || !vaultId) {
+      errEl.textContent = 'URL, anon key and vault ID are all required.';
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = 'Connecting…';
+
+    try {
+      const client = await cloudClient({ url, anonKey });
+      const { data, error } = await client
+        .from('vault_meta')
+        .select('*')
+        .eq('id', vaultId)
+        .maybeSingle();
+
+      if (error) throw new Error(error.message || 'Query failed');
+      if (!data || !data.payload) throw new Error('No vault found with that ID');
+
+      await idbPut('meta', {
+        key: 'vault',
+        salt: data.payload.salt,
+        iters: data.payload.iters,
+        verifier: data.payload.verifier,
+      });
+      await idbPut('meta', {
+        key: 'cloud',
+        url,
+        anonKey,
+        vaultId,
+        autoSync: false,
+      });
+
+      closeAllModals();
+      toast('Vault found — unlock with your master password');
+      renderLockScreen('unlock');
+    } catch (err) {
+      console.error(err);
+      errEl.textContent = err.message || 'Could not reach that vault.';
+      btn.disabled = false;
+      btn.textContent = 'Connect';
+    }
+  });
+}
+
+/* ============================================================
    SETTINGS VIEW
    ============================================================ */
 function settingsView() {
   const theme = currentTheme();
   const total = ALL_STORES.reduce((sum, k) => sum + state.collections[k].length, 0);
+  const configured = cloudConfigured();
+
+  let cloudHost = '';
+  if (configured) {
+    try { cloudHost = new URL(state.cloud.url).host; }
+    catch { cloudHost = state.cloud.url; }
+  }
 
   return `
     <div class="page-head">
@@ -1801,6 +2301,51 @@ function settingsView() {
     </div>
 
     <div class="settings-group">
+      <h2>Cloud Sync</h2>
+      <div class="settings-card">
+        <div class="setting-row">
+          <span class="detail-ic">${ICON.cloud}</span>
+          <div class="spacer">
+            <div class="setting-title">Supabase</div>
+            <div class="setting-sub">${configured ? 'Connected · ' + esc(cloudHost) : 'Not configured — data stays on this device'}</div>
+          </div>
+          <button class="btn" data-act="cloud-config">${configured ? 'Change' : 'Connect'}</button>
+        </div>
+
+        ${configured ? `
+        <button class="setting-row clickable" data-act="cloud-sync">
+          <span class="detail-ic">${ICON.sync}</span>
+          <div class="spacer">
+            <div class="setting-title">Sync now</div>
+            <div class="setting-sub">Pull remote changes, then push local</div>
+          </div>
+          ${ICON.chevronR}
+        </button>
+
+        <div class="setting-row">
+          <span class="detail-ic">${ICON.refresh}</span>
+          <div class="spacer">
+            <div class="setting-title">Auto-sync</div>
+            <div class="setting-sub">Sync after every save or delete</div>
+          </div>
+          <div class="segmented">
+            <button data-act="cloud-auto" data-val="off" class="${!state.cloud.autoSync ? 'active' : ''}">Off</button>
+            <button data-act="cloud-auto" data-val="on" class="${state.cloud.autoSync ? 'active' : ''}">On</button>
+          </div>
+        </div>
+
+        <button class="setting-row clickable" data-act="cloud-disable">
+          <span class="detail-ic">${ICON.trash}</span>
+          <div class="spacer">
+            <div class="setting-title" style="color:var(--danger)">Disconnect</div>
+            <div class="setting-sub">Remove Supabase config from this device</div>
+          </div>
+        </button>
+        ` : ''}
+      </div>
+    </div>
+
+    <div class="settings-group">
       <h2>Backup</h2>
       <div class="settings-card">
         <button class="setting-row clickable" data-act="export">
@@ -1814,7 +2359,7 @@ function settingsView() {
         <button class="setting-row clickable" data-act="import">
           <span class="detail-ic">${ICON.upload}</span>
           <div class="spacer">
-            <div class="setting-title">Restore from backup</div>
+            <div class="setting-title">Restore from backup file</div>
             <div class="setting-sub">Merge encrypted items into this vault</div>
           </div>
           ${ICON.chevronR}
@@ -1836,7 +2381,7 @@ function settingsView() {
     </div>
 
     <p class="settings-foot">
-      Vault stored locally with IndexedDB · Nothing is ever sent to a server.
+      Vault stored locally with IndexedDB · Cloud sync stores only AES-256-GCM ciphertext.
     </p>
   `;
 }
@@ -1925,14 +2470,14 @@ function openChangePassword() {
 }
 
 /* ============================================================
-   EXPORT / IMPORT BACKUP
+   EXPORT / IMPORT BACKUP FILE
    ============================================================ */
 async function exportBackup() {
   try {
     const vault = await idbGet('meta', 'vault');
     const payload = {
       app: 'personal-account-manager',
-      version: 2,
+      version: 3,
       exportedAt: new Date().toISOString(),
       vault: { salt: vault.salt, iters: vault.iters, verifier: vault.verifier },
       collections: {},
@@ -1975,7 +2520,6 @@ async function handleImportFile(file) {
     return;
   }
 
-  /* Normalize v1 (accounts-only) and v2 (collections) backups */
   let colls = payload.collections;
   if (!colls && Array.isArray(payload.accounts)) {
     colls = { accounts: payload.accounts };
@@ -2066,6 +2610,7 @@ function openImportPasswordModal(payload, colls) {
       closeAllModals();
       render();
       toast(`Restored ${restored} item${restored === 1 ? '' : 's'}`);
+      maybeAutoSync();
     } catch (err) {
       errEl.textContent = err.message === 'Incorrect backup password'
         ? 'Incorrect backup password.'
@@ -2090,7 +2635,7 @@ function confirmWipe() {
       <h2 class="confirm-title">Delete all data?</h2>
       <p class="confirm-text">
         All ${total} saved item${total === 1 ? '' : 's'} will be permanently erased from this device.
-        Your master password will stay the same.
+        Your master password and cloud connection stay the same.
       </p>
       <div class="modal-actions">
         <button class="btn" data-act="close-modal">Cancel</button>
@@ -2101,7 +2646,9 @@ function confirmWipe() {
 
   modal.querySelector('#wipeConfirmBtn').addEventListener('click', async () => {
     for (const storeName of ALL_STORES) await idbClear(storeName);
+    await idbClear('tombstones');
     for (const key of ALL_STORES) state.collections[key] = [];
+    state.tombstones = [];
     state.revealed.clear();
     closeAllModals();
     render();
@@ -2238,6 +2785,39 @@ document.addEventListener('click', async (e) => {
     case 'wipe':
       confirmWipe();
       break;
+
+    case 'cloud-config':
+      openCloudConfig();
+      break;
+
+    case 'cloud-sync':
+      await cloudSync(false);
+      break;
+
+    case 'cloud-auto': {
+      const val = el.dataset.val === 'on';
+      state.cloud.autoSync = val;
+      await idbPut('meta', { key:'cloud', ...state.cloud });
+      document.querySelectorAll('[data-act="cloud-auto"]').forEach(b => {
+        b.classList.toggle('active', (b.dataset.val === 'on') === val);
+      });
+      if (val) maybeAutoSync();
+      break;
+    }
+
+    case 'cloud-disable':
+      disconnectCloud();
+      break;
+
+    case 'cloud-restore':
+      openCloudRestore();
+      break;
+
+    case 'copy-sql': {
+      const ok = await copyText(SQL_SETUP);
+      toast(ok ? 'SQL copied to clipboard' : 'Copy failed');
+      break;
+    }
   }
 });
 
@@ -2253,12 +2833,10 @@ document.getElementById('importFile').addEventListener('change', async (e) => {
    BOOT
    ============================================================ */
 async function boot() {
-  /* Theme */
   const savedTheme = localStorage.getItem('pam-theme');
   const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
   applyTheme(savedTheme || (prefersDark ? 'dark' : 'light'));
 
-  /* Crypto availability */
   if (!window.crypto || !window.crypto.subtle) {
     document.getElementById('lockScreen').innerHTML = `
       <div class="lock-card">
