@@ -38,7 +38,14 @@ body,.sidebar,.card,.stat,.panel,.settings-card,.modal,.input-wrap,
 }
 *,*::before,*::after{box-sizing:border-box;}
 html,body{margin:0;padding:0;height:100%;}
-body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;font-size:15px;line-height:1.5;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow:hidden;transition:background-color .45s cubic-bezier(.25,.1,.25,1),color .45s cubic-bezier(.25,.1,.25,1);-webkit-tap-highlight-color:transparent;}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+  font-size:15px;line-height:1.5;background:var(--bg);color:var(--text);
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  overflow:hidden;
+  transition:background-color .45s cubic-bezier(.25,.1,.25,1),color .45s cubic-bezier(.25,.1,.25,1);
+  -webkit-tap-highlight-color:transparent;
+}
 button,input,select,textarea{font:inherit;color:inherit;}
 button{cursor:pointer;border:none;background:none;padding:0;}
 h1,h2,h3,h4,p{margin:0;}
@@ -1054,7 +1061,7 @@ function settingsView() {
 }
 
 /* ============================================================
-   CHANGE MASTER PASSWORD — FIXED (verify against LOCAL metadata)
+   CHANGE MASTER PASSWORD — FIXED
    ============================================================ */
 function openChangePassword() {
   const modal = openModal(`<div class="modal form-modal"><div class="modal-head"><h2>Change master password</h2><button class="icon-btn" data-act="close-modal" aria-label="Close">${ICON.x}</button></div><form id="changePwForm" autocomplete="off"><div class="field"><label for="cp_current">Current password</label><div class="input-wrap">${ICON.lock}<input type="password" id="cp_current" placeholder="Current master password" autocomplete="current-password"></div></div><div class="field"><label for="cp_new">New password</label><div class="input-wrap">${ICON.key}<input type="password" id="cp_new" placeholder="At least 4 characters" autocomplete="new-password"></div></div><div class="field"><label for="cp_confirm">Confirm new password</label><div class="input-wrap">${ICON.check}<input type="password" id="cp_confirm" placeholder="Repeat new password" autocomplete="new-password"></div></div><div class="lock-error" id="cpError"></div><div class="modal-actions"><button type="button" class="btn" data-act="close-modal">Cancel</button><button type="submit" class="btn btn-primary" id="cpSubmit">Update Password</button></div></form></div>`);
