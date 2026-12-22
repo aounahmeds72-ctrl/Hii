@@ -60,6 +60,20 @@ svg{width:20px;height:20px;display:block;flex:none;}
 .brand{display:flex;align-items:center;gap:11px;padding:4px 8px 20px;}
 .brand-mark{width:34px;height:34px;border-radius:11px;background:var(--accent);color:var(--accent-text);display:grid;place-items:center;font-weight:800;font-size:15px;letter-spacing:-.03em;transition:background-color .45s,color .45s;}
 .brand-name{font-weight:650;font-size:16px;letter-spacing:-.02em;}
+
+/* ===== Sync status dot ===== */
+.sync-dot{
+  width:8px;height:8px;border-radius:50%;flex:none;
+  margin-left:auto;background:var(--text-3);
+  transition:background-color .3s;
+  display:none;
+}
+.sync-dot.visible{display:block;}
+.sync-dot.idle{background:var(--text-2);}
+.sync-dot.syncing{background:var(--accent);animation:syncPulse 1s ease-in-out infinite;}
+.sync-dot.error{background:var(--danger);}
+@keyframes syncPulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.35;transform:scale(.75);}}
+
 .nav-item{display:flex;align-items:center;gap:11px;width:100%;padding:10px 12px;border-radius:12px;color:var(--text-2);font-weight:520;font-size:14.5px;text-align:left;transition:background-color .2s,color .2s,transform .15s cubic-bezier(.2,.8,.2,1);}
 .nav-item svg{width:18px;height:18px;}
 .nav-item:hover{background:var(--btn);color:var(--text);}
@@ -280,7 +294,11 @@ svg{width:20px;height:20px;display:block;flex:none;}
 
 <div id="app" class="app">
   <aside class="sidebar">
-    <div class="brand"><div class="brand-mark">V</div><div class="brand-name">Vault</div></div>
+    <div class="brand">
+      <div class="brand-mark">V</div>
+      <div class="brand-name">Vault</div>
+      <span class="sync-dot" id="syncDot"></span>
+    </div>
 
     <button class="nav-item" data-act="nav" data-view="dashboard">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7.5" height="7.5" rx="2.2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2.2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2.2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2.2"/></svg>
@@ -487,6 +505,19 @@ const unb64 = (s) => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 const b64encodeUtf8 = (str) => { const bytes = new TextEncoder().encode(str); let bin = ''; bytes.forEach(b => bin += String.fromCharCode(b)); return btoa(bin); };
 const b64decodeUtf8 = (s) => { const bin = atob(s); const bytes = Uint8Array.from(bin, c => c.charCodeAt(0)); return new TextDecoder().decode(bytes); };
 
+function timeAgo(ts) {
+  if (!ts) return 'never';
+  const s = Math.floor((Date.now() - ts) / 1000);
+  if (s < 10) return 'just now';
+  if (s < 60) return s + 's ago';
+  const m = Math.floor(s / 60);
+  if (m < 60) return m + (m === 1 ? ' minute ago' : ' minutes ago');
+  const h = Math.floor(m / 60);
+  if (h < 24) return h + (h === 1 ? ' hour ago' : ' hours ago');
+  const d = Math.floor(h / 24);
+  return d + (d === 1 ? ' day ago' : ' days ago');
+}
+
 /* ============================================================
    VAULT CODE
    ============================================================ */
@@ -524,6 +555,17 @@ const state = {
   view: 'dashboard',
   revealed: new Set(),
 };
+
+/* ============================================================
+   AUTO-SYNC STATE
+   ============================================================ */
+let syncInProgress = false;
+let autoSyncInterval = null;
+let syncTimer = null;
+let lastSyncAt = 0;
+let lastAutoSyncAttempt = 0;
+const AUTO_SYNC_INTERVAL_MS = 30000;
+const MIN_SYNC_INTERVAL_MS = 10000;
 
 /* ============================================================
    INDEXEDDB
@@ -644,6 +686,22 @@ async function persistItem(key, item) {
 }
 
 /* ============================================================
+   SYNC STATUS INDICATOR
+   ============================================================ */
+function updateSyncIndicator(status) {
+  const dot = document.getElementById('syncDot');
+  if (!dot) return;
+  if (status === 'off') {
+    dot.className = 'sync-dot';
+    dot.title = 'Cloud sync not configured';
+    return;
+  }
+  dot.className = 'sync-dot visible ' + status;
+  const labels = { idle: 'Cloud sync: up to date', syncing: 'Syncing…', error: 'Sync error — tap Sync now' };
+  dot.title = labels[status] || '';
+}
+
+/* ============================================================
    SUPABASE CLOUD SYNC
    ============================================================ */
 const SQL_SETUP = `-- Run once in Supabase → SQL Editor
@@ -673,11 +731,7 @@ drop policy if exists "vault_meta_all" on vault_meta;
 drop policy if exists "vault_items_all" on vault_items;
 
 create policy "vault_meta_all" on vault_meta for all using (true) with check (true);
-create policy "vault_items_all" on vault_items for all using (true) with check (true);
-
--- Every payload in vault_items.blob and vault_meta.payload is
--- AES-256-GCM encrypted in your browser. The database only ever
--- sees ciphertext.`;
+create policy "vault_items_all" on vault_items for all using (true) with check (true);`;
 
 let sbClient = null;
 let sbConfigKey = '';
@@ -704,18 +758,17 @@ async function cloudClient(cfg) {
   return sbClient;
 }
 function cloudConfigured() { return !!(state.cloud && state.cloud.url && state.cloud.anonKey && state.cloud.vaultId); }
+function hasOpenModal() { return document.querySelector('.modal-backdrop') !== null; }
 
 async function cloudPull() {
   const cfg = state.cloud;
   const client = await cloudClient(cfg);
   const { data: rows, error } = await client.from('vault_items').select('*').eq('vault_id', cfg.vaultId);
   if (error) throw error;
-
   const list = rows || [];
   if (!list.length) return { changed: 0, total: 0 };
 
-  let changed = 0, decryptFailures = 0, processed = 0;
-
+  let changed = 0, processed = 0;
   for (const row of list) {
     const key = row.collection;
     if (!COLLECTIONS[key]) continue;
@@ -735,7 +788,7 @@ async function cloudPull() {
 
     let data;
     try { data = await decryptObj(state.key, row.blob); }
-    catch { decryptFailures++; continue; }
+    catch { continue; }
 
     const existing = state.collections[key].find(x => x.id === row.id);
     if (existing && (existing.updatedAt || 0) >= (row.updated_at || 0)) continue;
@@ -744,38 +797,31 @@ async function cloudPull() {
     COLLECTIONS[key].fields.forEach(f => { item[f] = data[f] || ''; });
     await persistItem(key, item);
 
-    if (existing) {
-      const idx = state.collections[key].indexOf(existing);
-      state.collections[key][idx] = item;
-    } else {
-      state.collections[key].push(item);
-    }
+    if (existing) state.collections[key][state.collections[key].indexOf(existing)] = item;
+    else state.collections[key].push(item);
     changed++;
-  }
-
-  if (decryptFailures > 0 && changed === 0) {
-    throw new Error('Cloud data belongs to a different master password. Restore the original vault instead.');
   }
   return { changed, total: processed };
 }
 
-async function cloudPush() {
+async function cloudPush(force = false) {
   const cfg = state.cloud;
   const client = await cloudClient(cfg);
   const vault = await idbGet('meta', 'vault');
   if (!vault) throw new Error('Vault metadata missing');
 
-  // Safety: refuse to overwrite a vault_meta row that belongs to a different master password
-  const { data: existingMeta, error: metaFetchErr } = await client
-    .from('vault_meta').select('*').eq('id', cfg.vaultId).maybeSingle();
-  if (metaFetchErr) throw metaFetchErr;
+  if (!force) {
+    const { data: existingMeta, error: metaFetchErr } = await client
+      .from('vault_meta').select('*').eq('id', cfg.vaultId).maybeSingle();
+    if (metaFetchErr) throw metaFetchErr;
 
-  if (existingMeta && existingMeta.payload && existingMeta.payload.verifier) {
-    try {
-      const v = await decryptObj(state.key, existingMeta.payload.verifier);
-      if (v.magic !== VERIFIER_MAGIC) throw new Error('bad');
-    } catch {
-      throw new Error('This Vault ID already belongs to a different master password. Restore that vault instead of pushing.');
+    if (existingMeta && existingMeta.payload && existingMeta.payload.verifier) {
+      try {
+        const v = await decryptObj(state.key, existingMeta.payload.verifier);
+        if (v.magic !== VERIFIER_MAGIC) throw new Error('bad');
+      } catch {
+        throw new Error('This Vault ID already belongs to a different master password. Restore that vault instead of pushing.');
+      }
     }
   }
 
@@ -818,21 +864,39 @@ async function cloudWipeItems() {
   } catch (e) { console.warn('Remote wipe failed:', e); return false; }
 }
 
-let syncTimer = null;
-
 async function cloudSync(silent) {
-  if (!state.key) return;
-  if (!cloudConfigured()) { if (!silent) toast('Cloud sync is not configured'); return; }
+  if (!state.key) return { ok: false };
+  if (!cloudConfigured()) {
+    if (!silent) toast('Cloud sync is not configured');
+    return { ok: false };
+  }
+  if (syncInProgress) return { ok: false, busy: true };
+
+  syncInProgress = true;
+  updateSyncIndicator('syncing');
+
   try {
     const pullRes = await cloudPull();
     const pushed = await cloudPush();
     for (const t of state.tombstones) await idbDel('tombstones', t.id);
     state.tombstones = [];
+
+    lastSyncAt = Date.now();
+    try { localStorage.setItem('pam-last-sync', String(lastSyncAt)); } catch {}
+    updateSyncIndicator('idle');
+
     if (!silent) toast(`Synced · ${pullRes.changed} pulled · ${pushed} pushed`);
-    render(false);
+    if (pullRes.changed > 0) render(false);
+    else if (state.view === 'settings') render(false);
+
+    return { ok: true, changed: pullRes.changed, pushed };
   } catch (err) {
     console.error(err);
+    updateSyncIndicator('error');
     if (!silent) toast('Sync failed: ' + (err.message || 'unknown error'));
+    return { ok: false, error: err };
+  } finally {
+    syncInProgress = false;
   }
 }
 
@@ -840,8 +904,48 @@ function maybeAutoSync() {
   if (!state.cloud || !state.cloud.autoSync) return;
   if (!cloudConfigured()) return;
   clearTimeout(syncTimer);
-  syncTimer = setTimeout(() => { cloudSync(true); }, 900);
+  syncTimer = setTimeout(async () => {
+    if (syncInProgress) { setTimeout(maybeAutoSync, 500); return; }
+    await cloudSync(true);
+  }, 900);
 }
+
+/* ============================================================
+   AUTO-SYNC LIFECYCLE
+   ============================================================ */
+function startAutoSync() {
+  stopAutoSync();
+  if (!cloudConfigured() || !state.cloud.autoSync) return;
+  autoSyncInterval = setInterval(() => {
+    if (document.visibilityState === 'visible' && state.key && !syncInProgress && !hasOpenModal()) {
+      cloudSync(true);
+    }
+  }, AUTO_SYNC_INTERVAL_MS);
+}
+
+function stopAutoSync() {
+  if (autoSyncInterval) { clearInterval(autoSyncInterval); autoSyncInterval = null; }
+  if (syncTimer) { clearTimeout(syncTimer); syncTimer = null; }
+}
+
+function triggerAutoSyncFromEvent() {
+  if (!state.key || !cloudConfigured() || !state.cloud.autoSync) return;
+  if (syncInProgress || hasOpenModal()) return;
+  if (Date.now() - lastAutoSyncAttempt < MIN_SYNC_INTERVAL_MS) return;
+  lastAutoSyncAttempt = Date.now();
+  cloudSync(true);
+}
+
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible') triggerAutoSyncFromEvent();
+});
+window.addEventListener('online', () => {
+  if (!state.key || !cloudConfigured() || !state.cloud.autoSync) return;
+  if (syncInProgress) return;
+  lastAutoSyncAttempt = Date.now();
+  cloudSync(true);
+});
+window.addEventListener('focus', () => triggerAutoSyncFromEvent());
 
 /* ============================================================
    THEME
@@ -912,26 +1016,12 @@ function renderLockScreen(mode) {
       <div class="lock-card">
         <div class="lock-badge">${ICON.lock}</div>
         <h1 class="lock-title">Welcome to Vault</h1>
-        <p class="lock-sub">
-          <strong>Restore your vault</strong> if you already use Vault on another device.
-          Otherwise, create a new vault.
-        </p>
-
-        <button type="button" class="btn btn-primary btn-lg" data-act="cloud-restore">
-          ${ICON.cloud}<span>Restore vault from cloud</span>
-        </button>
-
-        <div class="lock-divider">
-          <span class="line"></span><span class="text">OR</span><span class="line"></span>
-        </div>
-
-        <button type="button" class="btn btn-lg" data-act="setup-new">
-          ${ICON.plus}<span>Create a new vault</span>
-        </button>
-
+        <p class="lock-sub"><strong>Restore your vault</strong> if you already use Vault on another device. Otherwise, create a new vault.</p>
+        <button type="button" class="btn btn-primary btn-lg" data-act="cloud-restore">${ICON.cloud}<span>Restore vault from cloud</span></button>
+        <div class="lock-divider"><span class="line"></span><span class="text">OR</span><span class="line"></span></div>
+        <button type="button" class="btn btn-lg" data-act="setup-new">${ICON.plus}<span>Create a new vault</span></button>
         <p class="lock-foot">${ICON.shield}<span>AES-256-GCM · PBKDF2 · Stored locally only</span></p>
-      </div>
-    `;
+      </div>`;
     ls.querySelector('[data-act="setup-new"]').addEventListener('click', () => renderLockScreen('setup-form'));
     return;
   }
@@ -941,10 +1031,7 @@ function renderLockScreen(mode) {
       <div class="lock-card">
         <div class="lock-badge">${ICON.lock}</div>
         <h1 class="lock-title">Create your vault</h1>
-        <p class="lock-sub">
-          Choose a master password. It never leaves this device and cannot be recovered.
-          <br><span style="color:var(--text-3);font-size:12.5px;">A new vault starts empty. If you have data on another device, go back and restore instead.</span>
-        </p>
+        <p class="lock-sub">Choose a master password. It never leaves this device and cannot be recovered.<br><span style="color:var(--text-3);font-size:12.5px;">A new vault starts empty. If you have data on another device, go back and restore instead.</span></p>
         <form id="lockForm" class="lock-form" autocomplete="off">
           <div class="input-wrap">${ICON.lock}<input type="password" id="lockPw" placeholder="Master password" autocomplete="new-password" autofocus></div>
           <div class="input-wrap">${ICON.check}<input type="password" id="lockPw2" placeholder="Confirm master password" autocomplete="new-password"></div>
@@ -953,14 +1040,12 @@ function renderLockScreen(mode) {
         </form>
         <button type="button" class="lock-restore" data-act="back-setup">← Back</button>
         <p class="lock-foot">${ICON.shield}<span>AES-256-GCM · PBKDF2 · Stored locally only</span></p>
-      </div>
-    `;
+      </div>`;
     bindPasswordForm(ls, true);
     ls.querySelector('[data-act="back-setup"]').addEventListener('click', () => renderLockScreen('setup'));
     return;
   }
 
-  // unlock
   ls.innerHTML = `
     <div class="lock-card">
       <div class="lock-badge">${ICON.lock}</div>
@@ -973,8 +1058,7 @@ function renderLockScreen(mode) {
       </form>
       <button type="button" class="lock-restore" data-act="cloud-restore">Restore a different vault</button>
       <p class="lock-foot">${ICON.shield}<span>AES-256-GCM · PBKDF2 · Stored locally only</span></p>
-    </div>
-  `;
+    </div>`;
   bindPasswordForm(ls, false);
 }
 
@@ -1014,17 +1098,15 @@ function bindPasswordForm(container, isSetup) {
         await loadTombstones();
         await loadCloudConfig();
 
-        // Auto-pull: new/restored device with empty local + configured cloud
-        const totalLocal = ALL_STORES.reduce((s, k) => s + state.collections[k].length, 0);
-        if (cloudConfigured() && totalLocal === 0) {
+        // Pull any cloud updates on unlock (if configured)
+        if (cloudConfigured()) {
           try {
             const res = await cloudPull();
             if (res.changed > 0) {
-              setTimeout(() => toast(`Restored ${res.changed} item${res.changed === 1 ? '' : 's'} from cloud`), 500);
+              setTimeout(() => toast(`Pulled ${res.changed} item${res.changed === 1 ? '' : 's'} from cloud`), 500);
             }
           } catch (err) {
             console.warn('Initial cloud pull failed:', err);
-            setTimeout(() => toast('Cloud pull failed: ' + (err.message || 'unknown')), 500);
           }
         }
 
@@ -1041,10 +1123,13 @@ function bindPasswordForm(container, isSetup) {
 function showApp() {
   document.getElementById('lockScreen').classList.add('hidden');
   document.getElementById('app').classList.add('ready');
+  updateSyncIndicator(cloudConfigured() ? 'idle' : 'off');
   render();
+  if (cloudConfigured() && state.cloud.autoSync) startAutoSync();
 }
 
 function lockVault() {
+  stopAutoSync();
   state.key = null;
   for (const k of ALL_STORES) state.collections[k] = [];
   for (const k of ALL_STORES) state.filters[k] = { query:'', filter:'all' };
@@ -1053,6 +1138,7 @@ function lockVault() {
   closeAllModals(); closeMenus();
   document.getElementById('viewRoot').innerHTML = '';
   document.getElementById('app').classList.remove('ready');
+  updateSyncIndicator('off');
   renderLockScreen('unlock');
 }
 
@@ -1510,6 +1596,8 @@ function openCloudConfig() {
       if (error) throw new Error(error.message || 'Connection failed');
       const newCfg = { url, anonKey, vaultId, autoSync: state.cloud ? !!state.cloud.autoSync : false };
       await saveCloudConfig(newCfg);
+      updateSyncIndicator('idle');
+      if (newCfg.autoSync) startAutoSync();
       closeAllModals(); render(); toast('Supabase connected');
     } catch (err) {
       console.error(err);
@@ -1530,8 +1618,10 @@ async function disconnectCloud() {
       </div>
     </div>`);
   modal.querySelector('#disconnectBtn').addEventListener('click', async () => {
+    stopAutoSync();
     await saveCloudConfig({ url:'', anonKey:'', vaultId:'', autoSync:false });
     sbClient = null; sbConfigKey = '';
+    updateSyncIndicator('off');
     closeAllModals(); render(); toast('Disconnected');
   });
 }
@@ -1618,10 +1708,7 @@ function showRestoreModal(hasLocal) {
       vaultId = vaultInput.value.trim();
     }
 
-    if (!url || !anonKey || !vaultId) {
-      errEl.textContent = 'Paste a vault code, or fill in URL, anon key and vault ID.';
-      return;
-    }
+    if (!url || !anonKey || !vaultId) { errEl.textContent = 'Paste a vault code, or fill in URL, anon key and vault ID.'; return; }
     if (!/^https?:\/\//i.test(url)) { errEl.textContent = 'Supabase URL must start with https://'; return; }
 
     btn.disabled = true; btn.textContent = 'Connecting…';
@@ -1634,20 +1721,12 @@ function showRestoreModal(hasLocal) {
 
       const oldVault = await idbGet('meta', 'vault');
       const sameSalt = oldVault && oldVault.salt === data.payload.salt;
-
-      // Replacing a different vault — clear old local data so it doesn't linger
       if (oldVault && !sameSalt) {
         for (const s of ALL_STORES) await idbClear(s);
         await idbClear('tombstones');
       }
 
-      await idbPut('meta', {
-        key: 'vault',
-        salt: data.payload.salt,
-        iters: data.payload.iters,
-        verifier: data.payload.verifier,
-      });
-
+      await idbPut('meta', { key: 'vault', salt: data.payload.salt, iters: data.payload.iters, verifier: data.payload.verifier });
       await saveCloudConfig({ url, anonKey, vaultId, autoSync: true });
 
       closeAllModals();
@@ -1670,6 +1749,9 @@ function settingsView() {
   const configured = cloudConfigured();
   let cloudHost = '';
   if (configured) { try { cloudHost = new URL(state.cloud.url).host; } catch { cloudHost = state.cloud.url; } }
+
+  const lastSyncText = lastSyncAt ? `Last synced ${timeAgo(lastSyncAt)}` : 'Never synced';
+  const autoOn = !!(state.cloud && state.cloud.autoSync);
 
   return `
     <div class="page-head">
@@ -1730,16 +1812,16 @@ function settingsView() {
 
         <button class="setting-row clickable" data-act="cloud-sync">
           <span class="detail-ic">${ICON.sync}</span>
-          <div class="spacer"><div class="setting-title">Sync now</div><div class="setting-sub">Pull remote changes, then push local</div></div>
+          <div class="spacer"><div class="setting-title">Sync now</div><div class="setting-sub">${lastSyncText}</div></div>
           ${ICON.chevronR}
         </button>
 
         <div class="setting-row">
           <span class="detail-ic">${ICON.refresh}</span>
-          <div class="spacer"><div class="setting-title">Auto-sync</div><div class="setting-sub">Sync after every save or delete</div></div>
+          <div class="spacer"><div class="setting-title">Auto-sync</div><div class="setting-sub">Background sync every 30s + after every change</div></div>
           <div class="segmented">
-            <button data-act="cloud-auto" data-val="off" class="${!state.cloud.autoSync ? 'active' : ''}">Off</button>
-            <button data-act="cloud-auto" data-val="on" class="${state.cloud.autoSync ? 'active' : ''}">On</button>
+            <button data-act="cloud-auto" data-val="off" class="${!autoOn ? 'active' : ''}">Off</button>
+            <button data-act="cloud-auto" data-val="on" class="${autoOn ? 'active' : ''}">On</button>
           </div>
         </div>
 
@@ -1810,12 +1892,16 @@ function openChangePassword() {
     if (!current) { errEl.textContent = 'Enter your current password.'; return; }
     if (next.length < 4) { errEl.textContent = 'New password must be at least 4 characters.'; return; }
     if (next !== confirm) { errEl.textContent = 'New passwords do not match.'; return; }
+
     btn.disabled = true; btn.textContent = 'Updating…';
+    stopAutoSync();
+
     try {
       await deriveAndVerify(current);
       const salt = crypto.getRandomValues(new Uint8Array(16));
       const newKey = await deriveKey(next, salt, ITERATIONS);
       const verifier = await encryptObj(newKey, { magic: VERIFIER_MAGIC });
+
       for (const storeName of ALL_STORES) {
         const rows = await idbAll(storeName);
         for (const row of rows) {
@@ -1826,10 +1912,25 @@ function openChangePassword() {
       }
       await idbPut('meta', { key:'vault', salt: b64(salt), iters: ITERATIONS, verifier });
       state.key = newKey;
+
+      // Force-push new verifier + re-encrypted items to cloud
+      if (cloudConfigured()) {
+        try {
+          await cloudPush(true);
+          for (const t of state.tombstones) await idbDel('tombstones', t.id);
+          state.tombstones = [];
+          lastSyncAt = Date.now();
+          try { localStorage.setItem('pam-last-sync', String(lastSyncAt)); } catch {}
+          updateSyncIndicator('idle');
+        } catch (e) { console.warn('Post-password-change cloud push failed:', e); }
+      }
+
       closeAllModals(); toast('Master password updated');
+      if (cloudConfigured() && state.cloud.autoSync) startAutoSync();
     } catch (err) {
       errEl.textContent = err.message === 'Incorrect master password' ? 'Current password is incorrect.' : 'Could not update password.';
       btn.disabled = false; btn.textContent = 'Update Password';
+      if (cloudConfigured() && state.cloud.autoSync) startAutoSync();
     }
   });
 }
@@ -2011,7 +2112,12 @@ document.addEventListener('click', async (e) => {
       const next = { ...state.cloud, autoSync: val };
       await saveCloudConfig(next);
       document.querySelectorAll('[data-act="cloud-auto"]').forEach(b => b.classList.toggle('active', (b.dataset.val === 'on') === val));
-      if (val) maybeAutoSync();
+      if (val) {
+        startAutoSync();
+        cloudSync(true);
+      } else {
+        stopAutoSync();
+      }
       break;
     }
     case 'cloud-disable': disconnectCloud(); break;
@@ -2045,6 +2151,11 @@ async function boot() {
   const savedTheme = localStorage.getItem('pam-theme');
   const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
   applyTheme(savedTheme || (prefersDark ? 'dark' : 'light'));
+
+  try {
+    const savedLastSync = localStorage.getItem('pam-last-sync');
+    if (savedLastSync) lastSyncAt = parseInt(savedLastSync) || 0;
+  } catch {}
 
   if (!window.crypto || !window.crypto.subtle) {
     document.getElementById('lockScreen').innerHTML = `<div class="lock-card"><div class="lock-badge">${ICON.lock}</div><h1 class="lock-title">Secure context required</h1><p class="lock-sub">This app uses the Web Crypto API to encrypt your data. Please open it over <strong>https://</strong> or <strong>localhost</strong>.</p></div>`;
