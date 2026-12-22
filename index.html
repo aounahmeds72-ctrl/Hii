@@ -6,9 +6,6 @@
 <meta name="theme-color" content="#000000">
 <title>Vault — Personal Account Manager</title>
 <style>
-/* ============================================================
-   THEME TOKENS
-   ============================================================ */
 :root{
   --bg:#f4f4f6; --surface:#ffffff; --surface-2:#fafafa;
   --sidebar-bg:rgba(255,255,255,.72);
@@ -19,8 +16,7 @@
   --shadow-sm:0 1px 2px rgba(0,0,0,.05);
   --shadow:0 4px 16px rgba(0,0,0,.07),0 1px 3px rgba(0,0,0,.04);
   --shadow-lg:0 24px 64px rgba(0,0,0,.18),0 4px 12px rgba(0,0,0,.06);
-  --danger:#d70015;
-  --success:#30d158;
+  --danger:#d70015; --success:#30d158;
 }
 [data-theme="dark"]{
   --bg:#000000; --surface:#0e0e10; --surface-2:#161618;
@@ -32,8 +28,7 @@
   --shadow-sm:0 1px 2px rgba(0,0,0,.5);
   --shadow:0 4px 16px rgba(0,0,0,.55);
   --shadow-lg:0 24px 64px rgba(0,0,0,.75),0 4px 12px rgba(0,0,0,.5);
-  --danger:#ff453a;
-  --success:#30d158;
+  --danger:#ff453a; --success:#30d158;
 }
 body,.sidebar,.card,.stat,.panel,.settings-card,.modal,.input-wrap,
 .search input,.select-wrap select,.avatar,.detail-ic,.card-menu,.recent-item,.setting-row{
@@ -43,14 +38,7 @@ body,.sidebar,.card,.stat,.panel,.settings-card,.modal,.input-wrap,
 }
 *,*::before,*::after{box-sizing:border-box;}
 html,body{margin:0;padding:0;height:100%;}
-body{
-  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
-  font-size:15px;line-height:1.5;background:var(--bg);color:var(--text);
-  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
-  overflow:hidden;
-  transition:background-color .45s cubic-bezier(.25,.1,.25,1),color .45s cubic-bezier(.25,.1,.25,1);
-  -webkit-tap-highlight-color:transparent;
-}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;font-size:15px;line-height:1.5;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow:hidden;transition:background-color .45s cubic-bezier(.25,.1,.25,1),color .45s cubic-bezier(.25,.1,.25,1);-webkit-tap-highlight-color:transparent;}
 button,input,select,textarea{font:inherit;color:inherit;}
 button{cursor:pointer;border:none;background:none;padding:0;}
 h1,h2,h3,h4,p{margin:0;}
@@ -60,28 +48,18 @@ svg{width:20px;height:20px;display:block;flex:none;}
 ::-webkit-scrollbar-track{background:transparent;}
 ::-webkit-scrollbar-thumb{background:var(--border-2);border-radius:10px;border:3px solid transparent;background-clip:content-box;}
 
-/* ============================================================
-   APP SHELL
-   ============================================================ */
 .app{display:grid;grid-template-columns:250px 1fr;height:100dvh;opacity:0;pointer-events:none;transition:opacity .5s cubic-bezier(.25,.1,.25,1);}
 .app.ready{opacity:1;pointer-events:auto;}
 .sidebar{display:flex;flex-direction:column;gap:4px;padding:22px 14px 18px;border-right:1px solid var(--border);background:var(--sidebar-bg);backdrop-filter:blur(26px) saturate(180%);-webkit-backdrop-filter:blur(26px) saturate(180%);overflow-y:auto;}
 .brand{display:flex;align-items:center;gap:11px;padding:4px 8px 20px;}
 .brand-mark{width:34px;height:34px;border-radius:11px;background:var(--accent);color:var(--accent-text);display:grid;place-items:center;font-weight:800;font-size:15px;letter-spacing:-.03em;transition:background-color .45s,color .45s;}
 .brand-name{font-weight:650;font-size:16px;letter-spacing:-.02em;}
-
-/* ===== Sync status dot ===== */
-.sync-dot{
-  width:8px;height:8px;border-radius:50%;flex:none;
-  margin-left:auto;background:var(--text-3);
-  transition:background-color .3s, transform .3s;
-}
+.sync-dot{width:8px;height:8px;border-radius:50%;flex:none;margin-left:auto;background:var(--text-3);transition:background-color .3s,transform .3s;}
 .sync-dot.idle{background:var(--success);}
 .sync-dot.syncing{background:var(--text-2);animation:syncPulse 1s ease-in-out infinite;}
 .sync-dot.error{background:var(--danger);}
 .sync-dot.offline{background:var(--text-3);}
 @keyframes syncPulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.35;transform:scale(.7);}}
-
 .nav-item{display:flex;align-items:center;gap:11px;width:100%;padding:10px 12px;border-radius:12px;color:var(--text-2);font-weight:520;font-size:14.5px;text-align:left;transition:background-color .2s,color .2s,transform .15s cubic-bezier(.34,1.56,.64,1);}
 .nav-item svg{width:18px;height:18px;}
 .nav-item:hover{background:var(--btn);color:var(--text);}
@@ -92,14 +70,10 @@ svg{width:20px;height:20px;display:block;flex:none;}
 .view-root{flex:1;width:100%;max-width:1120px;margin:0 auto;overflow-y:auto;overflow-x:hidden;padding:30px 34px 70px;}
 .view-enter{animation:viewIn .42s cubic-bezier(.25,.1,.25,1) both;}
 @keyframes viewIn{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
-
 .page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:26px;}
 .page-title{font-size:30px;font-weight:720;letter-spacing:-.032em;line-height:1.15;}
 .page-sub{color:var(--text-2);font-size:14px;margin-top:5px;}
 
-/* ============================================================
-   BUTTONS
-   ============================================================ */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 17px;border-radius:13px;background:var(--btn);color:var(--text);font-weight:560;font-size:14.5px;white-space:nowrap;transition:background-color .2s,transform .15s cubic-bezier(.34,1.56,.64,1),opacity .2s,box-shadow .2s;}
 .btn svg{width:17px;height:17px;}
 .btn:hover{background:var(--btn-hover);}
@@ -110,7 +84,6 @@ svg{width:20px;height:20px;display:block;flex:none;}
 .btn-danger{color:var(--danger);}
 .btn-danger:hover{background:color-mix(in srgb,var(--danger) 12%,transparent);}
 .btn-lg{padding:13px 20px;border-radius:16px;font-size:15px;width:100%;}
-
 .icon-btn{width:32px;height:32px;border-radius:10px;flex:none;display:grid;place-items:center;color:var(--text-2);transition:background-color .2s,color .2s,transform .15s cubic-bezier(.34,1.56,.64,1);}
 .icon-btn svg{width:17px;height:17px;}
 .icon-btn:hover{background:var(--btn);color:var(--text);}
@@ -120,15 +93,11 @@ svg{width:20px;height:20px;display:block;flex:none;}
 .link-btn{color:var(--text-2);font-size:13px;font-weight:600;padding:5px 9px;border-radius:9px;transition:background-color .2s,color .2s;}
 .link-btn:hover{background:var(--btn);color:var(--text);}
 
-/* ============================================================
-   DASHBOARD
-   ============================================================ */
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-bottom:22px;}
 .stat{background:var(--surface);border:1px solid var(--border);border-radius:22px;padding:18px 20px;box-shadow:var(--shadow-sm);transition:transform .3s cubic-bezier(.25,.1,.25,1),box-shadow .3s,border-color .3s,background-color .45s,color .45s;}
 .stat:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:var(--border-2);}
 .stat-label{display:block;font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--text-3);}
 .stat-value{display:block;font-size:32px;font-weight:730;letter-spacing:-.035em;margin-top:7px;line-height:1;}
-
 .panel{background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:8px;box-shadow:var(--shadow-sm);}
 .panel-head{display:flex;align-items:center;justify-content:space-between;padding:13px 14px 9px;}
 .panel-head h2{font-size:14.5px;font-weight:660;letter-spacing:-.015em;}
@@ -140,16 +109,9 @@ svg{width:20px;height:20px;display:block;flex:none;}
 .recent-sub{display:block;font-size:12.5px;color:var(--text-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .recent-item .chev{color:var(--text-3);flex:none;}
 .recent-item .chev svg{width:16px;height:16px;}
-
-/* ============================================================
-   AVATAR
-   ============================================================ */
 .avatar{width:38px;height:38px;border-radius:12px;flex:none;display:grid;place-items:center;background:var(--surface-2);border:1px solid var(--border);font-weight:740;font-size:15px;letter-spacing:-.03em;}
 .avatar.lg{width:52px;height:52px;border-radius:17px;font-size:20px;}
 
-/* ============================================================
-   TOOLBAR
-   ============================================================ */
 .toolbar{display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap;}
 .search{position:relative;flex:1;min-width:210px;}
 .search > svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:var(--text-3);pointer-events:none;}
@@ -161,9 +123,6 @@ svg{width:20px;height:20px;display:block;flex:none;}
 .select-wrap select:focus{border-color:var(--border-2);box-shadow:0 0 0 4px var(--btn);}
 .select-wrap > svg{position:absolute;right:14px;top:50%;transform:translateY(-50%);width:15px;height:15px;color:var(--text-3);pointer-events:none;}
 
-/* ============================================================
-   GRID & CARDS
-   ============================================================ */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px;}
 .card{position:relative;background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:16px;cursor:pointer;box-shadow:var(--shadow-sm);transition:transform .3s cubic-bezier(.25,.1,.25,1),box-shadow .3s,border-color .3s,background-color .45s;animation:cardIn .42s cubic-bezier(.25,.1,.25,1) both;}
 @keyframes cardIn{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
@@ -180,7 +139,6 @@ svg{width:20px;height:20px;display:block;flex:none;}
 .card-row-ic svg{width:15px;height:15px;}
 .card-row-val{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;}
 .note-preview{margin:4px 4px 0;font-size:13px;color:var(--text-2);line-height:1.55;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-wrap;word-break:break-word;}
-
 .card-menu{position:absolute;top:54px;right:12px;z-index:30;min-width:176px;background:var(--surface);border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow-lg);padding:6px;opacity:0;pointer-events:none;transform:translateY(-8px) scale(.95);transform-origin:top right;transition:opacity .18s ease,transform .2s cubic-bezier(.25,.1,.25,1),background-color .45s;}
 .card-menu.open{opacity:1;pointer-events:auto;transform:none;}
 .card-menu button{display:flex;align-items:center;gap:10px;width:100%;padding:9px 11px;border-radius:11px;text-align:left;font-size:13.5px;font-weight:520;transition:background-color .15s;}
@@ -188,18 +146,12 @@ svg{width:20px;height:20px;display:block;flex:none;}
 .card-menu button:hover{background:var(--btn);}
 .card-menu button.danger,.card-menu button.danger svg{color:var(--danger);}
 
-/* ============================================================
-   EMPTY STATE
-   ============================================================ */
 .empty{display:flex;flex-direction:column;align-items:center;text-align:center;padding:56px 24px;gap:6px;animation:viewIn .4s cubic-bezier(.25,.1,.25,1) both;}
 .empty-icon{width:62px;height:62px;border-radius:20px;margin-bottom:12px;display:grid;place-items:center;background:var(--surface);border:1px solid var(--border);color:var(--text-2);box-shadow:var(--shadow-sm);}
 .empty-icon svg{width:26px;height:26px;}
 .empty h3{font-size:17px;font-weight:660;letter-spacing:-.02em;}
 .empty p{font-size:13.5px;color:var(--text-2);max-width:300px;margin-bottom:14px;}
 
-/* ============================================================
-   MODALS — iOS-style spring
-   ============================================================ */
 .modal-backdrop{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.28);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);opacity:0;transition:opacity .28s cubic-bezier(.25,.1,.25,1);}
 [data-theme="dark"] .modal-backdrop{background:rgba(0,0,0,.62);}
 .modal-backdrop.open{opacity:1;}
@@ -219,9 +171,6 @@ svg{width:20px;height:20px;display:block;flex:none;}
 .quick-add-item:hover{background:var(--btn-hover);}
 .quick-add-item:active{transform:scale(.97);}
 
-/* ============================================================
-   FORM
-   ============================================================ */
 .field{margin-bottom:12px;}
 .field > label{display:block;font-size:12px;font-weight:640;color:var(--text-2);margin-bottom:6px;padding-left:4px;letter-spacing:.015em;}
 .input-wrap{display:flex;align-items:center;gap:10px;padding:0 14px;border-radius:16px;border:1px solid var(--border);background:var(--surface-2);transition:border-color .2s,box-shadow .2s,background-color .45s;}
@@ -233,9 +182,6 @@ svg{width:20px;height:20px;display:block;flex:none;}
 .input-wrap.area{align-items:flex-start;}
 .input-wrap.area > svg{margin-top:14px;}
 
-/* ============================================================
-   DETAIL VIEW
-   ============================================================ */
 .detail-list{display:flex;flex-direction:column;gap:2px;margin:6px 0 16px;}
 .detail-row{display:flex;align-items:center;gap:12px;padding:10px 11px;border-radius:15px;transition:background-color .2s;}
 .detail-row:hover{background:var(--btn);}
@@ -248,9 +194,6 @@ svg{width:20px;height:20px;display:block;flex:none;}
 .detail-val.wrap{white-space:pre-wrap;word-break:break-word;}
 .muted{color:var(--text-3);font-size:14px;padding:14px;text-align:center;}
 
-/* ============================================================
-   SETTINGS
-   ============================================================ */
 .settings-group{margin-bottom:22px;}
 .settings-group > h2{font-size:11.5px;font-weight:720;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3);margin:0 0 9px 6px;}
 .settings-card{background:var(--surface);border:1px solid var(--border);border-radius:22px;overflow:hidden;box-shadow:var(--shadow-sm);}
@@ -268,9 +211,6 @@ svg{width:20px;height:20px;display:block;flex:none;}
 .segmented button.active{background:var(--surface);color:var(--text);box-shadow:var(--shadow-sm);}
 .settings-foot{font-size:12.5px;color:var(--text-3);text-align:center;padding:10px 0 0;}
 
-/* ============================================================
-   LOCK SCREEN
-   ============================================================ */
 .lock-screen{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:24px;background:var(--bg);transition:opacity .5s cubic-bezier(.25,.1,.25,1),visibility .5s;overflow-y:auto;}
 .lock-screen::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 38%,var(--btn),transparent 62%);}
 .lock-screen.hidden{opacity:0;visibility:hidden;pointer-events:none;}
@@ -289,26 +229,17 @@ svg{width:20px;height:20px;display:block;flex:none;}
 .shake{animation:shake .5s cubic-bezier(.36,.07,.19,.97);}
 @keyframes shake{10%,90%{transform:translateX(-2px);}20%,80%{transform:translateX(4px);}30%,50%,70%{transform:translateX(-6px);}40%,60%{transform:translateX(6px);}}
 
-/* ============================================================
-   TOASTS
-   ============================================================ */
 .toast-root{position:fixed;left:50%;bottom:34px;transform:translateX(-50%);z-index:400;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none;}
 .toast{background:var(--accent);color:var(--accent-text);padding:11px 20px;border-radius:15px;font-size:13.5px;font-weight:580;letter-spacing:-.01em;box-shadow:var(--shadow-lg);animation:toastIn .34s cubic-bezier(.34,1.56,.64,1) both;transition:opacity .3s,transform .3s;max-width:90vw;text-align:center;}
 .toast.out{opacity:0;transform:translateY(10px) scale(.96);}
 @keyframes toastIn{from{opacity:0;transform:translateY(14px) scale(.94);}to{opacity:1;transform:none;}}
 
-/* ============================================================
-   MOBILE TAB BAR
-   ============================================================ */
 .tabbar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:7px 6px calc(7px + env(safe-area-inset-bottom));gap:2px;background:var(--sidebar-bg);backdrop-filter:blur(26px) saturate(180%);-webkit-backdrop-filter:blur(26px) saturate(180%);border-top:1px solid var(--border);}
 .tabbar button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px;border-radius:12px;color:var(--text-3);font-size:9px;font-weight:650;letter-spacing:.01em;transition:color .2s,background-color .2s,transform .15s cubic-bezier(.34,1.56,.64,1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .tabbar button svg{width:19px;height:19px;}
 .tabbar button:active{transform:scale(.93);}
 .tabbar button.active{color:var(--text);background:var(--btn);}
 
-/* ============================================================
-   RESPONSIVE
-   ============================================================ */
 @media (max-width:860px){
   .app{grid-template-columns:1fr;}
   .sidebar{display:none;}
@@ -342,72 +273,27 @@ svg{width:20px;height:20px;display:block;flex:none;}
       <div class="brand-name">Vault</div>
       <span class="sync-dot" id="syncDot" title="Cloud sync"></span>
     </div>
-
-    <button class="nav-item" data-act="nav" data-view="dashboard">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7.5" height="7.5" rx="2.2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2.2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2.2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2.2"/></svg>
-      <span>Dashboard</span>
-    </button>
-    <button class="nav-item" data-act="nav" data-view="accounts">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 3 7.5 12 12l9-4.5L12 3Z"/><path d="m3 12 9 4.5L21 12"/><path d="m3 16.5 9 4.5 9-4.5"/></svg>
-      <span>My Accounts</span>
-    </button>
-    <button class="nav-item" data-act="nav" data-view="banks">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 8.5 5.2H3.5L12 3Z"/><path d="M5 10v8"/><path d="M9.5 10v8"/><path d="M14.5 10v8"/><path d="M19 10v8"/><path d="M3 21h18"/></svg>
-      <span>Bank Accounts</span>
-    </button>
-    <button class="nav-item" data-act="nav" data-view="phones">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="3.2"/><path d="M10.8 18.6h2.4"/></svg>
-      <span>Phone Numbers</span>
-    </button>
-    <button class="nav-item" data-act="nav" data-view="notes">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h9l4 4v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-16a1 1 0 0 1 1-1Z"/><path d="M15 3.5v4h4"/><path d="M8.5 12.5h7M8.5 16.5h4.5"/></svg>
-      <span>Notes</span>
-    </button>
-    <button class="nav-item" data-act="nav" data-view="settings">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9"/><path d="M17 7h3"/><circle cx="15" cy="7" r="2"/><path d="M4 17h3"/><path d="M11 17h9"/><circle cx="9" cy="17" r="2"/></svg>
-      <span>Settings</span>
-    </button>
-
+    <button class="nav-item" data-act="nav" data-view="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7.5" height="7.5" rx="2.2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2.2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2.2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2.2"/></svg><span>Dashboard</span></button>
+    <button class="nav-item" data-act="nav" data-view="accounts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 3 7.5 12 12l9-4.5L12 3Z"/><path d="m3 12 9 4.5L21 12"/><path d="m3 16.5 9 4.5 9-4.5"/></svg><span>My Accounts</span></button>
+    <button class="nav-item" data-act="nav" data-view="banks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 8.5 5.2H3.5L12 3Z"/><path d="M5 10v8"/><path d="M9.5 10v8"/><path d="M14.5 10v8"/><path d="M19 10v8"/><path d="M3 21h18"/></svg><span>Bank Accounts</span></button>
+    <button class="nav-item" data-act="nav" data-view="phones"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="3.2"/><path d="M10.8 18.6h2.4"/></svg><span>Phone Numbers</span></button>
+    <button class="nav-item" data-act="nav" data-view="notes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h9l4 4v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-16a1 1 0 0 1 1-1Z"/><path d="M15 3.5v4h4"/><path d="M8.5 12.5h7M8.5 16.5h4.5"/></svg><span>Notes</span></button>
+    <button class="nav-item" data-act="nav" data-view="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9"/><path d="M17 7h3"/><circle cx="15" cy="7" r="2"/><path d="M4 17h3"/><path d="M11 17h9"/><circle cx="9" cy="17" r="2"/></svg><span>Settings</span></button>
     <div class="sidebar-foot">
-      <button class="nav-item" data-act="toggle-theme">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg>
-        <span>Toggle Theme</span>
-      </button>
-      <button class="nav-item" data-act="lock">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="3.2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>
-        <span>Lock Vault</span>
-      </button>
+      <button class="nav-item" data-act="toggle-theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg><span>Toggle Theme</span></button>
+      <button class="nav-item" data-act="lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="3.2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg><span>Lock Vault</span></button>
     </div>
   </aside>
-
   <main class="main"><div id="viewRoot" class="view-root"></div></main>
 </div>
 
 <nav class="tabbar">
-  <button data-act="nav" data-view="dashboard">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7.5" height="7.5" rx="2.2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2.2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2.2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2.2"/></svg>
-    <span>Home</span>
-  </button>
-  <button data-act="nav" data-view="accounts">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 3 7.5 12 12l9-4.5L12 3Z"/><path d="m3 12 9 4.5L21 12"/><path d="m3 16.5 9 4.5 9-4.5"/></svg>
-    <span>Accounts</span>
-  </button>
-  <button data-act="nav" data-view="banks">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 8.5 5.2H3.5L12 3Z"/><path d="M5 10v8"/><path d="M9.5 10v8"/><path d="M14.5 10v8"/><path d="M19 10v8"/><path d="M3 21h18"/></svg>
-    <span>Banks</span>
-  </button>
-  <button data-act="nav" data-view="phones">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="3.2"/><path d="M10.8 18.6h2.4"/></svg>
-    <span>Phones</span>
-  </button>
-  <button data-act="nav" data-view="notes">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h9l4 4v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-16a1 1 0 0 1 1-1Z"/><path d="M15 3.5v4h4"/><path d="M8.5 12.5h7M8.5 16.5h4.5"/></svg>
-    <span>Notes</span>
-  </button>
-  <button data-act="nav" data-view="settings">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9"/><path d="M17 7h3"/><circle cx="15" cy="7" r="2"/><path d="M4 17h3"/><path d="M11 17h9"/><circle cx="9" cy="17" r="2"/></svg>
-    <span>Settings</span>
-  </button>
+  <button data-act="nav" data-view="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7.5" height="7.5" rx="2.2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2.2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2.2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2.2"/></svg><span>Home</span></button>
+  <button data-act="nav" data-view="accounts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 3 7.5 12 12l9-4.5L12 3Z"/><path d="m3 12 9 4.5L21 12"/><path d="m3 16.5 9 4.5 9-4.5"/></svg><span>Accounts</span></button>
+  <button data-act="nav" data-view="banks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 8.5 5.2H3.5L12 3Z"/><path d="M5 10v8"/><path d="M9.5 10v8"/><path d="M14.5 10v8"/><path d="M19 10v8"/><path d="M3 21h18"/></svg><span>Banks</span></button>
+  <button data-act="nav" data-view="phones"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="3.2"/><path d="M10.8 18.6h2.4"/></svg><span>Phones</span></button>
+  <button data-act="nav" data-view="notes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h9l4 4v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-16a1 1 0 0 1 1-1Z"/><path d="M15 3.5v4h4"/><path d="M8.5 12.5h7M8.5 16.5h4.5"/></svg><span>Notes</span></button>
+  <button data-act="nav" data-view="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9"/><path d="M17 7h3"/><circle cx="15" cy="7" r="2"/><path d="M4 17h3"/><path d="M11 17h9"/><circle cx="9" cy="17" r="2"/></svg><span>Settings</span></button>
 </nav>
 
 <div id="modalRoot"></div>
@@ -417,15 +303,9 @@ svg{width:20px;height:20px;display:block;flex:none;}
 <script>
 "use strict";
 
-/* ============================================================
-   SUPABASE — FIXED CONFIG (no setup required)
-   ============================================================ */
 const SUPABASE_URL = 'https://bcwmxxyzxigkaxmiwuzv.supabase.co';
 const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJjd214eHl6eGlna2F4bWl3dXp2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcyMzIxODcsImV4cCI6MjExMjgwODE4N30.oGc6rAiHwGNELjh0P4zaj3_xzqSmdMPiXHN3jtyHoEQ';
 
-/* ============================================================
-   ICONS
-   ============================================================ */
 const svg = (p) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
 const ICON = {
   plus: svg(`<path d="M12 5v14M5 12h14"/>`),
@@ -460,9 +340,6 @@ const ICON = {
   excel: svg(`<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h8M8 9h2"/>`),
 };
 
-/* ============================================================
-   FIELD META
-   ============================================================ */
 const FIELD_META = {
   platform:      { label:'Platform',              icon:ICON.layers, ph:'e.g. Google, GitHub, Netflix', type:'text' },
   accountName:   { label:'Account Name',          icon:ICON.user,   ph:'e.g. Personal, Work',          type:'text' },
@@ -485,147 +362,42 @@ const FIELD_META = {
   category:      { label:'Category',              icon:ICON.layers, ph:'e.g. Ideas, Work, Personal',   type:'text' },
 };
 
-/* ============================================================
-   COLLECTIONS
-   ============================================================ */
 const COLLECTIONS = {
-  accounts: {
-    store: 'accounts', label: 'My Accounts', singular: 'Account', icon: ICON.layers,
-    fields: ['platform','accountName','email','password','phone','username','notes'],
-    titleField: 'platform', sortField: 'platform',
-    title: (a) => a.platform || a.accountName || a.email || a.username || a.phone || 'Untitled',
-    sub: (a) => (a.platform && a.accountName) ? a.accountName : (a.email || a.username || a.phone || ''),
-    cardRowFields: ['email','password'],
-    searchFields: ['platform','accountName','email','username','phone','notes'],
-    filter: { field:'platform', label:'All platforms' },
-    emptyTitle: 'No accounts yet', emptyText: 'Save your first account — every field is optional.', addLabel: 'Add Account',
-  },
-  banks: {
-    store: 'banks', label: 'Bank Accounts', singular: 'Bank Account', icon: ICON.bank,
-    fields: ['bankName','accountName','accountNumber','holderName','branch','phone','email','password','notes'],
-    titleField: 'bankName', sortField: 'bankName',
-    title: (b) => b.bankName || b.accountName || b.holderName || b.accountNumber || 'Untitled Bank',
-    sub: (b) => [b.accountName, b.holderName].filter(Boolean).join(' · ') || b.accountNumber || '',
-    cardRowFields: ['accountNumber','holderName','email'],
-    searchFields: ['bankName','accountName','accountNumber','holderName','branch','phone','email','notes'],
-    filter: { field:'bankName', label:'All banks' },
-    emptyTitle: 'No bank accounts yet', emptyText: 'Add your first bank account to keep its details safe.', addLabel: 'Add Bank Account',
-  },
-  phones: {
-    store: 'phones', label: 'Phone Numbers', singular: 'Phone Number', icon: ICON.phone,
-    fields: ['label','number','carrier','countryCode','owner','email','notes'],
-    titleField: 'label', sortField: 'label',
-    title: (p) => p.label || p.number || p.owner || 'Untitled Phone',
-    sub: (p) => p.number || p.owner || '',
-    cardRowFields: ['number','carrier','email'],
-    searchFields: ['label','number','carrier','countryCode','owner','email','notes'],
-    filter: { field:'label', label:'All labels' },
-    emptyTitle: 'No phone numbers yet', emptyText: 'Save your first phone number.', addLabel: 'Add Phone Number',
-  },
-  notes: {
-    store: 'notes', label: 'Notes', singular: 'Note', icon: ICON.note,
-    fields: ['title','body','category'],
-    titleField: 'title', sortField: 'title',
-    title: (n) => n.title || 'Untitled Note',
-    sub: (n) => (n.body || '').replace(/\s+/g, ' ').slice(0, 60),
-    cardRowFields: [],
-    searchFields: ['title','body','category'],
-    filter: { field:'category', label:'All categories' },
-    emptyTitle: 'No notes yet', emptyText: 'Write your first note.', addLabel: 'New Note',
-  },
+  accounts: { store:'accounts', label:'My Accounts', singular:'Account', icon:ICON.layers, fields:['platform','accountName','email','password','phone','username','notes'], titleField:'platform', sortField:'platform', title:(a)=>a.platform||a.accountName||a.email||a.username||a.phone||'Untitled', sub:(a)=>(a.platform&&a.accountName)?a.accountName:(a.email||a.username||a.phone||''), cardRowFields:['email','password'], searchFields:['platform','accountName','email','username','phone','notes'], filter:{field:'platform',label:'All platforms'}, emptyTitle:'No accounts yet', emptyText:'Save your first account — every field is optional.', addLabel:'Add Account' },
+  banks: { store:'banks', label:'Bank Accounts', singular:'Bank Account', icon:ICON.bank, fields:['bankName','accountName','accountNumber','holderName','branch','phone','email','password','notes'], titleField:'bankName', sortField:'bankName', title:(b)=>b.bankName||b.accountName||b.holderName||b.accountNumber||'Untitled Bank', sub:(b)=>[b.accountName,b.holderName].filter(Boolean).join(' · ')||b.accountNumber||'', cardRowFields:['accountNumber','holderName','email'], searchFields:['bankName','accountName','accountNumber','holderName','branch','phone','email','notes'], filter:{field:'bankName',label:'All banks'}, emptyTitle:'No bank accounts yet', emptyText:'Add your first bank account to keep its details safe.', addLabel:'Add Bank Account' },
+  phones: { store:'phones', label:'Phone Numbers', singular:'Phone Number', icon:ICON.phone, fields:['label','number','carrier','countryCode','owner','email','notes'], titleField:'label', sortField:'label', title:(p)=>p.label||p.number||p.owner||'Untitled Phone', sub:(p)=>p.number||p.owner||'', cardRowFields:['number','carrier','email'], searchFields:['label','number','carrier','countryCode','owner','email','notes'], filter:{field:'label',label:'All labels'}, emptyTitle:'No phone numbers yet', emptyText:'Save your first phone number.', addLabel:'Add Phone Number' },
+  notes: { store:'notes', label:'Notes', singular:'Note', icon:ICON.note, fields:['title','body','category'], titleField:'title', sortField:'title', title:(n)=>n.title||'Untitled Note', sub:(n)=>(n.body||'').replace(/\s+/g,' ').slice(0,60), cardRowFields:[], searchFields:['title','body','category'], filter:{field:'category',label:'All categories'}, emptyTitle:'No notes yet', emptyText:'Write your first note.', addLabel:'New Note' },
 };
 const ALL_STORES = Object.keys(COLLECTIONS);
 
-/* ============================================================
-   HELPERS
-   ============================================================ */
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const uid = () => {
-  if (crypto.randomUUID) return crypto.randomUUID();
-  const b = crypto.getRandomValues(new Uint8Array(16));
-  b[6] = (b[6] & 0x0f) | 0x40; b[8] = (b[8] & 0x3f) | 0x80;
-  const hex = [...b].map(x => x.toString(16).padStart(2,'0')).join('');
-  return `${hex.slice(0,8)}-${hex.slice(8,12)}-${hex.slice(12,16)}-${hex.slice(16,20)}-${hex.slice(20)}`;
-};
-const enc = new TextEncoder();
-const dec = new TextDecoder();
+const uid = () => { if (crypto.randomUUID) return crypto.randomUUID(); const b = crypto.getRandomValues(new Uint8Array(16)); b[6]=(b[6]&0x0f)|0x40; b[8]=(b[8]&0x3f)|0x80; const hex=[...b].map(x=>x.toString(16).padStart(2,'0')).join(''); return `${hex.slice(0,8)}-${hex.slice(8,12)}-${hex.slice(12,16)}-${hex.slice(16,20)}-${hex.slice(20)}`; };
+const enc = new TextEncoder(); const dec = new TextDecoder();
 const b64 = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf)));
 const unb64 = (s) => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+function timeAgo(ts) { if (!ts) return 'never'; const s = Math.floor((Date.now()-ts)/1000); if (s<10) return 'just now'; if (s<60) return s+'s ago'; const m=Math.floor(s/60); if (m<60) return m+(m===1?' minute ago':' minutes ago'); const h=Math.floor(m/60); if (h<24) return h+(h===1?' hour ago':' hours ago'); const d=Math.floor(h/24); return d+(d===1?' day ago':' days ago'); }
 
-function timeAgo(ts) {
-  if (!ts) return 'never';
-  const s = Math.floor((Date.now() - ts) / 1000);
-  if (s < 10) return 'just now';
-  if (s < 60) return s + 's ago';
-  const m = Math.floor(s / 60);
-  if (m < 60) return m + (m === 1 ? ' minute ago' : ' minutes ago');
-  const h = Math.floor(m / 60);
-  if (h < 24) return h + (h === 1 ? ' hour ago' : ' hours ago');
-  const d = Math.floor(h / 24);
-  return d + (d === 1 ? ' day ago' : ' days ago');
-}
-
-/* ============================================================
-   VAULT ID DERIVATION (deterministic from password)
-   ============================================================ */
 async function deriveVaultId(password) {
   const data = enc.encode(password + ':vault-id-v1');
   const hash = await crypto.subtle.digest('SHA-256', data);
-  const hex = [...new Uint8Array(hash)].map(b => b.toString(16).padStart(2, '0')).join('');
+  const hex = [...new Uint8Array(hash)].map(b => b.toString(16).padStart(2,'0')).join('');
   return 'vault-' + hex.slice(0, 32);
 }
 
-/* ============================================================
-   STATE
-   ============================================================ */
 const state = {
-  key: null,
-  vaultId: '',
+  key: null, vaultId: '',
   collections: { accounts: [], banks: [], phones: [], notes: [] },
-  tombstones: [],
-  autoSync: true,
-  filters: {
-    accounts: { query: '', filter: 'all' },
-    banks:    { query: '', filter: 'all' },
-    phones:   { query: '', filter: 'all' },
-    notes:    { query: '', filter: 'all' },
-  },
-  view: 'dashboard',
-  revealed: new Set(),
+  tombstones: [], autoSync: true,
+  filters: { accounts:{query:'',filter:'all'}, banks:{query:'',filter:'all'}, phones:{query:'',filter:'all'}, notes:{query:'',filter:'all'} },
+  view: 'dashboard', revealed: new Set(),
 };
 
-/* ============================================================
-   SYNC STATE
-   ============================================================ */
-let syncInProgress = false;
-let autoSyncInterval = null;
-let syncTimer = null;
-let lastSyncAt = 0;
-let lastAutoSyncAttempt = 0;
-let cloudState = new Map();
-const AUTO_SYNC_INTERVAL_MS = 30000;
-const MIN_SYNC_INTERVAL_MS = 10000;
+let syncInProgress = false, autoSyncInterval = null, syncTimer = null, lastSyncAt = 0, lastAutoSyncAttempt = 0, cloudState = new Map();
+const AUTO_SYNC_INTERVAL_MS = 30000, MIN_SYNC_INTERVAL_MS = 10000;
 
-/* ============================================================
-   INDEXEDDB
-   ============================================================ */
 let db = null;
-const DB_NAME = 'personal_account_manager';
-const DB_VERSION = 4;
-
-function openDB() {
-  return new Promise((resolve, reject) => {
-    const req = indexedDB.open(DB_NAME, DB_VERSION);
-    req.onupgradeneeded = (e) => {
-      const d = e.target.result;
-      ALL_STORES.forEach(name => { if (!d.objectStoreNames.contains(name)) d.createObjectStore(name, { keyPath: 'id' }); });
-      if (!d.objectStoreNames.contains('meta')) d.createObjectStore('meta', { keyPath: 'key' });
-      if (!d.objectStoreNames.contains('tombstones')) d.createObjectStore('tombstones', { keyPath: 'id' });
-    };
-    req.onsuccess = () => resolve(req.result);
-    req.onerror = () => reject(req.error);
-  });
-}
+const DB_NAME = 'personal_account_manager', DB_VERSION = 4;
+function openDB() { return new Promise((resolve, reject) => { const req = indexedDB.open(DB_NAME, DB_VERSION); req.onupgradeneeded = (e) => { const d = e.target.result; ALL_STORES.forEach(name => { if (!d.objectStoreNames.contains(name)) d.createObjectStore(name, { keyPath: 'id' }); }); if (!d.objectStoreNames.contains('meta')) d.createObjectStore('meta', { keyPath: 'key' }); if (!d.objectStoreNames.contains('tombstones')) d.createObjectStore('tombstones', { keyPath: 'id' }); }; req.onsuccess = () => resolve(req.result); req.onerror = () => reject(req.error); }); }
 const store = (name, mode) => db.transaction(name, mode).objectStore(name);
 const idbGet = (s, k) => new Promise((res, rej) => { const r = store(s,'readonly').get(k); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
 const idbAll = (s) => new Promise((res, rej) => { const r = store(s,'readonly').getAll(); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
@@ -633,153 +405,53 @@ const idbPut = (s, v) => new Promise((res, rej) => { const r = store(s,'readwrit
 const idbDel = (s, k) => new Promise((res, rej) => { const r = store(s,'readwrite').delete(k); r.onsuccess = () => res(); r.onerror = () => rej(r.error); });
 const idbClear = (s) => new Promise((res, rej) => { const r = store(s,'readwrite').clear(); r.onsuccess = () => res(); r.onerror = () => rej(r.error); });
 
-/* ============================================================
-   CRYPTO
-   ============================================================ */
-const ITERATIONS = 250000;
-const VERIFIER_MAGIC = 'PAM_VAULT_V1';
+const ITERATIONS = 250000, VERIFIER_MAGIC = 'PAM_VAULT_V1';
+async function deriveKey(password, salt, iterations) { const keyMaterial = await crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveKey']); return crypto.subtle.deriveKey({ name:'PBKDF2', salt, iterations, hash:'SHA-256' }, keyMaterial, { name:'AES-GCM', length:256 }, false, ['encrypt','decrypt']); }
+async function encryptObj(key, obj) { const iv = crypto.getRandomValues(new Uint8Array(12)); const ct = await crypto.subtle.encrypt({ name:'AES-GCM', iv }, key, enc.encode(JSON.stringify(obj))); return { iv: b64(iv), ct: b64(ct) }; }
+async function decryptObj(key, blob) { const pt = await crypto.subtle.decrypt({ name:'AES-GCM', iv: unb64(blob.iv) }, key, unb64(blob.ct)); return JSON.parse(dec.decode(pt)); }
 
-async function deriveKey(password, salt, iterations) {
-  const keyMaterial = await crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveKey']);
-  return crypto.subtle.deriveKey({ name:'PBKDF2', salt, iterations, hash:'SHA-256' }, keyMaterial, { name:'AES-GCM', length:256 }, false, ['encrypt','decrypt']);
-}
-async function encryptObj(key, obj) {
-  const iv = crypto.getRandomValues(new Uint8Array(12));
-  const ct = await crypto.subtle.encrypt({ name:'AES-GCM', iv }, key, enc.encode(JSON.stringify(obj)));
-  return { iv: b64(iv), ct: b64(ct) };
-}
-async function decryptObj(key, blob) {
-  const pt = await crypto.subtle.decrypt({ name:'AES-GCM', iv: unb64(blob.iv) }, key, unb64(blob.ct));
-  return JSON.parse(dec.decode(pt));
-}
-
-/* ============================================================
-   STORAGE
-   ============================================================ */
-async function loadCollection(key) {
-  const cfg = COLLECTIONS[key];
-  const rows = await idbAll(cfg.store);
-  const out = [];
-  for (const row of rows) {
-    try {
-      const data = await decryptObj(state.key, row.blob);
-      out.push({ id: row.id, createdAt: row.createdAt || Date.now(), updatedAt: row.updatedAt || Date.now(), ...data });
-    } catch (e) { console.warn('Skipping undecryptable record:', row.id); }
-  }
-  return out;
-}
+async function loadCollection(key) { const cfg = COLLECTIONS[key]; const rows = await idbAll(cfg.store); const out = []; for (const row of rows) { try { const data = await decryptObj(state.key, row.blob); out.push({ id: row.id, createdAt: row.createdAt || Date.now(), updatedAt: row.updatedAt || Date.now(), ...data }); } catch (e) { console.warn('Skipping undecryptable record:', row.id); } } return out; }
 async function loadAllCollections() { for (const key of ALL_STORES) state.collections[key] = await loadCollection(key); }
 async function loadTombstones() { state.tombstones = await idbAll('tombstones'); }
+async function loadAutoSyncPref() { const cfg = await idbGet('meta', 'sync-pref'); state.autoSync = cfg ? !!cfg.autoSync : true; }
+async function saveAutoSyncPref(val) { state.autoSync = val; await idbPut('meta', { key: 'sync-pref', autoSync: val }); }
+async function persistItem(key, item) { const cfg = COLLECTIONS[key]; const data = {}; cfg.fields.forEach(f => { data[f] = item[f] || ''; }); const blob = await encryptObj(state.key, data); await idbPut(cfg.store, { id: item.id, createdAt: item.createdAt, updatedAt: item.updatedAt, blob }); }
 
-async function loadAutoSyncPref() {
-  const cfg = await idbGet('meta', 'sync-pref');
-  state.autoSync = cfg ? !!cfg.autoSync : true;
-}
-async function saveAutoSyncPref(val) {
-  state.autoSync = val;
-  await idbPut('meta', { key: 'sync-pref', autoSync: val });
-}
-
-async function persistItem(key, item) {
-  const cfg = COLLECTIONS[key];
-  const data = {};
-  cfg.fields.forEach(f => { data[f] = item[f] || ''; });
-  const blob = await encryptObj(state.key, data);
-  await idbPut(cfg.store, { id: item.id, createdAt: item.createdAt, updatedAt: item.updatedAt, blob });
-}
-
-/* ============================================================
-   SYNC INDICATOR
-   ============================================================ */
 function updateSyncIndicator(status) {
-  const dot = document.getElementById('syncDot');
-  if (!dot) return;
-  const labels = {
-    idle: 'Cloud sync: up to date',
-    syncing: 'Syncing…',
-    error: 'Sync error',
-    offline: 'Offline — changes will sync when online'
-  };
-  let title = labels[status] || '';
-  if (lastSyncAt && status !== 'syncing') title += ` · ${timeAgo(lastSyncAt)}`;
-  const pending = state.tombstones.length;
-  if (pending > 0) title += ` · ${pending} pending delete${pending === 1 ? '' : 's'}`;
-  dot.className = 'sync-dot ' + status;
-  dot.title = title;
+  const dot = document.getElementById('syncDot'); if (!dot) return;
+  const labels = { idle:'Cloud sync: up to date', syncing:'Syncing…', error:'Sync error', offline:'Offline — changes will sync when online' };
+  let title = labels[status] || ''; if (lastSyncAt && status !== 'syncing') title += ` · ${timeAgo(lastSyncAt)}`;
+  const pending = state.tombstones.length; if (pending > 0) title += ` · ${pending} pending delete${pending === 1 ? '' : 's'}`;
+  dot.className = 'sync-dot ' + status; dot.title = title;
 }
 
-/* ============================================================
-   SUPABASE SDK LOADER
-   ============================================================ */
 let sbClient = null;
+function loadSupabaseSDK() { return new Promise((resolve, reject) => { if (window.supabase && typeof window.supabase.createClient === 'function') return resolve(window.supabase); const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2'; s.onload = () => { if (window.supabase && typeof window.supabase.createClient === 'function') resolve(window.supabase); else reject(new Error('Supabase SDK did not load correctly')); }; s.onerror = () => reject(new Error('Could not load Supabase SDK — check internet')); document.head.appendChild(s); }); }
+async function cloudClient() { if (sbClient) return sbClient; const lib = await loadSupabaseSDK(); sbClient = lib.createClient(SUPABASE_URL, SUPABASE_ANON_KEY); return sbClient; }
 
-function loadSupabaseSDK() {
-  return new Promise((resolve, reject) => {
-    if (window.supabase && typeof window.supabase.createClient === 'function') return resolve(window.supabase);
-    const s = document.createElement('script');
-    s.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
-    s.onload = () => {
-      if (window.supabase && typeof window.supabase.createClient === 'function') resolve(window.supabase);
-      else reject(new Error('Supabase SDK did not load correctly'));
-    };
-    s.onerror = () => reject(new Error('Could not load Supabase SDK — check internet'));
-    document.head.appendChild(s);
-  });
-}
-
-async function cloudClient() {
-  if (sbClient) return sbClient;
-  const lib = await loadSupabaseSDK();
-  sbClient = lib.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-  return sbClient;
-}
-
-/* ============================================================
-   CLOUD SYNC — with tombstone-safe pull and conflict-safe push
-   ============================================================ */
 async function cloudPull() {
   const client = await cloudClient();
-  const { data: rows, error } = await client
-    .from('vault_items')
-    .select('*')
-    .eq('vault_id', state.vaultId);
+  const { data: rows, error } = await client.from('vault_items').select('*').eq('vault_id', state.vaultId);
   if (error) throw error;
-
   const list = rows || [];
   cloudState = new Map(list.map(r => [r.id, r]));
-
-  // Skip any cloud item with a matching local tombstone — deletion wins
   const tombstoneIds = new Set(state.tombstones.map(t => t.id));
-
   let changed = 0;
   for (const row of list) {
-    const key = row.collection;
-    if (!COLLECTIONS[key]) continue;
+    const key = row.collection; if (!COLLECTIONS[key]) continue;
     if (tombstoneIds.has(row.id)) continue;
-
     if (row.deleted) {
       const local = state.collections[key].find(x => x.id === row.id);
-      if (local) {
-        await idbDel(COLLECTIONS[key].store, row.id);
-        state.collections[key] = state.collections[key].filter(x => x.id !== row.id);
-        changed++;
-      }
+      if (local) { await idbDel(COLLECTIONS[key].store, row.id); state.collections[key] = state.collections[key].filter(x => x.id !== row.id); changed++; }
       continue;
     }
-
-    let data;
-    try { data = await decryptObj(state.key, row.blob); }
-    catch { continue; } // Wrong key for this row, skip
-
+    let data; try { data = await decryptObj(state.key, row.blob); } catch { continue; }
     const existing = state.collections[key].find(x => x.id === row.id);
     if (existing && (existing.updatedAt || 0) >= (row.updated_at || 0)) continue;
-
     const item = { id: row.id, createdAt: row.created_at || Date.now(), updatedAt: row.updated_at || Date.now() };
     COLLECTIONS[key].fields.forEach(f => { item[f] = data[f] || ''; });
     await persistItem(key, item);
-
-    if (existing) state.collections[key][state.collections[key].indexOf(existing)] = item;
-    else state.collections[key].push(item);
+    if (existing) state.collections[key][state.collections[key].indexOf(existing)] = item; else state.collections[key].push(item);
     changed++;
   }
   return { changed, total: list.length };
@@ -790,66 +462,32 @@ async function cloudPush() {
   const vault = await idbGet('meta', 'vault');
   if (!vault) throw new Error('Vault metadata missing');
 
-  // Verify this vault belongs to us (unless vault_meta doesn't exist yet)
-  const { data: existingMeta, error: metaErr } = await client
-    .from('vault_meta').select('*').eq('id', state.vaultId).maybeSingle();
+  const { data: existingMeta, error: metaErr } = await client.from('vault_meta').select('*').eq('id', state.vaultId).maybeSingle();
   if (metaErr) throw metaErr;
 
   if (existingMeta && existingMeta.payload && existingMeta.payload.verifier) {
-    try {
-      const v = await decryptObj(state.key, existingMeta.payload.verifier);
-      if (v.magic !== VERIFIER_MAGIC) throw new Error('bad');
-    } catch {
-      throw new Error('Vault metadata mismatch — password may have been changed on another device');
-    }
+    try { const v = await decryptObj(state.key, existingMeta.payload.verifier); if (v.magic !== VERIFIER_MAGIC) throw new Error('bad'); }
+    catch { throw new Error('Vault metadata mismatch — password may have been changed on another device'); }
   }
 
-  // Upsert vault metadata
   const { error: upsertErr } = await client.from('vault_meta').upsert({
-    id: state.vaultId,
-    payload: { salt: vault.salt, iters: vault.iters, verifier: vault.verifier },
+    id: state.vaultId, payload: { salt: vault.salt, iters: vault.iters, verifier: vault.verifier },
     updated_at: new Date().toISOString(),
   });
   if (upsertErr) throw upsertErr;
 
   const rows = [];
+  for (const t of state.tombstones) rows.push({ id: t.id, vault_id: state.vaultId, collection: t.collection, created_at: t.at, updated_at: Date.now(), deleted: true, blob: { iv: '', ct: '' } });
 
-  // Tombstones first — deletions always win
-  for (const t of state.tombstones) {
-    rows.push({
-      id: t.id,
-      vault_id: state.vaultId,
-      collection: t.collection,
-      created_at: t.at,
-      updated_at: Date.now(),
-      deleted: true,
-      blob: { iv: '', ct: '' },
-    });
-  }
-
-  // Items: skip if cloud has newer version OR cloud is deleted
   for (const key of ALL_STORES) {
     for (const item of state.collections[key]) {
       const cloudRow = cloudState.get(item.id);
       if (cloudRow && (cloudRow.deleted || cloudRow.updated_at >= item.updatedAt)) continue;
-
-      const cfg = COLLECTIONS[key];
-      const data = {};
-      cfg.fields.forEach(f => { data[f] = item[f] || ''; });
+      const cfg = COLLECTIONS[key]; const data = {}; cfg.fields.forEach(f => { data[f] = item[f] || ''; });
       const blob = await encryptObj(state.key, data);
-      rows.push({
-        id: item.id,
-        vault_id: state.vaultId,
-        collection: key,
-        created_at: item.createdAt,
-        updated_at: item.updatedAt,
-        deleted: false,
-        blob,
-      });
+      rows.push({ id: item.id, vault_id: state.vaultId, collection: key, created_at: item.createdAt, updated_at: item.updatedAt, deleted: false, blob });
     }
   }
-
-  // Batch upload
   for (let i = 0; i < rows.length; i += 200) {
     const chunk = rows.slice(i, i + 200);
     const { error } = await client.from('vault_items').upsert(chunk);
@@ -859,181 +497,79 @@ async function cloudPush() {
 }
 
 async function cloudDeleteAll() {
-  try {
-    const client = await cloudClient();
-    await client.from('vault_items').delete().eq('vault_id', state.vaultId);
-    await client.from('vault_meta').delete().eq('id', state.vaultId);
-    return true;
-  } catch (e) { console.warn('Remote wipe failed:', e); return false; }
+  try { const client = await cloudClient(); await client.from('vault_items').delete().eq('vault_id', state.vaultId); await client.from('vault_meta').delete().eq('id', state.vaultId); return true; }
+  catch (e) { console.warn('Remote wipe failed:', e); return false; }
 }
 
 async function cloudSync(silent) {
   if (!state.key || !state.vaultId) return { ok: false };
   if (syncInProgress) return { ok: false, busy: true };
-  if (!navigator.onLine) {
-    updateSyncIndicator('offline');
-    if (!silent) toast('Offline — will sync when connected');
-    return { ok: false, offline: true };
-  }
+  if (!navigator.onLine) { updateSyncIndicator('offline'); if (!silent) toast('Offline — will sync when connected'); return { ok: false, offline: true }; }
 
   syncInProgress = true;
   updateSyncIndicator('syncing');
-
   try {
     const pullRes = await cloudPull();
     const pushed = await cloudPush();
-
     for (const t of state.tombstones) await idbDel('tombstones', t.id);
     state.tombstones = [];
-
     lastSyncAt = Date.now();
     try { localStorage.setItem('pam-last-sync', String(lastSyncAt)); } catch {}
     updateSyncIndicator('idle');
-
     if (!silent) toast(`Synced · ${pullRes.changed} pulled · ${pushed} pushed`);
     if (pullRes.changed > 0) render(false);
     else if (state.view === 'settings') render(false);
-
     return { ok: true, changed: pullRes.changed, pushed };
   } catch (err) {
     console.error('Sync error:', err);
     updateSyncIndicator('error');
     if (!silent) toast('Sync failed: ' + (err.message || 'unknown error'));
     return { ok: false, error: err };
-  } finally {
-    syncInProgress = false;
-  }
+  } finally { syncInProgress = false; }
 }
 
-function maybeAutoSync() {
-  if (!state.autoSync || !state.key || !state.vaultId) return;
-  clearTimeout(syncTimer);
-  syncTimer = setTimeout(async () => {
-    if (syncInProgress) { setTimeout(maybeAutoSync, 500); return; }
-    await cloudSync(true);
-  }, 700);
-}
+function maybeAutoSync() { if (!state.autoSync || !state.key || !state.vaultId) return; clearTimeout(syncTimer); syncTimer = setTimeout(async () => { if (syncInProgress) { setTimeout(maybeAutoSync, 500); return; } await cloudSync(true); }, 700); }
 
-/* ============================================================
-   AUTO-SYNC LIFECYCLE
-   ============================================================ */
-function startAutoSync() {
-  stopAutoSync();
-  if (!state.autoSync) return;
-  autoSyncInterval = setInterval(() => {
-    if (document.visibilityState === 'visible' && state.key && !syncInProgress && !hasOpenModal()) {
-      cloudSync(true);
-    }
-  }, AUTO_SYNC_INTERVAL_MS);
-}
-function stopAutoSync() {
-  if (autoSyncInterval) { clearInterval(autoSyncInterval); autoSyncInterval = null; }
-  if (syncTimer) { clearTimeout(syncTimer); syncTimer = null; }
-}
-function triggerAutoSyncFromEvent() {
-  if (!state.key || !state.autoSync) return;
-  if (syncInProgress || hasOpenModal()) return;
-  if (Date.now() - lastAutoSyncAttempt < MIN_SYNC_INTERVAL_MS) return;
-  lastAutoSyncAttempt = Date.now();
-  cloudSync(true);
-}
+function startAutoSync() { stopAutoSync(); if (!state.autoSync) return; autoSyncInterval = setInterval(() => { if (document.visibilityState === 'visible' && state.key && !syncInProgress && !hasOpenModal()) cloudSync(true); }, AUTO_SYNC_INTERVAL_MS); }
+function stopAutoSync() { if (autoSyncInterval) { clearInterval(autoSyncInterval); autoSyncInterval = null; } if (syncTimer) { clearTimeout(syncTimer); syncTimer = null; } }
+function triggerAutoSyncFromEvent() { if (!state.key || !state.autoSync) return; if (syncInProgress || hasOpenModal()) return; if (Date.now() - lastAutoSyncAttempt < MIN_SYNC_INTERVAL_MS) return; lastAutoSyncAttempt = Date.now(); cloudSync(true); }
 
-document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState === 'visible') triggerAutoSyncFromEvent();
-});
-window.addEventListener('online', () => {
-  if (!state.key || !state.autoSync) return;
-  if (syncInProgress) return;
-  lastAutoSyncAttempt = Date.now();
-  cloudSync(true);
-});
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') triggerAutoSyncFromEvent(); });
+window.addEventListener('online', () => { if (!state.key || !state.autoSync) return; if (syncInProgress) return; lastAutoSyncAttempt = Date.now(); cloudSync(true); });
 window.addEventListener('focus', () => triggerAutoSyncFromEvent());
 
-/* ============================================================
-   THEME
-   ============================================================ */
-function applyTheme(theme) {
-  document.documentElement.dataset.theme = theme;
-  localStorage.setItem('pam-theme', theme);
-  const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute('content', theme === 'dark' ? '#000000' : '#f4f4f6');
-}
+function applyTheme(theme) { document.documentElement.dataset.theme = theme; localStorage.setItem('pam-theme', theme); const meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.setAttribute('content', theme === 'dark' ? '#000000' : '#f4f4f6'); }
 function currentTheme() { return document.documentElement.dataset.theme; }
 function toggleTheme() { applyTheme(currentTheme() === 'dark' ? 'light' : 'dark'); }
 
-/* ============================================================
-   TOAST / CLIPBOARD
-   ============================================================ */
-function toast(message) {
-  const root = document.getElementById('toastRoot');
-  const el = document.createElement('div');
-  el.className = 'toast'; el.textContent = message;
-  root.appendChild(el);
-  setTimeout(() => { el.classList.add('out'); setTimeout(() => el.remove(), 320); }, 2200);
-}
-async function copyText(text) {
-  try { if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(text); return true; } } catch {}
-  try {
-    const ta = document.createElement('textarea');
-    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
-    document.body.appendChild(ta); ta.select();
-    const ok = document.execCommand('copy'); ta.remove(); return ok;
-  } catch { return false; }
-}
+function toast(message) { const root = document.getElementById('toastRoot'); const el = document.createElement('div'); el.className = 'toast'; el.textContent = message; root.appendChild(el); setTimeout(() => { el.classList.add('out'); setTimeout(() => el.remove(), 320); }, 2200); }
+async function copyText(text) { try { if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(text); return true; } } catch {} try { const ta = document.createElement('textarea'); ta.value = text; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); const ok = document.execCommand('copy'); ta.remove(); return ok; } catch { return false; } }
 
-/* ============================================================
-   MODALS
-   ============================================================ */
-function openModal(html) {
-  const root = document.getElementById('modalRoot');
-  const backdrop = document.createElement('div');
-  backdrop.className = 'modal-backdrop';
-  backdrop.innerHTML = html;
-  root.appendChild(backdrop);
-  requestAnimationFrame(() => backdrop.classList.add('open'));
-  return backdrop;
-}
+function openModal(html) { const root = document.getElementById('modalRoot'); const backdrop = document.createElement('div'); backdrop.className = 'modal-backdrop'; backdrop.innerHTML = html; root.appendChild(backdrop); requestAnimationFrame(() => backdrop.classList.add('open')); return backdrop; }
 function closeModal(backdrop) { if (!backdrop || !backdrop.parentNode) return; backdrop.classList.remove('open'); setTimeout(() => backdrop.remove(), 320); }
 function closeAllModals() { document.querySelectorAll('.modal-backdrop').forEach(closeModal); }
 function hasOpenModal() { return document.querySelector('.modal-backdrop') !== null; }
-
 document.addEventListener('click', (e) => { if (e.target.classList && e.target.classList.contains('modal-backdrop')) closeModal(e.target); });
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') {
-    const modals = document.querySelectorAll('.modal-backdrop');
-    if (modals.length) closeModal(modals[modals.length - 1]);
-    closeMenus();
-  }
-});
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { const modals = document.querySelectorAll('.modal-backdrop'); if (modals.length) closeModal(modals[modals.length - 1]); closeMenus(); } });
 
 /* ============================================================
-   LOCK SCREEN — unified entry
+   LOCK SCREEN
    ============================================================ */
 function renderLockScreen() {
   const ls = document.getElementById('lockScreen');
-  ls.classList.remove('hidden');
-  ls.scrollTop = 0;
-
+  ls.classList.remove('hidden'); ls.scrollTop = 0;
   ls.innerHTML = `
     <div class="lock-card">
       <div class="lock-badge">${ICON.lock}</div>
       <h1 class="lock-title">Welcome to Vault</h1>
-      <p class="lock-sub">
-        Enter your master password to unlock or create your vault.
-        <br><span style="color:var(--text-3);font-size:12.5px;">The same password syncs across all your devices.</span>
-      </p>
+      <p class="lock-sub">Enter your master password to unlock or create your vault.<br><span style="color:var(--text-3);font-size:12.5px;">The same password syncs across all your devices.</span></p>
       <form id="lockForm" class="lock-form" autocomplete="off">
-        <div class="input-wrap">
-          ${ICON.lock}
-          <input type="password" id="lockPw" placeholder="Master password" autocomplete="current-password" autofocus>
-          <button type="button" class="icon-btn sm" id="lockPwToggle" aria-label="Show password">${ICON.eye}</button>
-        </div>
+        <div class="input-wrap">${ICON.lock}<input type="password" id="lockPw" placeholder="Master password" autocomplete="current-password" autofocus><button type="button" class="icon-btn sm" id="lockPwToggle" aria-label="Show password">${ICON.eye}</button></div>
         <div class="lock-error" id="lockError"></div>
         <button type="submit" class="btn btn-primary lock-btn" id="lockSubmit">Enter Vault</button>
       </form>
       <p class="lock-foot">${ICON.shield}<span>AES-256-GCM · Auto-sync · No account needed</span></p>
-    </div>
-  `;
+    </div>`;
 
   const form = ls.querySelector('#lockForm');
   const input = ls.querySelector('#lockPw');
@@ -1042,159 +578,164 @@ function renderLockScreen() {
   const btn = ls.querySelector('#lockSubmit');
   const card = ls.querySelector('.lock-card');
 
-  toggle.addEventListener('click', () => {
-    const showing = input.type === 'text';
-    input.type = showing ? 'password' : 'text';
-    toggle.innerHTML = showing ? ICON.eye : ICON.eyeOff;
-  });
-
+  toggle.addEventListener('click', () => { const showing = input.type === 'text'; input.type = showing ? 'password' : 'text'; toggle.innerHTML = showing ? ICON.eye : ICON.eyeOff; });
   setTimeout(() => input.focus(), 120);
 
   form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    errEl.textContent = '';
+    e.preventDefault(); errEl.textContent = '';
     const pw = input.value;
-
     if (pw.length < 4) { errEl.textContent = 'Use at least 4 characters.'; return; }
 
-    btn.disabled = true;
-    btn.textContent = 'Please wait…';
-
+    btn.disabled = true; btn.textContent = 'Please wait…';
     try {
       const result = await attemptUnlockOrCreate(pw);
-
       if (result.success) {
         await loadAllCollections();
         await loadTombstones();
         await loadAutoSyncPref();
-
-        // Pull any pending remote changes on unlock
         if (navigator.onLine) {
           btn.textContent = 'Syncing…';
           try { await cloudSync(true); } catch (err) { console.warn('Initial sync failed:', err); }
         }
-
         showApp();
         if (result.created) toast('New vault created');
         else if (result.fromCloud) toast('Vault restored from cloud');
       } else {
         errEl.textContent = result.error || 'Could not unlock';
-        btn.disabled = false;
-        btn.textContent = 'Enter Vault';
+        btn.disabled = false; btn.textContent = 'Enter Vault';
         card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake');
       }
     } catch (err) {
       console.error(err);
       errEl.textContent = 'Error: ' + (err.message || 'unknown');
-      btn.disabled = false;
-      btn.textContent = 'Enter Vault';
+      btn.disabled = false; btn.textContent = 'Enter Vault';
     }
   });
 }
 
 /* ============================================================
-   ATTEMPT UNLOCK OR CREATE
+   ATTEMPT UNLOCK OR CREATE — FIXED
+   ============================================================
+   Root cause of the "wrong password" bug:
+   The old code compared localVault.vaultId === derivedVaultId BEFORE
+   verifying the password. Old vaults (from earlier versions) stored a
+   random UUID as vaultId, while the new code derives vaultId from
+   SHA-256(password). The IDs never match, so the correct password
+   was rejected.
+
+   Fix: verify the password against the LOCAL vault's salt/iters/
+   verifier FIRST. Only if that fails do we check cloud.
    ============================================================ */
 async function attemptUnlockOrCreate(password) {
-  const derivedVaultId = await deriveVaultId(password);
   const localVault = await idbGet('meta', 'vault');
 
-  /* Case 1: local vault exists and matches derived vault ID */
-  if (localVault && localVault.vaultId === derivedVaultId) {
+  /* Step 1: Try local vault first — verify password against ITS salt/iters/verifier.
+     This works regardless of what vaultId scheme was used when the vault was created. */
+  if (localVault && localVault.salt && localVault.verifier) {
     try {
       const key = await deriveKey(password, unb64(localVault.salt), localVault.iters);
       const v = await decryptObj(key, localVault.verifier);
-      if (v.magic !== VERIFIER_MAGIC) throw new Error('bad');
+      if (v.magic === VERIFIER_MAGIC) {
+        // Password matches this local vault.
+        state.key = key;
 
-      state.key = key;
-      state.vaultId = derivedVaultId;
-      return { success: true, fromLocal: true };
+        // Resolve the vaultId for sync
+        let vaultId = localVault.vaultId;
+        if (!vaultId) {
+          // Very old vault with no stored vaultId — check legacy cloud config
+          const cloudCfg = await idbGet('meta', 'cloud');
+          if (cloudCfg && cloudCfg.vaultId) {
+            vaultId = cloudCfg.vaultId;
+          } else {
+            // Derive from password as the new standard
+            vaultId = await deriveVaultId(password);
+          }
+          localVault.vaultId = vaultId;
+          await idbPut('meta', localVault);
+        }
+        state.vaultId = vaultId;
+        return { success: true, fromLocal: true };
+      }
     } catch {
+      // Password doesn't match this local vault — fall through to cloud check
+    }
+  }
+
+  /* Step 2: No local vault, or local password verification failed.
+     Check cloud using password-derived vaultId. */
+  const derivedVaultId = await deriveVaultId(password);
+
+  if (!navigator.onLine) {
+    if (localVault) {
       return { success: false, error: 'Incorrect password' };
     }
-  }
-
-  /* Case 2: local vault exists but different vault ID (password changed elsewhere or new password) */
-  if (localVault && localVault.vaultId !== derivedVaultId) {
-    // Try cloud — maybe the password was changed on another device
-    if (!navigator.onLine) {
-      return { success: false, error: 'Wrong password. Connect to internet to check for updates.' };
-    }
-    try {
-      const client = await cloudClient();
-      const { data, error } = await client
-        .from('vault_meta').select('*').eq('id', derivedVaultId).maybeSingle();
-      if (error) throw error;
-      if (!data) {
-        return { success: false, error: 'Incorrect password' };
-      }
-
-      const key = await deriveKey(password, unb64(data.payload.salt), data.payload.iters);
-      try {
-        const v = await decryptObj(key, data.payload.verifier);
-        if (v.magic !== VERIFIER_MAGIC) throw new Error('bad');
-      } catch {
-        return { success: false, error: 'Incorrect password' };
-      }
-
-      // Password was changed elsewhere — clear old local data, use cloud
-      for (const s of ALL_STORES) await idbClear(s);
-      await idbClear('tombstones');
-
-      await idbPut('meta', {
-        key: 'vault',
-        salt: data.payload.salt,
-        iters: data.payload.iters,
-        verifier: data.payload.verifier,
-        vaultId: derivedVaultId,
-      });
-
-      state.key = key;
-      state.vaultId = derivedVaultId;
-      return { success: true, fromCloud: true };
-    } catch (err) {
-      console.error(err);
-      return { success: false, error: 'Could not reach cloud' };
-    }
-  }
-
-  /* Case 3: no local vault — try cloud, else create new */
-  if (!navigator.onLine) {
-    // No local vault + offline → create new local vault, will sync when online
     return await createNewVault(password, derivedVaultId);
   }
 
   try {
     const client = await cloudClient();
-    const { data, error } = await client
-      .from('vault_meta').select('*').eq('id', derivedVaultId).maybeSingle();
-    if (error) throw error;
+    let vaultData = null;
+    let matchedVaultId = derivedVaultId;
 
-    if (data && data.payload) {
-      // Cloud has this vault — verify password
-      const key = await deriveKey(password, unb64(data.payload.salt), data.payload.iters);
+    // Try password-derived vaultId (current scheme)
+    const res1 = await client.from('vault_meta').select('*').eq('id', derivedVaultId).maybeSingle();
+    if (res1.error) throw res1.error;
+    if (res1.data && res1.data.payload) {
+      vaultData = res1.data;
+      matchedVaultId = derivedVaultId;
+    }
+
+    // Try local vault's stored vaultId (legacy vaults with random UUID)
+    if (!vaultData && localVault && localVault.vaultId && localVault.vaultId !== derivedVaultId) {
+      const res2 = await client.from('vault_meta').select('*').eq('id', localVault.vaultId).maybeSingle();
+      if (res2.data && res2.data.payload) {
+        vaultData = res2.data;
+        matchedVaultId = localVault.vaultId;
+      }
+    }
+
+    // Try legacy cloud config vaultId
+    if (!vaultData) {
+      const cloudCfg = await idbGet('meta', 'cloud');
+      if (cloudCfg && cloudCfg.vaultId && cloudCfg.vaultId !== derivedVaultId) {
+        const res3 = await client.from('vault_meta').select('*').eq('id', cloudCfg.vaultId).maybeSingle();
+        if (res3.data && res3.data.payload) {
+          vaultData = res3.data;
+          matchedVaultId = cloudCfg.vaultId;
+        }
+      }
+    }
+
+    if (vaultData) {
+      // Verify password against cloud vault
       try {
-        const v = await decryptObj(key, data.payload.verifier);
+        const key = await deriveKey(password, unb64(vaultData.payload.salt), vaultData.payload.iters);
+        const v = await decryptObj(key, vaultData.payload.verifier);
         if (v.magic !== VERIFIER_MAGIC) throw new Error('bad');
+
+        // If local vault had a DIFFERENT vaultId, clear local data (stale)
+        if (localVault && localVault.vaultId && localVault.vaultId !== matchedVaultId) {
+          for (const s of ALL_STORES) await idbClear(s);
+          await idbClear('tombstones');
+        }
+
+        // Save cloud vault metadata locally
+        await idbPut('meta', {
+          key: 'vault',
+          salt: vaultData.payload.salt,
+          iters: vaultData.payload.iters,
+          verifier: vaultData.payload.verifier,
+          vaultId: matchedVaultId,
+        });
+
+        state.key = key;
+        state.vaultId = matchedVaultId;
+        return { success: true, fromCloud: true };
       } catch {
         return { success: false, error: 'Incorrect password' };
       }
-
-      // Save metadata locally
-      await idbPut('meta', {
-        key: 'vault',
-        salt: data.payload.salt,
-        iters: data.payload.iters,
-        verifier: data.payload.verifier,
-        vaultId: derivedVaultId,
-      });
-
-      state.key = key;
-      state.vaultId = derivedVaultId;
-      return { success: true, fromCloud: true };
     }
 
-    // No cloud vault found with this password — create new
     return await createNewVault(password, derivedVaultId);
   } catch (err) {
     console.error(err);
@@ -1206,23 +747,13 @@ async function createNewVault(password, derivedVaultId) {
   const salt = crypto.getRandomValues(new Uint8Array(16));
   const key = await deriveKey(password, salt, ITERATIONS);
   const verifier = await encryptObj(key, { magic: VERIFIER_MAGIC });
-
   await idbPut('meta', {
-    key: 'vault',
-    salt: b64(salt),
-    iters: ITERATIONS,
-    verifier,
-    vaultId: derivedVaultId,
+    key: 'vault', salt: b64(salt), iters: ITERATIONS, verifier, vaultId: derivedVaultId,
   });
-
-  state.key = key;
-  state.vaultId = derivedVaultId;
+  state.key = key; state.vaultId = derivedVaultId;
   return { success: true, created: true };
 }
 
-/* ============================================================
-   APP DISPLAY
-   ============================================================ */
 function showApp() {
   document.getElementById('lockScreen').classList.add('hidden');
   document.getElementById('app').classList.add('ready');
@@ -1233,32 +764,25 @@ function showApp() {
 
 function lockVault() {
   stopAutoSync();
-  state.key = null;
-  state.vaultId = '';
+  state.key = null; state.vaultId = '';
   for (const k of ALL_STORES) state.collections[k] = [];
   for (const k of ALL_STORES) state.filters[k] = { query:'', filter:'all' };
-  state.tombstones = [];
-  state.revealed.clear();
+  state.tombstones = []; state.revealed.clear();
   closeAllModals(); closeMenus();
   document.getElementById('viewRoot').innerHTML = '';
   document.getElementById('app').classList.remove('ready');
   renderLockScreen();
 }
 
-/* ============================================================
-   RENDER ROUTER
-   ============================================================ */
 function render(resetScroll = true) {
   const root = document.getElementById('viewRoot');
   const prevScroll = root.scrollTop;
   closeMenus();
-
   let html = '';
   if (state.view === 'dashboard') html = dashboardView();
   else if (state.view === 'settings') html = settingsView();
   else if (COLLECTIONS[state.view]) html = collectionView(state.view);
   else html = dashboardView();
-
   root.innerHTML = html;
   root.scrollTop = resetScroll ? 0 : prevScroll;
   root.classList.remove('view-enter'); void root.offsetWidth; root.classList.add('view-enter');
@@ -1266,8 +790,7 @@ function render(resetScroll = true) {
 }
 function updateNav() { document.querySelectorAll('[data-act="nav"]').forEach(el => el.classList.toggle('active', el.dataset.view === state.view)); }
 function bindView() {
-  const key = state.view;
-  if (!COLLECTIONS[key]) return;
+  const key = state.view; if (!COLLECTIONS[key]) return;
   const search = document.getElementById('searchInput');
   if (search) search.addEventListener('input', () => { state.filters[key].query = search.value; renderGrid(key); });
   const filter = document.getElementById('platformFilter');
@@ -1275,42 +798,23 @@ function bindView() {
   renderGrid(key);
 }
 
-/* ============================================================
-   DASHBOARD
-   ============================================================ */
 function greeting() { const h = new Date().getHours(); return h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening'; }
 
 function dashboardView() {
   const c = state.collections;
   const total = ALL_STORES.reduce((sum, k) => sum + c[k].length, 0);
-  const all = [];
-  ALL_STORES.forEach(key => c[key].forEach(item => all.push({ ...item, _key: key })));
+  const all = []; ALL_STORES.forEach(key => c[key].forEach(item => all.push({ ...item, _key: key })));
   all.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
   const recent = all.slice(0, 6);
-
   const recentHTML = recent.length
     ? recent.map(item => {
-        const cfg = COLLECTIONS[item._key];
-        const title = cfg.title(item), sub = cfg.sub(item);
+        const cfg = COLLECTIONS[item._key]; const title = cfg.title(item), sub = cfg.sub(item);
         const initial = (title[0] || '?').toUpperCase();
-        return `
-          <button class="recent-item" data-act="open" data-id="${item.id}" data-coll="${item._key}">
-            <span class="avatar">${esc(initial)}</span>
-            <span class="recent-text"><span class="recent-title">${esc(title)}</span><span class="recent-sub">${esc(sub)}</span></span>
-            <span class="chev">${ICON.chevronR}</span>
-          </button>`;
+        return `<button class="recent-item" data-act="open" data-id="${item.id}" data-coll="${item._key}"><span class="avatar">${esc(initial)}</span><span class="recent-text"><span class="recent-title">${esc(title)}</span><span class="recent-sub">${esc(sub)}</span></span><span class="chev">${ICON.chevronR}</span></button>`;
       }).join('')
     : `<div class="muted">Nothing here yet — add your first item.</div>`;
-
   return `
-    <div class="page-head">
-      <div>
-        <h1 class="page-title">${greeting()}</h1>
-        <p class="page-sub">Your vault is unlocked and syncing automatically.</p>
-      </div>
-      <button class="btn btn-primary" data-act="quick-add">${ICON.plus}<span>Quick Add</span></button>
-    </div>
-
+    <div class="page-head"><div><h1 class="page-title">${greeting()}</h1><p class="page-sub">Your vault is unlocked and syncing automatically.</p></div><button class="btn btn-primary" data-act="quick-add">${ICON.plus}<span>Quick Add</span></button></div>
     <div class="stats">
       <div class="stat"><span class="stat-label">Total saved</span><span class="stat-value">${total}</span></div>
       <div class="stat"><span class="stat-label">Accounts</span><span class="stat-value">${c.accounts.length}</span></div>
@@ -1318,535 +822,204 @@ function dashboardView() {
       <div class="stat"><span class="stat-label">Phone numbers</span><span class="stat-value">${c.phones.length}</span></div>
       <div class="stat"><span class="stat-label">Notes</span><span class="stat-value">${c.notes.length}</span></div>
     </div>
-
-    <section class="panel">
-      <div class="panel-head">
-        <h2>Recently added</h2>
-        <button class="link-btn" data-act="nav" data-view="accounts">View accounts</button>
-      </div>
-      <div>${recentHTML}</div>
-    </section>
-  `;
+    <section class="panel"><div class="panel-head"><h2>Recently added</h2><button class="link-btn" data-act="nav" data-view="accounts">View accounts</button></div><div>${recentHTML}</div></section>`;
 }
 
-/* ============================================================
-   COLLECTION VIEW
-   ============================================================ */
 function collectionView(key) {
-  const cfg = COLLECTIONS[key];
-  const items = state.collections[key];
-  const fstate = state.filters[key];
-  const filterValues = [...new Set(items.map(i => i[cfg.filter.field]).filter(Boolean))]
-    .sort((a, b) => a.localeCompare(b, undefined, { sensitivity:'base' }));
+  const cfg = COLLECTIONS[key]; const items = state.collections[key]; const fstate = state.filters[key];
+  const filterValues = [...new Set(items.map(i => i[cfg.filter.field]).filter(Boolean))].sort((a, b) => a.localeCompare(b, undefined, { sensitivity:'base' }));
   const countLabel = `${items.length} saved ${items.length === 1 ? cfg.singular.toLowerCase() : cfg.singular.toLowerCase() + 's'}`;
-
   return `
-    <div class="page-head">
-      <div>
-        <h1 class="page-title">${esc(cfg.label)}</h1>
-        <p class="page-sub">${esc(countLabel)} · encrypted on this device</p>
-      </div>
-      <button class="btn btn-primary" data-act="add" data-coll="${key}">${ICON.plus}<span>${esc(cfg.addLabel)}</span></button>
-    </div>
-
+    <div class="page-head"><div><h1 class="page-title">${esc(cfg.label)}</h1><p class="page-sub">${esc(countLabel)} · encrypted on this device</p></div><button class="btn btn-primary" data-act="add" data-coll="${key}">${ICON.plus}<span>${esc(cfg.addLabel)}</span></button></div>
     <div class="toolbar">
       <div class="search">${ICON.search}<input id="searchInput" type="search" placeholder="Search ${esc(cfg.label.toLowerCase())}…" value="${esc(fstate.query)}" autocomplete="off"></div>
-      <div class="select-wrap">
-        <select id="platformFilter">
-          <option value="all">${esc(cfg.filter.label)}</option>
-          ${filterValues.map(v => `<option value="${esc(v)}" ${fstate.filter === v ? 'selected' : ''}>${esc(v)}</option>`).join('')}
-        </select>${ICON.chevron}
-      </div>
+      <div class="select-wrap"><select id="platformFilter"><option value="all">${esc(cfg.filter.label)}</option>${filterValues.map(v => `<option value="${esc(v)}" ${fstate.filter === v ? 'selected' : ''}>${esc(v)}</option>`).join('')}</select>${ICON.chevron}</div>
     </div>
-    <div id="gridWrap"></div>
-  `;
+    <div id="gridWrap"></div>`;
 }
 
 function filteredItems(key) {
-  const cfg = COLLECTIONS[key];
-  const fstate = state.filters[key];
+  const cfg = COLLECTIONS[key]; const fstate = state.filters[key];
   let list = state.collections[key].slice();
   if (fstate.filter !== 'all') list = list.filter(i => i[cfg.filter.field] === fstate.filter);
-  if (fstate.query.trim()) {
-    const q = fstate.query.trim().toLowerCase();
-    list = list.filter(i => cfg.searchFields.some(f => (i[f] || '').toLowerCase().includes(q)));
-  }
+  if (fstate.query.trim()) { const q = fstate.query.trim().toLowerCase(); list = list.filter(i => cfg.searchFields.some(f => (i[f] || '').toLowerCase().includes(q))); }
   const sortKey = cfg.sortField || 'title';
   list.sort((a, b) => (a[sortKey] || '').toLowerCase().localeCompare((b[sortKey] || '').toLowerCase(), undefined, { sensitivity:'base' }));
   return list;
 }
 
-/* ============================================================
-   CARD HTML
-   ============================================================ */
 function cardHTML(key, item, index) {
-  const cfg = COLLECTIONS[key];
-  const title = cfg.title(item), sub = cfg.sub(item);
-  const initial = (title[0] || '?').toUpperCase();
-  const revealed = state.revealed.has(item.id);
+  const cfg = COLLECTIONS[key]; const title = cfg.title(item), sub = cfg.sub(item);
+  const initial = (title[0] || '?').toUpperCase(); const revealed = state.revealed.has(item.id);
   const menuBtn = `<button class="icon-btn" data-act="menu" data-id="${item.id}" data-coll="${key}" aria-label="More options">${ICON.more}</button>`;
   const delay = Math.min(index, 12) * 26;
 
   if (key === 'notes') {
     const preview = item.body ? item.body.slice(0, 160) : '';
-    return `
-      <article class="card note-card" data-id="${item.id}" data-coll="${key}" data-act="open" style="animation-delay:${delay}ms">
-        <div class="card-top">
-          <div class="avatar">${esc(initial)}</div>
-          <div class="card-titles"><h3 class="card-title">${esc(title)}</h3>${item.category ? `<p class="card-sub">${esc(item.category)}</p>` : ''}</div>
-          ${menuBtn}
-        </div>
-        ${preview ? `<p class="note-preview">${esc(preview)}${item.body.length > 160 ? '…' : ''}</p>` : ''}
-      </article>`;
+    return `<article class="card note-card" data-id="${item.id}" data-coll="${key}" data-act="open" style="animation-delay:${delay}ms"><div class="card-top"><div class="avatar">${esc(initial)}</div><div class="card-titles"><h3 class="card-title">${esc(title)}</h3>${item.category ? `<p class="card-sub">${esc(item.category)}</p>` : ''}</div>${menuBtn}</div>${preview ? `<p class="note-preview">${esc(preview)}${item.body.length > 160 ? '…' : ''}</p>` : ''}</article>`;
   }
 
   const rows = [];
   cfg.cardRowFields.forEach(field => {
-    const value = item[field];
-    if (!value) return;
+    const value = item[field]; if (!value) return;
     const meta = FIELD_META[field]; if (!meta) return;
-    const isPw = field === 'password';
-    let displayVal = value;
+    const isPw = field === 'password'; let displayVal = value;
     if (isPw) displayVal = revealed ? value : '••••••••';
     if (field === 'accountNumber' && String(value).length > 6) displayVal = '••••' + String(value).slice(-4);
-    rows.push(`
-      <div class="card-row">
-        <span class="card-row-ic">${meta.icon}</span>
-        <span class="card-row-val">${esc(displayVal)}</span>
-        ${isPw ? `<button class="icon-btn sm" data-act="peek" data-id="${item.id}" data-coll="${key}" aria-label="Toggle password">${revealed ? ICON.eyeOff : ICON.eye}</button>` : ''}
-        <button class="icon-btn sm" data-act="copy" data-id="${item.id}" data-field="${field}" data-coll="${key}" aria-label="Copy ${esc(meta.label)}">${ICON.copy}</button>
-      </div>`);
+    rows.push(`<div class="card-row"><span class="card-row-ic">${meta.icon}</span><span class="card-row-val">${esc(displayVal)}</span>${isPw ? `<button class="icon-btn sm" data-act="peek" data-id="${item.id}" data-coll="${key}" aria-label="Toggle password">${revealed ? ICON.eyeOff : ICON.eye}</button>` : ''}<button class="icon-btn sm" data-act="copy" data-id="${item.id}" data-field="${field}" data-coll="${key}" aria-label="Copy ${esc(meta.label)}">${ICON.copy}</button></div>`);
   });
 
-  return `
-    <article class="card" data-id="${item.id}" data-coll="${key}" data-act="open" style="animation-delay:${delay}ms">
-      <div class="card-top">
-        <div class="avatar">${esc(initial)}</div>
-        <div class="card-titles"><h3 class="card-title">${esc(title)}</h3>${sub ? `<p class="card-sub">${esc(sub)}</p>` : ''}</div>
-        ${menuBtn}
-      </div>
-      ${rows.length ? `<div class="card-rows">${rows.join('')}</div>` : ''}
-    </article>`;
+  return `<article class="card" data-id="${item.id}" data-coll="${key}" data-act="open" style="animation-delay:${delay}ms"><div class="card-top"><div class="avatar">${esc(initial)}</div><div class="card-titles"><h3 class="card-title">${esc(title)}</h3>${sub ? `<p class="card-sub">${esc(sub)}</p>` : ''}</div>${menuBtn}</div>${rows.length ? `<div class="card-rows">${rows.join('')}</div>` : ''}</article>`;
 }
 
-function emptyState(title, text, btnLabel, key) {
-  return `
-    <div class="empty">
-      <div class="empty-icon">${ICON.layers}</div>
-      <h3>${esc(title)}</h3>
-      <p>${esc(text)}</p>
-      ${btnLabel ? `<button class="btn btn-primary" data-act="add" data-coll="${key}">${ICON.plus}<span>${esc(btnLabel)}</span></button>` : ''}
-    </div>`;
-}
+function emptyState(title, text, btnLabel, key) { return `<div class="empty"><div class="empty-icon">${ICON.layers}</div><h3>${esc(title)}</h3><p>${esc(text)}</p>${btnLabel ? `<button class="btn btn-primary" data-act="add" data-coll="${key}">${ICON.plus}<span>${esc(btnLabel)}</span></button>` : ''}</div>`; }
 
 function renderGrid(key) {
-  const wrap = document.getElementById('gridWrap');
-  if (!wrap) return;
-  const cfg = COLLECTIONS[key];
-  const items = state.collections[key];
+  const wrap = document.getElementById('gridWrap'); if (!wrap) return;
+  const cfg = COLLECTIONS[key]; const items = state.collections[key];
   if (!items.length) { wrap.innerHTML = emptyState(cfg.emptyTitle, cfg.emptyText, cfg.addLabel, key); return; }
   const list = filteredItems(key);
   if (!list.length) { wrap.innerHTML = emptyState('No matches', 'Try a different search term or filter.', null, key); return; }
   wrap.innerHTML = `<div class="grid">${list.map((it, idx) => cardHTML(key, it, idx)).join('')}</div>`;
 }
 
-/* ============================================================
-   CARD MENU
-   ============================================================ */
 function closeMenus() { document.querySelectorAll('.card-menu').forEach(m => m.remove()); }
 function openCardMenu(btn, key, id) {
-  closeMenus();
-  const card = btn.closest('.card');
-  if (!card) return;
-  const menu = document.createElement('div');
-  menu.className = 'card-menu';
-  menu.innerHTML = `
-    <button data-act="open" data-id="${id}" data-coll="${key}">${ICON.eye}<span>View details</span></button>
-    <button data-act="edit" data-id="${id}" data-coll="${key}">${ICON.edit}<span>Edit</span></button>
-    <button data-act="duplicate" data-id="${id}" data-coll="${key}">${ICON.duplicate}<span>Duplicate</span></button>
-    <button data-act="delete" data-id="${id}" data-coll="${key}" class="danger">${ICON.trash}<span>Delete</span></button>`;
-  card.appendChild(menu);
-  requestAnimationFrame(() => menu.classList.add('open'));
-  setTimeout(() => {
-    document.addEventListener('click', function handler(ev) { if (!menu.contains(ev.target)) closeMenus(); document.removeEventListener('click', handler); });
-  }, 0);
+  closeMenus(); const card = btn.closest('.card'); if (!card) return;
+  const menu = document.createElement('div'); menu.className = 'card-menu';
+  menu.innerHTML = `<button data-act="open" data-id="${id}" data-coll="${key}">${ICON.eye}<span>View details</span></button><button data-act="edit" data-id="${id}" data-coll="${key}">${ICON.edit}<span>Edit</span></button><button data-act="duplicate" data-id="${id}" data-coll="${key}">${ICON.duplicate}<span>Duplicate</span></button><button data-act="delete" data-id="${id}" data-coll="${key}" class="danger">${ICON.trash}<span>Delete</span></button>`;
+  card.appendChild(menu); requestAnimationFrame(() => menu.classList.add('open'));
+  setTimeout(() => { document.addEventListener('click', function handler(ev) { if (!menu.contains(ev.target)) closeMenus(); document.removeEventListener('click', handler); }); }, 0);
 }
 
-/* ============================================================
-   DETAIL MODAL
-   ============================================================ */
 function openDetail(key, id) {
-  const cfg = COLLECTIONS[key];
-  const item = state.collections[key].find(x => x.id === id);
-  if (!item) return;
+  const cfg = COLLECTIONS[key]; const item = state.collections[key].find(x => x.id === id); if (!item) return;
   closeMenus();
-  const title = cfg.title(item), sub = cfg.sub(item);
-  const initial = (title[0] || '?').toUpperCase();
+  const title = cfg.title(item), sub = cfg.sub(item); const initial = (title[0] || '?').toUpperCase();
   const revealed = state.revealed.has(id);
-  const MONO_FIELDS = ['email','password','username','phone','number','accountNumber','countryCode'];
-  const WRAP_FIELDS = ['notes','body'];
+  const MONO_FIELDS = ['email','password','username','phone','number','accountNumber','countryCode']; const WRAP_FIELDS = ['notes','body'];
   const rows = [];
   cfg.fields.forEach(field => {
     const value = item[field]; if (!value) return;
     const meta = FIELD_META[field]; if (!meta) return;
-    const isPw = field === 'password';
-    const isMono = MONO_FIELDS.includes(field);
-    const isWrap = WRAP_FIELDS.includes(field);
-    rows.push(`
-      <div class="detail-row">
-        <span class="detail-ic">${meta.icon}</span>
-        <div class="detail-body">
-          <span class="detail-label">${esc(meta.label)}</span>
-          <span class="detail-val ${isMono ? 'mono' : ''} ${isWrap ? 'wrap' : ''}">${isPw && !revealed ? '••••••••' : esc(value)}</span>
-        </div>
-        ${isPw ? `<button class="icon-btn sm" data-act="peek-detail" data-id="${id}" data-coll="${key}" aria-label="Show or hide password">${revealed ? ICON.eyeOff : ICON.eye}</button>` : ''}
-        <button class="icon-btn sm" data-act="copy" data-id="${id}" data-field="${field}" data-coll="${key}" aria-label="Copy ${esc(meta.label)}">${ICON.copy}</button>
-      </div>`);
+    const isPw = field === 'password'; const isMono = MONO_FIELDS.includes(field); const isWrap = WRAP_FIELDS.includes(field);
+    rows.push(`<div class="detail-row"><span class="detail-ic">${meta.icon}</span><div class="detail-body"><span class="detail-label">${esc(meta.label)}</span><span class="detail-val ${isMono ? 'mono' : ''} ${isWrap ? 'wrap' : ''}">${isPw && !revealed ? '••••••••' : esc(value)}</span></div>${isPw ? `<button class="icon-btn sm" data-act="peek-detail" data-id="${id}" data-coll="${key}" aria-label="Show or hide password">${revealed ? ICON.eyeOff : ICON.eye}</button>` : ''}<button class="icon-btn sm" data-act="copy" data-id="${id}" data-field="${field}" data-coll="${key}" aria-label="Copy ${esc(meta.label)}">${ICON.copy}</button></div>`);
   });
-
-  openModal(`
-    <div class="modal detail-modal">
-      <div class="modal-head">
-        <div class="avatar lg">${esc(initial)}</div>
-        <div class="modal-head-text"><h2>${esc(title)}</h2><p>${esc(sub)}</p></div>
-        <button class="icon-btn" data-act="close-modal" aria-label="Close">${ICON.x}</button>
-      </div>
-      <div class="detail-list">${rows.length ? rows.join('') : '<p class="muted">No details were saved for this item.</p>'}</div>
-      <div class="modal-actions">
-        <button class="btn" data-act="edit" data-id="${id}" data-coll="${key}">${ICON.edit}<span>Edit</span></button>
-        <button class="btn" data-act="duplicate" data-id="${id}" data-coll="${key}">${ICON.duplicate}<span>Duplicate</span></button>
-        <button class="btn btn-danger" data-act="delete" data-id="${id}" data-coll="${key}">${ICON.trash}<span>Delete</span></button>
-      </div>
-    </div>`);
+  openModal(`<div class="modal detail-modal"><div class="modal-head"><div class="avatar lg">${esc(initial)}</div><div class="modal-head-text"><h2>${esc(title)}</h2><p>${esc(sub)}</p></div><button class="icon-btn" data-act="close-modal" aria-label="Close">${ICON.x}</button></div><div class="detail-list">${rows.length ? rows.join('') : '<p class="muted">No details were saved for this item.</p>'}</div><div class="modal-actions"><button class="btn" data-act="edit" data-id="${id}" data-coll="${key}">${ICON.edit}<span>Edit</span></button><button class="btn" data-act="duplicate" data-id="${id}" data-coll="${key}">${ICON.duplicate}<span>Duplicate</span></button><button class="btn btn-danger" data-act="delete" data-id="${id}" data-coll="${key}">${ICON.trash}<span>Delete</span></button></div></div>`);
 }
 
-/* ============================================================
-   FORM
-   ============================================================ */
 function fieldHTML(name, value) {
-  const m = FIELD_META[name];
-  const isArea = m.type === 'textarea';
-  return `
-    <div class="field">
-      <label for="f_${name}">${esc(m.label)}</label>
-      <div class="input-wrap ${isArea ? 'area' : ''}">
-        ${m.icon}
-        ${isArea ? `<textarea id="f_${name}" name="${name}" placeholder="${esc(m.ph)}">${value}</textarea>` : `<input id="f_${name}" name="${name}" type="${m.type}" placeholder="${esc(m.ph)}" value="${value}" autocomplete="off" spellcheck="false">`}
-        ${m.toggle ? `<button type="button" class="icon-btn sm" data-toggle-pw="${name}" aria-label="Show or hide password">${ICON.eye}</button>` : ''}
-      </div>
-    </div>`;
+  const m = FIELD_META[name]; const isArea = m.type === 'textarea';
+  return `<div class="field"><label for="f_${name}">${esc(m.label)}</label><div class="input-wrap ${isArea ? 'area' : ''}">${m.icon}${isArea ? `<textarea id="f_${name}" name="${name}" placeholder="${esc(m.ph)}">${value}</textarea>` : `<input id="f_${name}" name="${name}" type="${m.type}" placeholder="${esc(m.ph)}" value="${value}" autocomplete="off" spellcheck="false">`}${m.toggle ? `<button type="button" class="icon-btn sm" data-toggle-pw="${name}" aria-label="Show or hide password">${ICON.eye}</button>` : ''}</div></div>`;
 }
 
 function openItemForm(key, id) {
-  const cfg = COLLECTIONS[key];
-  const existing = id ? state.collections[key].find(x => x.id === id) : null;
+  const cfg = COLLECTIONS[key]; const existing = id ? state.collections[key].find(x => x.id === id) : null;
   const val = (f) => existing ? esc(existing[f] || '') : '';
-  const modal = openModal(`
-    <div class="modal form-modal">
-      <div class="modal-head">
-        <h2>${existing ? 'Edit ' + cfg.singular : 'New ' + cfg.singular}</h2>
-        <button class="icon-btn" data-act="close-modal" aria-label="Close">${ICON.x}</button>
-      </div>
-      <form id="itemForm" autocomplete="off">
-        ${cfg.fields.map(f => fieldHTML(f, val(f))).join('')}
-        <div class="modal-actions">
-          <button type="button" class="btn" data-act="close-modal">Cancel</button>
-          <button type="submit" class="btn btn-primary">${existing ? 'Save Changes' : 'Save ' + cfg.singular}</button>
-        </div>
-      </form>
-    </div>`);
+  const modal = openModal(`<div class="modal form-modal"><div class="modal-head"><h2>${existing ? 'Edit ' + cfg.singular : 'New ' + cfg.singular}</h2><button class="icon-btn" data-act="close-modal" aria-label="Close">${ICON.x}</button></div><form id="itemForm" autocomplete="off">${cfg.fields.map(f => fieldHTML(f, val(f))).join('')}<div class="modal-actions"><button type="button" class="btn" data-act="close-modal">Cancel</button><button type="submit" class="btn btn-primary">${existing ? 'Save Changes' : 'Save ' + cfg.singular}</button></div></form></div>`);
   const form = modal.querySelector('#itemForm');
   setTimeout(() => { const first = form.querySelector('input, textarea'); if (first) first.focus(); }, 160);
-  modal.querySelectorAll('[data-toggle-pw]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const input = modal.querySelector('#f_' + btn.dataset.togglePw); if (!input) return;
-      const showing = input.type === 'text';
-      input.type = showing ? 'password' : 'text';
-      btn.innerHTML = showing ? ICON.eye : ICON.eyeOff;
-    });
-  });
+  modal.querySelectorAll('[data-toggle-pw]').forEach(btn => { btn.addEventListener('click', () => { const input = modal.querySelector('#f_' + btn.dataset.togglePw); if (!input) return; const showing = input.type === 'text'; input.type = showing ? 'password' : 'text'; btn.innerHTML = showing ? ICON.eye : ICON.eyeOff; }); });
   form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const fd = new FormData(form);
-    const data = {};
+    e.preventDefault(); const fd = new FormData(form); const data = {};
     cfg.fields.forEach(f => { data[f] = String(fd.get(f) || '').trim(); });
     if (!cfg.fields.some(f => data[f])) { toast('Enter at least one field'); return; }
-    const now = Date.now();
-    let item;
-    if (existing) item = { ...existing, ...data, updatedAt: now };
-    else item = { id: uid(), createdAt: now, updatedAt: now, ...data };
-    try { await persistItem(key, item); }
-    catch (err) { console.error(err); toast('Could not save'); return; }
-    const arr = state.collections[key];
-    const idx = arr.findIndex(x => x.id === item.id);
+    const now = Date.now(); let item;
+    if (existing) item = { ...existing, ...data, updatedAt: now }; else item = { id: uid(), createdAt: now, updatedAt: now, ...data };
+    try { await persistItem(key, item); } catch (err) { console.error(err); toast('Could not save'); return; }
+    const arr = state.collections[key]; const idx = arr.findIndex(x => x.id === item.id);
     if (idx >= 0) arr[idx] = item; else arr.push(item);
-    closeAllModals(); render();
-    toast(existing ? cfg.singular + ' updated' : cfg.singular + ' saved');
-    maybeAutoSync();
+    closeAllModals(); render(); toast(existing ? cfg.singular + ' updated' : cfg.singular + ' saved'); maybeAutoSync();
   });
 }
 
-/* ============================================================
-   DUPLICATE / DELETE
-   ============================================================ */
 async function duplicateItem(key, id) {
-  const cfg = COLLECTIONS[key];
-  const item = state.collections[key].find(x => x.id === id);
-  if (!item) return;
+  const cfg = COLLECTIONS[key]; const item = state.collections[key].find(x => x.id === id); if (!item) return;
   closeAllModals(); closeMenus();
-  const now = Date.now();
-  const copy = { ...item, id: uid(), createdAt: now, updatedAt: now };
-  const tf = cfg.titleField;
-  if (tf && copy[tf]) copy[tf] = copy[tf] + ' (copy)';
-  try { await persistItem(key, copy); state.collections[key].push(copy); render(); toast(cfg.singular + ' duplicated'); maybeAutoSync(); }
-  catch (err) { console.error(err); toast('Could not duplicate'); }
+  const now = Date.now(); const copy = { ...item, id: uid(), createdAt: now, updatedAt: now };
+  const tf = cfg.titleField; if (tf && copy[tf]) copy[tf] = copy[tf] + ' (copy)';
+  try { await persistItem(key, copy); state.collections[key].push(copy); render(); toast(cfg.singular + ' duplicated'); maybeAutoSync(); } catch (err) { console.error(err); toast('Could not duplicate'); }
 }
 
 function confirmDeleteItem(key, id) {
-  const cfg = COLLECTIONS[key];
-  const item = state.collections[key].find(x => x.id === id);
-  if (!item) return;
+  const cfg = COLLECTIONS[key]; const item = state.collections[key].find(x => x.id === id); if (!item) return;
   closeAllModals(); closeMenus();
-  const modal = openModal(`
-    <div class="modal confirm-modal">
-      <h2 class="confirm-title">Delete this ${cfg.singular.toLowerCase()}?</h2>
-      <p class="confirm-text">“${esc(cfg.title(item))}” will be permanently removed from this device and from the cloud. This cannot be undone.</p>
-      <div class="modal-actions">
-        <button class="btn" data-act="close-modal">Cancel</button>
-        <button class="btn btn-danger" id="confirmDeleteBtn">${ICON.trash}<span>Delete</span></button>
-      </div>
-    </div>`);
+  const modal = openModal(`<div class="modal confirm-modal"><h2 class="confirm-title">Delete this ${cfg.singular.toLowerCase()}?</h2><p class="confirm-text">“${esc(cfg.title(item))}” will be permanently removed from this device and from the cloud. This cannot be undone.</p><div class="modal-actions"><button class="btn" data-act="close-modal">Cancel</button><button class="btn btn-danger" id="confirmDeleteBtn">${ICON.trash}<span>Delete</span></button></div></div>`);
   modal.querySelector('#confirmDeleteBtn').addEventListener('click', async () => {
-    const now = Date.now();
-    await idbDel(cfg.store, id);
-    await idbPut('tombstones', { id, collection: key, at: now });
-    state.tombstones.push({ id, collection: key, at: now });
-    state.collections[key] = state.collections[key].filter(x => x.id !== id);
-    state.revealed.delete(id);
-    closeAllModals(); render(); toast(cfg.singular + ' deleted');
-    maybeAutoSync();
+    const now = Date.now(); await idbDel(cfg.store, id);
+    await idbPut('tombstones', { id, collection: key, at: now }); state.tombstones.push({ id, collection: key, at: now });
+    state.collections[key] = state.collections[key].filter(x => x.id !== id); state.revealed.delete(id);
+    closeAllModals(); render(); toast(cfg.singular + ' deleted'); maybeAutoSync();
   });
 }
 
-/* ============================================================
-   QUICK ADD
-   ============================================================ */
 function openQuickAdd() {
-  const opts = [
-    { key:'accounts', icon:ICON.layers, label:'Account' },
-    { key:'banks',    icon:ICON.bank,   label:'Bank Account' },
-    { key:'phones',   icon:ICON.phone,  label:'Phone Number' },
-    { key:'notes',    icon:ICON.note,   label:'Note' },
-  ];
-  openModal(`
-    <div class="modal confirm-modal">
-      <div class="modal-head"><h2>Quick Add</h2><button class="icon-btn" data-act="close-modal" aria-label="Close">${ICON.x}</button></div>
-      <div class="quick-add-grid">
-        ${opts.map(o => `<button class="quick-add-item" data-act="add" data-coll="${o.key}"><span class="detail-ic">${o.icon}</span><span>${esc(o.label)}</span></button>`).join('')}
-      </div>
-    </div>`);
+  const opts = [{key:'accounts',icon:ICON.layers,label:'Account'},{key:'banks',icon:ICON.bank,label:'Bank Account'},{key:'phones',icon:ICON.phone,label:'Phone Number'},{key:'notes',icon:ICON.note,label:'Note'}];
+  openModal(`<div class="modal confirm-modal"><div class="modal-head"><h2>Quick Add</h2><button class="icon-btn" data-act="close-modal" aria-label="Close">${ICON.x}</button></div><div class="quick-add-grid">${opts.map(o => `<button class="quick-add-item" data-act="add" data-coll="${o.key}"><span class="detail-ic">${o.icon}</span><span>${esc(o.label)}</span></button>`).join('')}</div></div>`);
 }
 
 /* ============================================================
-   EXCEL EXPORT — detailed, categorized, formatted
+   EXCEL EXPORT
    ============================================================ */
-function loadExcelJS() {
-  return new Promise((resolve, reject) => {
-    if (window.ExcelJS) return resolve(window.ExcelJS);
-    const s = document.createElement('script');
-    s.src = 'https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js';
-    s.onload = () => { if (window.ExcelJS) resolve(window.ExcelJS); else reject(new Error('ExcelJS failed')); };
-    s.onerror = () => reject(new Error('Could not load Excel library'));
-    document.head.appendChild(s);
-  });
-}
+function loadExcelJS() { return new Promise((resolve, reject) => { if (window.ExcelJS) return resolve(window.ExcelJS); const s = document.createElement('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js'; s.onload = () => { if (window.ExcelJS) resolve(window.ExcelJS); else reject(new Error('ExcelJS failed')); }; s.onerror = () => reject(new Error('Could not load Excel library')); document.head.appendChild(s); }); }
 
 async function exportExcel() {
   if (!state.key) { toast('Vault is locked'); return; }
   const ExcelJS = await loadExcelJS();
-  const workbook = new ExcelJS.Workbook();
-  workbook.creator = 'Vault'; workbook.created = new Date(); workbook.modified = new Date();
+  const workbook = new ExcelJS.Workbook(); workbook.creator = 'Vault'; workbook.created = new Date(); workbook.modified = new Date();
+  const HEADER_BG='FF1D1D1F', HEADER_FG='FFFFFFFF', ROW_ALT='FFFAFAFC', ROW_BORDER='FFE5E5EA', WARN_FG='FFD70015', WARN_BG='FFFFF2F2', TITLE_FG='FF000000', SUB_FG='FF6E6E73', MUTED_FG='FFA1A1A6';
 
-  const HEADER_BG='FF1D1D1F', HEADER_FG='FFFFFFFF', ROW_ALT='FFFAFAFC', ROW_BORDER='FFE5E5EA';
-  const WARN_FG='FFD70015', WARN_BG='FFFFF2F2', TITLE_FG='FF000000', SUB_FG='FF6E6E73', MUTED_FG='FFA1A1A6';
+  const summary = workbook.addWorksheet('Summary', { properties: { defaultRowHeight: 22, tabColor: { argb: 'FF000000' } }, views: [{ showGridLines: false }] });
+  summary.getColumn(1).width = 32; summary.getColumn(2).width = 16; summary.getColumn(3).width = 16;
+  summary.mergeCells('A1:C1'); summary.getCell('A1').value = 'Vault Export'; summary.getCell('A1').font = { size: 22, bold: true, color: { argb: TITLE_FG } }; summary.getCell('A1').alignment = { horizontal:'left', vertical:'middle' }; summary.getRow(1).height = 46;
+  summary.mergeCells('A2:C2'); summary.getCell('A2').value = `Exported ${new Date().toLocaleString()}`; summary.getCell('A2').font = { size: 11, color: { argb: SUB_FG } }; summary.getCell('A2').alignment = { horizontal:'left', vertical:'middle' }; summary.getRow(2).height = 22; summary.getRow(3).height = 10;
+  summary.mergeCells('A4:C4'); const warnCell = summary.getCell('A4'); warnCell.value = '⚠  WARNING — This file contains DECRYPTED data. Anyone with access to it can read your passwords, account numbers, and notes. Store it securely, and delete it after use.'; warnCell.font = { size: 11, bold: true, color: { argb: WARN_FG } }; warnCell.fill = { type:'pattern', pattern:'solid', fgColor:{ argb: WARN_BG } }; warnCell.alignment = { horizontal:'left', vertical:'middle', wrapText:true, indent:1 }; warnCell.border = { top:{style:'thin',color:{argb:WARN_FG}}, bottom:{style:'thin',color:{argb:WARN_FG}}, left:{style:'thin',color:{argb:WARN_FG}}, right:{style:'thin',color:{argb:WARN_FG}} }; summary.getRow(4).height = 52; summary.getRow(5).height = 14;
+  summary.mergeCells('A6:C6'); summary.getCell('A6').value = 'Contents'; summary.getCell('A6').font = { size: 14, bold: true, color: { argb: TITLE_FG } }; summary.getCell('A6').alignment = { horizontal:'left', vertical:'middle' }; summary.getRow(6).height = 28;
+  const tblHeader = summary.getRow(7); tblHeader.values = ['Category', 'Items', 'Sheet Name']; tblHeader.height = 26; tblHeader.eachCell(cell => { cell.font = { size: 11, bold: true, color: { argb: HEADER_FG } }; cell.fill = { type:'pattern', pattern:'solid', fgColor:{ argb: HEADER_BG } }; cell.alignment = { horizontal:'left', vertical:'middle', indent:1 }; cell.border = { bottom:{ style:'medium', color:{ argb: 'FF000000' } } }; });
 
-  /* ===== Summary sheet ===== */
-  const summary = workbook.addWorksheet('Summary', {
-    properties: { defaultRowHeight: 22, tabColor: { argb: 'FF000000' } },
-    views: [{ showGridLines: false }],
-  });
-  summary.getColumn(1).width = 32;
-  summary.getColumn(2).width = 16;
-  summary.getColumn(3).width = 16;
+  let grandTotal = 0; const catRows = [];
+  for (const key of ALL_STORES) { const cfg = COLLECTIONS[key]; const count = state.collections[key].length; grandTotal += count; catRows.push({ label: cfg.label, count }); }
+  catRows.forEach((c, idx) => { const row = summary.getRow(8 + idx); row.values = [c.label, c.count, c.label]; row.height = 22; row.eachCell(cell => { cell.font = { size: 11, name:'Calibri' }; cell.alignment = { horizontal:'left', vertical:'middle', indent:1 }; cell.border = { bottom:{ style:'hair', color:{ argb: ROW_BORDER } } }; if (idx % 2 === 1) cell.fill = { type:'pattern', pattern:'solid', fgColor:{ argb: ROW_ALT } }; }); row.getCell(2).font = { size: 11, bold: true, name:'Calibri' }; });
+  const grandRow = summary.getRow(8 + catRows.length); grandRow.values = ['Total', grandTotal, '']; grandRow.height = 26; grandRow.eachCell(cell => { cell.font = { size: 11, bold: true, name:'Calibri' }; cell.alignment = { horizontal:'left', vertical:'middle', indent:1 }; cell.border = { top:{ style:'thin', color:{ argb:'FF000000' } }, bottom:{ style:'double', color:{ argb:'FF000000' } } }; });
 
-  summary.mergeCells('A1:C1');
-  summary.getCell('A1').value = 'Vault Export';
-  summary.getCell('A1').font = { size: 22, bold: true, color: { argb: TITLE_FG } };
-  summary.getCell('A1').alignment = { horizontal: 'left', vertical: 'middle' };
-  summary.getRow(1).height = 46;
-
-  summary.mergeCells('A2:C2');
-  summary.getCell('A2').value = `Exported ${new Date().toLocaleString()}`;
-  summary.getCell('A2').font = { size: 11, color: { argb: SUB_FG } };
-  summary.getCell('A2').alignment = { horizontal: 'left', vertical: 'middle' };
-  summary.getRow(2).height = 22;
-  summary.getRow(3).height = 10;
-
-  summary.mergeCells('A4:C4');
-  const warnCell = summary.getCell('A4');
-  warnCell.value = '⚠  WARNING — This file contains DECRYPTED data. Anyone with access to it can read your passwords, account numbers, and notes. Store it securely, and delete it after use.';
-  warnCell.font = { size: 11, bold: true, color: { argb: WARN_FG } };
-  warnCell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: WARN_BG } };
-  warnCell.alignment = { horizontal: 'left', vertical: 'middle', wrapText: true, indent: 1 };
-  warnCell.border = {
-    top: { style: 'thin', color: { argb: WARN_FG } },
-    bottom: { style: 'thin', color: { argb: WARN_FG } },
-    left: { style: 'thin', color: { argb: WARN_FG } },
-    right: { style: 'thin', color: { argb: WARN_FG } },
-  };
-  summary.getRow(4).height = 52;
-  summary.getRow(5).height = 14;
-
-  summary.mergeCells('A6:C6');
-  summary.getCell('A6').value = 'Contents';
-  summary.getCell('A6').font = { size: 14, bold: true, color: { argb: TITLE_FG } };
-  summary.getCell('A6').alignment = { horizontal: 'left', vertical: 'middle' };
-  summary.getRow(6).height = 28;
-
-  const tblHeader = summary.getRow(7);
-  tblHeader.values = ['Category', 'Items', 'Sheet Name'];
-  tblHeader.height = 26;
-  tblHeader.eachCell(cell => {
-    cell.font = { size: 11, bold: true, color: { argb: HEADER_FG } };
-    cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: HEADER_BG } };
-    cell.alignment = { horizontal: 'left', vertical: 'middle', indent: 1 };
-    cell.border = { bottom: { style: 'medium', color: { argb: 'FF000000' } } };
-  });
-
-  let grandTotal = 0;
-  const catRows = [];
   for (const key of ALL_STORES) {
-    const cfg = COLLECTIONS[key];
-    const count = state.collections[key].length;
-    grandTotal += count;
-    catRows.push({ label: cfg.label, count });
-  }
-  catRows.forEach((c, idx) => {
-    const row = summary.getRow(8 + idx);
-    row.values = [c.label, c.count, c.label];
-    row.height = 22;
-    row.eachCell(cell => {
-      cell.font = { size: 11, name: 'Calibri' };
-      cell.alignment = { horizontal: 'left', vertical: 'middle', indent: 1 };
-      cell.border = { bottom: { style: 'hair', color: { argb: ROW_BORDER } } };
-      if (idx % 2 === 1) cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: ROW_ALT } };
-    });
-    row.getCell(2).font = { size: 11, bold: true, name: 'Calibri' };
-  });
-
-  const grandRow = summary.getRow(8 + catRows.length);
-  grandRow.values = ['Total', grandTotal, ''];
-  grandRow.height = 26;
-  grandRow.eachCell(cell => {
-    cell.font = { size: 11, bold: true, name: 'Calibri' };
-    cell.alignment = { horizontal: 'left', vertical: 'middle', indent: 1 };
-    cell.border = { top: { style: 'thin', color: { argb: 'FF000000' } }, bottom: { style: 'double', color: { argb: 'FF000000' } } };
-  });
-
-  /* ===== Per-collection sheets ===== */
-  for (const key of ALL_STORES) {
-    const cfg = COLLECTIONS[key];
-    const items = state.collections[key].slice();
+    const cfg = COLLECTIONS[key]; const items = state.collections[key].slice();
     const sortKey = cfg.sortField || 'title';
     items.sort((a, b) => (a[sortKey] || '').toLowerCase().localeCompare((b[sortKey] || '').toLowerCase()));
-
-    const sheet = workbook.addWorksheet(cfg.label, {
-      properties: { defaultRowHeight: 22, tabColor: { argb: 'FF6E6E73' } },
-      views: [{ state: 'frozen', ySplit: 1, showGridLines: false }],
-    });
-
+    const sheet = workbook.addWorksheet(cfg.label, { properties: { defaultRowHeight: 22, tabColor: { argb: 'FF6E6E73' } }, views: [{ state:'frozen', ySplit:1, showGridLines:false }] });
     const cols = [];
-    cfg.fields.forEach(field => {
-      const meta = FIELD_META[field];
-      const isWrap = field === 'notes' || field === 'body';
-      const isMono = ['email','password','username','phone','number','accountNumber','countryCode'].includes(field);
-      cols.push({ key: field, header: meta ? meta.label : field, isWrap, isMono });
-    });
-    cols.push({ key: '__createdAt', header: 'Created', isDate: true });
-    cols.push({ key: '__updatedAt', header: 'Updated', isDate: true });
-
-    const headerRow = sheet.getRow(1);
-    headerRow.height = 28;
-    cols.forEach((col, idx) => {
-      const cell = headerRow.getCell(idx + 1);
-      cell.value = col.header;
-      cell.font = { size: 11, bold: true, color: { argb: HEADER_FG } };
-      cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: HEADER_BG } };
-      cell.alignment = { horizontal: 'left', vertical: 'middle', indent: 1 };
-      cell.border = { bottom: { style: 'medium', color: { argb: 'FF000000' } } };
-    });
-
-    if (items.length === 0) {
-      sheet.mergeCells(2, 1, 2, cols.length);
-      const emptyCell = sheet.getCell(2, 1);
-      emptyCell.value = `No ${cfg.label.toLowerCase()} saved yet`;
-      emptyCell.font = { size: 11, italic: true, color: { argb: MUTED_FG } };
-      emptyCell.alignment = { horizontal: 'center', vertical: 'middle' };
-      sheet.getRow(2).height = 44;
-    } else {
+    cfg.fields.forEach(field => { const meta = FIELD_META[field]; const isWrap = field === 'notes' || field === 'body'; const isMono = ['email','password','username','phone','number','accountNumber','countryCode'].includes(field); cols.push({ key: field, header: meta ? meta.label : field, isWrap, isMono }); });
+    cols.push({ key: '__createdAt', header: 'Created', isDate: true }); cols.push({ key: '__updatedAt', header: 'Updated', isDate: true });
+    const headerRow = sheet.getRow(1); headerRow.height = 28;
+    cols.forEach((col, idx) => { const cell = headerRow.getCell(idx + 1); cell.value = col.header; cell.font = { size: 11, bold: true, color: { argb: HEADER_FG } }; cell.fill = { type:'pattern', pattern:'solid', fgColor:{ argb: HEADER_BG } }; cell.alignment = { horizontal:'left', vertical:'middle', indent:1 }; cell.border = { bottom:{ style:'medium', color:{ argb:'FF000000' } } }; });
+    if (items.length === 0) { sheet.mergeCells(2, 1, 2, cols.length); const emptyCell = sheet.getCell(2, 1); emptyCell.value = `No ${cfg.label.toLowerCase()} saved yet`; emptyCell.font = { size: 11, italic: true, color: { argb: MUTED_FG } }; emptyCell.alignment = { horizontal:'center', vertical:'middle' }; sheet.getRow(2).height = 44; }
+    else {
       items.forEach((item, rowIdx) => {
-        const row = sheet.getRow(rowIdx + 2);
-        row.height = 22;
+        const row = sheet.getRow(rowIdx + 2); row.height = 22;
         cols.forEach((col, colIdx) => {
-          const cell = row.getCell(colIdx + 1);
-          let val;
+          const cell = row.getCell(colIdx + 1); let val;
           if (col.key === '__createdAt') val = item.createdAt ? new Date(item.createdAt) : null;
           else if (col.key === '__updatedAt') val = item.updatedAt ? new Date(item.updatedAt) : null;
           else val = item[col.key] || '';
-          cell.value = val;
-          cell.font = { size: 10, name: col.isMono ? 'Consolas' : 'Calibri' };
-          cell.alignment = { horizontal: 'left', vertical: 'middle', wrapText: col.isWrap, indent: 1 };
+          cell.value = val; cell.font = { size: 10, name: col.isMono ? 'Consolas' : 'Calibri' };
+          cell.alignment = { horizontal:'left', vertical:'middle', wrapText: col.isWrap, indent:1 };
           if (col.isDate && val instanceof Date) cell.numFmt = 'yyyy-mm-dd hh:mm';
-          cell.border = { bottom: { style: 'hair', color: { argb: ROW_BORDER } } };
-          if (rowIdx % 2 === 1) cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: ROW_ALT } };
+          cell.border = { bottom:{ style:'hair', color:{ argb: ROW_BORDER } } };
+          if (rowIdx % 2 === 1) cell.fill = { type:'pattern', pattern:'solid', fgColor:{ argb: ROW_ALT } };
         });
         let maxLines = 1;
-        cols.forEach(c => {
-          if (c.isWrap && item[c.key]) {
-            const text = String(item[c.key]);
-            const lineCount = text.split('\n').length + Math.floor(text.length / 60);
-            if (lineCount > maxLines) maxLines = lineCount;
-          }
-        });
+        cols.forEach(c => { if (c.isWrap && item[c.key]) { const text = String(item[c.key]); const lineCount = text.split('\n').length + Math.floor(text.length / 60); if (lineCount > maxLines) maxLines = lineCount; } });
         if (maxLines > 1) row.height = Math.min(maxLines * 15 + 8, 240);
       });
-
       sheet.autoFilter = { from: { row: 1, column: 1 }, to: { row: 1, column: cols.length } };
     }
-
-    cols.forEach((col, idx) => {
-      let maxLen = String(col.header).length;
-      items.forEach(item => {
-        let val;
-        if (col.key === '__createdAt' || col.key === '__updatedAt') val = '2024-01-01 00:00';
-        else val = String(item[col.key] || '');
-        const firstLineLen = val.split('\n')[0].length;
-        if (firstLineLen > maxLen) maxLen = firstLineLen;
-      });
-      let width;
-      if (col.isWrap) width = Math.min(Math.max(maxLen + 2, 30), 70);
-      else if (col.isMono) width = Math.min(Math.max(maxLen + 3, 16), 44);
-      else width = Math.min(Math.max(maxLen + 4, 14), 40);
-      sheet.getColumn(idx + 1).width = width;
-    });
+    cols.forEach((col, idx) => { let maxLen = String(col.header).length; items.forEach(item => { let val; if (col.key === '__createdAt' || col.key === '__updatedAt') val = '2024-01-01 00:00'; else val = String(item[col.key] || ''); const firstLineLen = val.split('\n')[0].length; if (firstLineLen > maxLen) maxLen = firstLineLen; }); let width; if (col.isWrap) width = Math.min(Math.max(maxLen + 2, 30), 70); else if (col.isMono) width = Math.min(Math.max(maxLen + 3, 16), 44); else width = Math.min(Math.max(maxLen + 4, 14), 40); sheet.getColumn(idx + 1).width = width; });
   }
 
   const buffer = await workbook.xlsx.writeBuffer();
   const blob = new Blob([buffer], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
   const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = `vault-export-${new Date().toISOString().slice(0, 10)}.xlsx`;
+  const a = document.createElement('a'); a.href = url; a.download = `vault-export-${new Date().toISOString().slice(0, 10)}.xlsx`;
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 2000);
   return true;
@@ -1855,27 +1028,10 @@ async function exportExcel() {
 function openExcelExportConfirm() {
   const total = ALL_STORES.reduce((sum, k) => sum + state.collections[k].length, 0);
   if (total === 0) { toast('No data to export'); return; }
-  const modal = openModal(`
-    <div class="modal confirm-modal">
-      <h2 class="confirm-title">Export to Excel?</h2>
-      <p class="confirm-text">This creates an <strong>.xlsx</strong> file with all <strong>${total}</strong> saved item${total === 1 ? '' : 's'} — including <strong style="color:var(--danger)">decrypted passwords</strong>, account numbers, and notes.<br><br>Anyone who opens the file can read everything. Keep it secure and delete it when you're done.</p>
-      <div class="modal-actions">
-        <button class="btn" data-act="close-modal">Cancel</button>
-        <button class="btn btn-primary" id="excelExportConfirmBtn">${ICON.excel}<span>Export</span></button>
-      </div>
-    </div>`);
+  const modal = openModal(`<div class="modal confirm-modal"><h2 class="confirm-title">Export to Excel?</h2><p class="confirm-text">This creates an <strong>.xlsx</strong> file with all <strong>${total}</strong> saved item${total === 1 ? '' : 's'} — including <strong style="color:var(--danger)">decrypted passwords</strong>, account numbers, and notes.<br><br>Anyone who opens the file can read everything. Keep it secure and delete it when you're done.</p><div class="modal-actions"><button class="btn" data-act="close-modal">Cancel</button><button class="btn btn-primary" id="excelExportConfirmBtn">${ICON.excel}<span>Export</span></button></div></div>`);
   modal.querySelector('#excelExportConfirmBtn').addEventListener('click', async () => {
-    const btn = modal.querySelector('#excelExportConfirmBtn');
-    btn.disabled = true; btn.innerHTML = 'Generating…';
-    try {
-      await exportExcel();
-      closeModal(modal);
-      toast('Excel file downloaded');
-    } catch (err) {
-      console.error(err);
-      closeModal(modal);
-      toast('Export failed: ' + (err.message || 'unknown'));
-    }
+    const btn = modal.querySelector('#excelExportConfirmBtn'); btn.disabled = true; btn.innerHTML = 'Generating…';
+    try { await exportExcel(); closeModal(modal); toast('Excel file downloaded'); } catch (err) { console.error(err); closeModal(modal); toast('Export failed: ' + (err.message || 'unknown')); }
   });
 }
 
@@ -1887,123 +1043,21 @@ function settingsView() {
   const total = ALL_STORES.reduce((sum, k) => sum + state.collections[k].length, 0);
   const lastSyncText = lastSyncAt ? `Last synced ${timeAgo(lastSyncAt)}` : 'Never synced';
   const pending = state.tombstones.length;
-
   return `
-    <div class="page-head">
-      <div>
-        <h1 class="page-title">Settings</h1>
-        <p class="page-sub">Security, appearance and backups.</p>
-      </div>
-    </div>
-
-    <div class="settings-group">
-      <h2>Appearance</h2>
-      <div class="settings-card">
-        <div class="setting-row">
-          <span class="detail-ic">${theme === 'dark' ? ICON.moon : ICON.sun}</span>
-          <div class="spacer"><div class="setting-title">Theme</div><div class="setting-sub">Switch between light and dark mode</div></div>
-          <div class="segmented">
-            <button data-act="set-theme" data-theme="light" class="${theme === 'light' ? 'active' : ''}">Light</button>
-            <button data-act="set-theme" data-theme="dark" class="${theme === 'dark' ? 'active' : ''}">Dark</button>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="settings-group">
-      <h2>Security</h2>
-      <div class="settings-card">
-        <button class="setting-row clickable" data-act="change-pw">
-          <span class="detail-ic">${ICON.key}</span>
-          <div class="spacer"><div class="setting-title">Change master password</div><div class="setting-sub">Re-encrypts your entire vault and migrates cloud data</div></div>
-          ${ICON.chevronR}
-        </button>
-        <button class="setting-row clickable" data-act="lock">
-          <span class="detail-ic">${ICON.lock}</span>
-          <div class="spacer"><div class="setting-title">Lock vault</div><div class="setting-sub">Require the master password again</div></div>
-          ${ICON.chevronR}
-        </button>
-      </div>
-    </div>
-
-    <div class="settings-group">
-      <h2>Cloud Sync</h2>
-      <div class="settings-card">
-        <button class="setting-row clickable" data-act="cloud-sync">
-          <span class="detail-ic">${ICON.sync}</span>
-          <div class="spacer">
-            <div class="setting-title">Sync now</div>
-            <div class="setting-sub">${lastSyncText}${pending > 0 ? ` · ${pending} pending delete${pending === 1 ? '' : 's'}` : ''}</div>
-          </div>
-          ${ICON.chevronR}
-        </button>
-        <div class="setting-row">
-          <span class="detail-ic">${ICON.cloud}</span>
-          <div class="spacer">
-            <div class="setting-title">Auto-sync</div>
-            <div class="setting-sub">Every 30s + after every change + on focus</div>
-          </div>
-          <div class="segmented">
-            <button data-act="auto-sync" data-val="off" class="${!state.autoSync ? 'active' : ''}">Off</button>
-            <button data-act="auto-sync" data-val="on" class="${state.autoSync ? 'active' : ''}">On</button>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="settings-group">
-      <h2>Backup</h2>
-      <div class="settings-card">
-        <button class="setting-row clickable" data-act="export-excel">
-          <span class="detail-ic">${ICON.excel}</span>
-          <div class="spacer"><div class="setting-title">Export to Excel (.xlsx)</div><div class="setting-sub">${total} item${total === 1 ? '' : 's'} · categorized · formatted</div></div>
-          ${ICON.chevronR}
-        </button>
-        <button class="setting-row clickable" data-act="export">
-          <span class="detail-ic">${ICON.download}</span>
-          <div class="spacer"><div class="setting-title">Export encrypted backup</div><div class="setting-sub">${total} item${total === 1 ? '' : 's'} · AES-256-GCM</div></div>
-          ${ICON.chevronR}
-        </button>
-        <button class="setting-row clickable" data-act="import">
-          <span class="detail-ic">${ICON.upload}</span>
-          <div class="spacer"><div class="setting-title">Restore from backup file</div><div class="setting-sub">Merge encrypted items into this vault</div></div>
-          ${ICON.chevronR}
-        </button>
-      </div>
-    </div>
-
-    <div class="settings-group">
-      <h2>Danger Zone</h2>
-      <div class="settings-card">
-        <button class="setting-row clickable" data-act="wipe">
-          <span class="detail-ic">${ICON.trash}</span>
-          <div class="spacer"><div class="setting-title" style="color:var(--danger)">Delete all data</div><div class="setting-sub">Removes every saved item locally and from cloud. This cannot be undone.</div></div>
-        </button>
-      </div>
-    </div>
-
-    <p class="settings-foot">Vault stored locally with IndexedDB · Cloud sync stores only AES-256-GCM ciphertext.</p>
-  `;
+    <div class="page-head"><div><h1 class="page-title">Settings</h1><p class="page-sub">Security, appearance and backups.</p></div></div>
+    <div class="settings-group"><h2>Appearance</h2><div class="settings-card"><div class="setting-row"><span class="detail-ic">${theme === 'dark' ? ICON.moon : ICON.sun}</span><div class="spacer"><div class="setting-title">Theme</div><div class="setting-sub">Switch between light and dark mode</div></div><div class="segmented"><button data-act="set-theme" data-theme="light" class="${theme === 'light' ? 'active' : ''}">Light</button><button data-act="set-theme" data-theme="dark" class="${theme === 'dark' ? 'active' : ''}">Dark</button></div></div></div></div>
+    <div class="settings-group"><h2>Security</h2><div class="settings-card"><button class="setting-row clickable" data-act="change-pw"><span class="detail-ic">${ICON.key}</span><div class="spacer"><div class="setting-title">Change master password</div><div class="setting-sub">Re-encrypts your entire vault and migrates cloud data</div></div>${ICON.chevronR}</button><button class="setting-row clickable" data-act="lock"><span class="detail-ic">${ICON.lock}</span><div class="spacer"><div class="setting-title">Lock vault</div><div class="setting-sub">Require the master password again</div></div>${ICON.chevronR}</button></div></div>
+    <div class="settings-group"><h2>Cloud Sync</h2><div class="settings-card"><button class="setting-row clickable" data-act="cloud-sync"><span class="detail-ic">${ICON.sync}</span><div class="spacer"><div class="setting-title">Sync now</div><div class="setting-sub">${lastSyncText}${pending > 0 ? ` · ${pending} pending delete${pending === 1 ? '' : 's'}` : ''}</div></div>${ICON.chevronR}</button><div class="setting-row"><span class="detail-ic">${ICON.cloud}</span><div class="spacer"><div class="setting-title">Auto-sync</div><div class="setting-sub">Every 30s + after every change + on focus</div></div><div class="segmented"><button data-act="auto-sync" data-val="off" class="${!state.autoSync ? 'active' : ''}">Off</button><button data-act="auto-sync" data-val="on" class="${state.autoSync ? 'active' : ''}">On</button></div></div></div></div>
+    <div class="settings-group"><h2>Backup</h2><div class="settings-card"><button class="setting-row clickable" data-act="export-excel"><span class="detail-ic">${ICON.excel}</span><div class="spacer"><div class="setting-title">Export to Excel (.xlsx)</div><div class="setting-sub">${total} item${total === 1 ? '' : 's'} · categorized · formatted</div></div>${ICON.chevronR}</button><button class="setting-row clickable" data-act="export"><span class="detail-ic">${ICON.download}</span><div class="spacer"><div class="setting-title">Export encrypted backup</div><div class="setting-sub">${total} item${total === 1 ? '' : 's'} · AES-256-GCM</div></div>${ICON.chevronR}</button><button class="setting-row clickable" data-act="import"><span class="detail-ic">${ICON.upload}</span><div class="spacer"><div class="setting-title">Restore from backup file</div><div class="setting-sub">Merge encrypted items into this vault</div></div>${ICON.chevronR}</button></div></div>
+    <div class="settings-group"><h2>Danger Zone</h2><div class="settings-card"><button class="setting-row clickable" data-act="wipe"><span class="detail-ic">${ICON.trash}</span><div class="spacer"><div class="setting-title" style="color:var(--danger)">Delete all data</div><div class="setting-sub">Removes every saved item locally and from cloud. This cannot be undone.</div></div></button></div></div>
+    <p class="settings-foot">Vault stored locally with IndexedDB · Cloud sync stores only AES-256-GCM ciphertext.</p>`;
 }
 
 /* ============================================================
-   CHANGE MASTER PASSWORD — with cloud migration
+   CHANGE MASTER PASSWORD — FIXED (verify against LOCAL metadata)
    ============================================================ */
 function openChangePassword() {
-  const modal = openModal(`
-    <div class="modal form-modal">
-      <div class="modal-head"><h2>Change master password</h2><button class="icon-btn" data-act="close-modal" aria-label="Close">${ICON.x}</button></div>
-      <form id="changePwForm" autocomplete="off">
-        <div class="field"><label for="cp_current">Current password</label><div class="input-wrap">${ICON.lock}<input type="password" id="cp_current" placeholder="Current master password" autocomplete="current-password"></div></div>
-        <div class="field"><label for="cp_new">New password</label><div class="input-wrap">${ICON.key}<input type="password" id="cp_new" placeholder="At least 4 characters" autocomplete="new-password"></div></div>
-        <div class="field"><label for="cp_confirm">Confirm new password</label><div class="input-wrap">${ICON.check}<input type="password" id="cp_confirm" placeholder="Repeat new password" autocomplete="new-password"></div></div>
-        <div class="lock-error" id="cpError"></div>
-        <div class="modal-actions">
-          <button type="button" class="btn" data-act="close-modal">Cancel</button>
-          <button type="submit" class="btn btn-primary" id="cpSubmit">Update Password</button>
-        </div>
-      </form>
-    </div>`);
+  const modal = openModal(`<div class="modal form-modal"><div class="modal-head"><h2>Change master password</h2><button class="icon-btn" data-act="close-modal" aria-label="Close">${ICON.x}</button></div><form id="changePwForm" autocomplete="off"><div class="field"><label for="cp_current">Current password</label><div class="input-wrap">${ICON.lock}<input type="password" id="cp_current" placeholder="Current master password" autocomplete="current-password"></div></div><div class="field"><label for="cp_new">New password</label><div class="input-wrap">${ICON.key}<input type="password" id="cp_new" placeholder="At least 4 characters" autocomplete="new-password"></div></div><div class="field"><label for="cp_confirm">Confirm new password</label><div class="input-wrap">${ICON.check}<input type="password" id="cp_confirm" placeholder="Repeat new password" autocomplete="new-password"></div></div><div class="lock-error" id="cpError"></div><div class="modal-actions"><button type="button" class="btn" data-act="close-modal">Cancel</button><button type="submit" class="btn btn-primary" id="cpSubmit">Update Password</button></div></form></div>`);
   const form = modal.querySelector('#changePwForm');
   const errEl = modal.querySelector('#cpError');
   const btn = modal.querySelector('#cpSubmit');
@@ -2022,35 +1076,36 @@ function openChangePassword() {
     stopAutoSync();
 
     try {
-      // Verify current password
+      // Verify current password against LOCAL vault metadata (not derived vaultId)
       const localVault = await idbGet('meta', 'vault');
-      const oldKey = await deriveKey(current, unb64(localVault.salt), localVault.iters);
-      const v = await decryptObj(oldKey, localVault.verifier);
-      if (v.magic !== VERIFIER_MAGIC) throw new Error('bad');
+      if (!localVault) throw new Error('No vault found');
 
-      // Derive old and new vault IDs
-      const oldVaultId = await deriveVaultId(current);
-      const newVaultId = await deriveVaultId(next);
-
-      if (oldVaultId !== state.vaultId) {
-        throw new Error('Current password does not match this vault');
+      try {
+        const oldKey = await deriveKey(current, unb64(localVault.salt), localVault.iters);
+        const v = await decryptObj(oldKey, localVault.verifier);
+        if (v.magic !== VERIFIER_MAGIC) throw new Error('bad');
+      } catch {
+        throw new Error('bad');
       }
 
+      // Determine old vaultId for cleanup
+      const oldVaultId = localVault.vaultId || state.vaultId || await deriveVaultId(current);
+      // New vaultId derived from new password
+      const newVaultId = await deriveVaultId(next);
+
       // Check if new password is already used for another vault
-      if (navigator.onLine) {
+      if (navigator.onLine && newVaultId !== oldVaultId) {
         try {
           const client = await cloudClient();
           const { data } = await client.from('vault_meta').select('id').eq('id', newVaultId).maybeSingle();
-          if (data) {
-            throw new Error('The new password is already used for another vault');
-          }
+          if (data) throw new Error('The new password is already used for another vault');
         } catch (err) {
           if (err.message.includes('already used')) throw err;
           console.warn('Could not check new password availability:', err);
         }
       }
 
-      // Generate new key
+      // Generate new key + verifier
       const salt = crypto.getRandomValues(new Uint8Array(16));
       const newKey = await deriveKey(next, salt, ITERATIONS);
       const verifier = await encryptObj(newKey, { magic: VERIFIER_MAGIC });
@@ -2065,13 +1120,9 @@ function openChangePassword() {
         }
       }
 
-      // Save new vault metadata
+      // Save new vault metadata with NEW vaultId
       await idbPut('meta', {
-        key: 'vault',
-        salt: b64(salt),
-        iters: ITERATIONS,
-        verifier,
-        vaultId: newVaultId,
+        key: 'vault', salt: b64(salt), iters: ITERATIONS, verifier, vaultId: newVaultId,
       });
 
       state.key = newKey;
@@ -2084,8 +1135,8 @@ function openChangePassword() {
           for (const t of state.tombstones) await idbDel('tombstones', t.id);
           state.tombstones = [];
 
-          // Delete old vault from cloud (best effort)
-          if (oldVaultId !== newVaultId) {
+          // Delete old vault from cloud
+          if (oldVaultId && oldVaultId !== newVaultId) {
             try {
               const client = await cloudClient();
               await client.from('vault_items').delete().eq('vault_id', oldVaultId);
@@ -2096,18 +1147,14 @@ function openChangePassword() {
           lastSyncAt = Date.now();
           try { localStorage.setItem('pam-last-sync', String(lastSyncAt)); } catch {}
           updateSyncIndicator('idle');
-        } catch (e) {
-          console.warn('Post-password-change cloud push failed:', e);
-          // Local password is changed but cloud sync failed
-          // User can retry sync — vault will push to new ID
-        }
+        } catch (e) { console.warn('Post-password-change cloud push failed:', e); }
       }
 
       closeAllModals();
       toast('Master password updated');
       if (state.autoSync) startAutoSync();
     } catch (err) {
-      errEl.textContent = err.message === 'bad' || err.message.includes('Incorrect')
+      errEl.textContent = (err.message === 'bad' || err.message.includes('Incorrect'))
         ? 'Current password is incorrect.'
         : (err.message || 'Could not update password.');
       btn.disabled = false; btn.textContent = 'Update Password';
@@ -2122,18 +1169,11 @@ function openChangePassword() {
 async function exportBackup() {
   try {
     const vault = await idbGet('meta', 'vault');
-    const payload = {
-      app: 'personal-account-manager', version: 3, exportedAt: new Date().toISOString(),
-      vault: { salt: vault.salt, iters: vault.iters, verifier: vault.verifier }, collections: {},
-    };
-    for (const storeName of ALL_STORES) {
-      const rows = await idbAll(storeName);
-      payload.collections[storeName] = rows.map(r => ({ id: r.id, createdAt: r.createdAt, updatedAt: r.updatedAt, blob: r.blob }));
-    }
-    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    const payload = { app:'personal-account-manager', version:3, exportedAt:new Date().toISOString(), vault:{ salt:vault.salt, iters:vault.iters, verifier:vault.verifier }, collections:{} };
+    for (const storeName of ALL_STORES) { const rows = await idbAll(storeName); payload.collections[storeName] = rows.map(r => ({ id:r.id, createdAt:r.createdAt, updatedAt:r.updatedAt, blob:r.blob })); }
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type:'application/json' });
     const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url; a.download = `vault-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    const a = document.createElement('a'); a.href = url; a.download = `vault-backup-${new Date().toISOString().slice(0, 10)}.json`;
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
     toast('Encrypted backup exported');
@@ -2141,9 +1181,7 @@ async function exportBackup() {
 }
 
 async function handleImportFile(file) {
-  let payload;
-  try { payload = JSON.parse(await file.text()); }
-  catch { toast('Invalid backup file'); return; }
+  let payload; try { payload = JSON.parse(await file.text()); } catch { toast('Invalid backup file'); return; }
   if (!payload || payload.app !== 'personal-account-manager' || !payload.vault) { toast('Invalid backup file'); return; }
   let colls = payload.collections;
   if (!colls && Array.isArray(payload.accounts)) colls = { accounts: payload.accounts };
@@ -2154,40 +1192,25 @@ async function handleImportFile(file) {
 function openImportPasswordModal(payload, colls) {
   const total = Object.values(colls).reduce((sum, arr) => sum + (Array.isArray(arr) ? arr.length : 0), 0);
   const breakdown = Object.keys(colls).filter(k => COLLECTIONS[k] && Array.isArray(colls[k]) && colls[k].length).map(k => `${colls[k].length} ${COLLECTIONS[k].label.toLowerCase()}`).join(' · ') || '0 items';
-  const modal = openModal(`
-    <div class="modal form-modal">
-      <div class="modal-head"><h2>Restore backup</h2><button class="icon-btn" data-act="close-modal" aria-label="Close">${ICON.x}</button></div>
-      <p class="confirm-text">Enter the master password that was used when this backup was created. ${total} item${total === 1 ? '' : 's'} will be merged into your current vault.<br><span style="color:var(--text-3);font-size:12.5px;">${esc(breakdown)}</span></p>
-      <div class="field"><label for="importPw">Backup master password</label><div class="input-wrap">${ICON.lock}<input type="password" id="importPw" placeholder="Master password" autocomplete="off"></div></div>
-      <div class="lock-error" id="importError"></div>
-      <div class="modal-actions"><button class="btn" data-act="close-modal">Cancel</button><button class="btn btn-primary" id="importConfirm">Restore</button></div>
-    </div>`);
-  const input = modal.querySelector('#importPw');
-  const errEl = modal.querySelector('#importError');
-  const btn = modal.querySelector('#importConfirm');
+  const modal = openModal(`<div class="modal form-modal"><div class="modal-head"><h2>Restore backup</h2><button class="icon-btn" data-act="close-modal" aria-label="Close">${ICON.x}</button></div><p class="confirm-text">Enter the master password that was used when this backup was created. ${total} item${total === 1 ? '' : 's'} will be merged into your current vault.<br><span style="color:var(--text-3);font-size:12.5px;">${esc(breakdown)}</span></p><div class="field"><label for="importPw">Backup master password</label><div class="input-wrap">${ICON.lock}<input type="password" id="importPw" placeholder="Master password" autocomplete="off"></div></div><div class="lock-error" id="importError"></div><div class="modal-actions"><button class="btn" data-act="close-modal">Cancel</button><button class="btn btn-primary" id="importConfirm">Restore</button></div></div>`);
+  const input = modal.querySelector('#importPw'); const errEl = modal.querySelector('#importError'); const btn = modal.querySelector('#importConfirm');
   setTimeout(() => input.focus(), 160);
   const doImport = async () => {
-    errEl.textContent = '';
-    const pw = input.value;
+    errEl.textContent = ''; const pw = input.value;
     if (!pw) { errEl.textContent = 'Enter the backup password.'; return; }
     btn.disabled = true; btn.textContent = 'Restoring…';
     try {
       const backupKey = await deriveKey(pw, unb64(payload.vault.salt), payload.vault.iters || ITERATIONS);
-      try { const v = await decryptObj(backupKey, payload.vault.verifier); if (v.magic !== VERIFIER_MAGIC) throw new Error('bad'); }
-      catch { throw new Error('Incorrect backup password'); }
+      try { const v = await decryptObj(backupKey, payload.vault.verifier); if (v.magic !== VERIFIER_MAGIC) throw new Error('bad'); } catch { throw new Error('Incorrect backup password'); }
       let restored = 0;
       for (const storeKey of Object.keys(colls)) {
-        const cfg = COLLECTIONS[storeKey];
-        if (!cfg || !Array.isArray(colls[storeKey])) continue;
+        const cfg = COLLECTIONS[storeKey]; if (!cfg || !Array.isArray(colls[storeKey])) continue;
         for (const row of colls[storeKey]) {
           try {
             const data = await decryptObj(backupKey, row.blob);
-            const now = Date.now();
-            const item = { id: uid(), createdAt: row.createdAt || now, updatedAt: now };
+            const now = Date.now(); const item = { id: uid(), createdAt: row.createdAt || now, updatedAt: now };
             cfg.fields.forEach(f => { item[f] = data[f] || ''; });
-            await persistItem(storeKey, item);
-            state.collections[storeKey].push(item);
-            restored++;
+            await persistItem(storeKey, item); state.collections[storeKey].push(item); restored++;
           } catch (e) { console.warn('Skipping undecryptable backup record', e); }
         }
       }
@@ -2201,23 +1224,14 @@ function openImportPasswordModal(payload, colls) {
   input.addEventListener('keydown', (e) => { if (e.key === 'Enter') doImport(); });
 }
 
-/* ============================================================
-   WIPE
-   ============================================================ */
 function confirmWipe() {
   const total = ALL_STORES.reduce((sum, k) => sum + state.collections[k].length, 0);
-  const modal = openModal(`
-    <div class="modal confirm-modal">
-      <h2 class="confirm-title">Delete all data?</h2>
-      <p class="confirm-text">All ${total} saved item${total === 1 ? '' : 's'} will be permanently erased from this device and from the cloud. Your master password stays the same.</p>
-      <div class="modal-actions"><button class="btn" data-act="close-modal">Cancel</button><button class="btn btn-danger" id="wipeConfirmBtn">${ICON.trash}<span>Delete Everything</span></button></div>
-    </div>`);
+  const modal = openModal(`<div class="modal confirm-modal"><h2 class="confirm-title">Delete all data?</h2><p class="confirm-text">All ${total} saved item${total === 1 ? '' : 's'} will be permanently erased from this device and from the cloud. Your master password stays the same.</p><div class="modal-actions"><button class="btn" data-act="close-modal">Cancel</button><button class="btn btn-danger" id="wipeConfirmBtn">${ICON.trash}<span>Delete Everything</span></button></div></div>`);
   modal.querySelector('#wipeConfirmBtn').addEventListener('click', async () => {
     for (const storeName of ALL_STORES) await idbClear(storeName);
     await idbClear('tombstones');
     for (const key of ALL_STORES) state.collections[key] = [];
-    state.tombstones = [];
-    state.revealed.clear();
+    state.tombstones = []; state.revealed.clear();
     await cloudDeleteAll();
     closeAllModals(); render(); toast('All data deleted');
   });
@@ -2227,84 +1241,35 @@ function confirmWipe() {
    GLOBAL EVENTS
    ============================================================ */
 document.addEventListener('click', async (e) => {
-  const el = e.target.closest('[data-act]');
-  if (!el) return;
-  const act = el.dataset.act;
-  const id = el.dataset.id;
-  const coll = el.dataset.coll;
-
+  const el = e.target.closest('[data-act]'); if (!el) return;
+  const act = el.dataset.act; const id = el.dataset.id; const coll = el.dataset.coll;
   switch (act) {
-    case 'nav':
-      state.view = el.dataset.view;
-      if (state.filters[state.view]) { state.filters[state.view].query = ''; state.filters[state.view].filter = 'all'; }
-      render();
-      break;
+    case 'nav': state.view = el.dataset.view; if (state.filters[state.view]) { state.filters[state.view].query = ''; state.filters[state.view].filter = 'all'; } render(); break;
     case 'quick-add': openQuickAdd(); break;
     case 'add': openItemForm(coll || state.view, null); break;
     case 'open': openDetail(coll || state.view, id); break;
     case 'menu': e.stopPropagation(); openCardMenu(el, coll || state.view, id); break;
-    case 'copy': {
-      e.stopPropagation();
-      const c = coll || state.view;
-      const item = state.collections[c]?.find(x => x.id === id);
-      const field = el.dataset.field;
-      if (!item || !item[field]) { toast('Nothing to copy'); break; }
-      const ok = await copyText(item[field]);
-      toast(ok ? `${FIELD_META[field].label} copied` : 'Copy failed');
-      break;
-    }
-    case 'peek': {
-      e.stopPropagation();
-      const c = coll || state.view;
-      if (state.revealed.has(id)) state.revealed.delete(id); else state.revealed.add(id);
-      renderGrid(c);
-      break;
-    }
-    case 'peek-detail': {
-      const c = coll || state.view;
-      const item = state.collections[c]?.find(x => x.id === id);
-      if (!item) break;
-      const row = el.closest('.detail-row');
-      const valEl = row.querySelector('.detail-val');
-      if (state.revealed.has(id)) { state.revealed.delete(id); valEl.textContent = '••••••••'; el.innerHTML = ICON.eye; }
-      else { state.revealed.add(id); valEl.textContent = item.password || ''; el.innerHTML = ICON.eyeOff; }
-      break;
-    }
+    case 'copy': { e.stopPropagation(); const c = coll || state.view; const item = state.collections[c]?.find(x => x.id === id); const field = el.dataset.field; if (!item || !item[field]) { toast('Nothing to copy'); break; } const ok = await copyText(item[field]); toast(ok ? `${FIELD_META[field].label} copied` : 'Copy failed'); break; }
+    case 'peek': { e.stopPropagation(); const c = coll || state.view; if (state.revealed.has(id)) state.revealed.delete(id); else state.revealed.add(id); renderGrid(c); break; }
+    case 'peek-detail': { const c = coll || state.view; const item = state.collections[c]?.find(x => x.id === id); if (!item) break; const row = el.closest('.detail-row'); const valEl = row.querySelector('.detail-val'); if (state.revealed.has(id)) { state.revealed.delete(id); valEl.textContent = '••••••••'; el.innerHTML = ICON.eye; } else { state.revealed.add(id); valEl.textContent = item.password || ''; el.innerHTML = ICON.eyeOff; } break; }
     case 'edit': closeAllModals(); openItemForm(coll || state.view, id); break;
     case 'duplicate': duplicateItem(coll || state.view, id); break;
     case 'delete': confirmDeleteItem(coll || state.view, id); break;
     case 'close-modal': { const bd = el.closest('.modal-backdrop'); closeModal(bd); break; }
     case 'lock': lockVault(); break;
     case 'toggle-theme': toggleTheme(); if (state.view === 'settings') render(); break;
-    case 'set-theme': {
-      const theme = el.dataset.theme;
-      applyTheme(theme);
-      document.querySelectorAll('[data-act="set-theme"]').forEach(b => b.classList.toggle('active', b.dataset.theme === theme));
-      break;
-    }
+    case 'set-theme': { const theme = el.dataset.theme; applyTheme(theme); document.querySelectorAll('[data-act="set-theme"]').forEach(b => b.classList.toggle('active', b.dataset.theme === theme)); break; }
     case 'change-pw': openChangePassword(); break;
     case 'export': exportBackup(); break;
     case 'export-excel': openExcelExportConfirm(); break;
     case 'import': document.getElementById('importFile').click(); break;
     case 'wipe': confirmWipe(); break;
     case 'cloud-sync': await cloudSync(false); break;
-    case 'auto-sync': {
-      const val = el.dataset.val === 'on';
-      await saveAutoSyncPref(val);
-      document.querySelectorAll('[data-act="auto-sync"]').forEach(b => b.classList.toggle('active', (b.dataset.val === 'on') === val));
-      if (val) { startAutoSync(); cloudSync(true); }
-      else { stopAutoSync(); }
-      break;
-    }
+    case 'auto-sync': { const val = el.dataset.val === 'on'; await saveAutoSyncPref(val); document.querySelectorAll('[data-act="auto-sync"]').forEach(b => b.classList.toggle('active', (b.dataset.val === 'on') === val)); if (val) { startAutoSync(); cloudSync(true); } else { stopAutoSync(); } break; }
   }
 });
 
-document.getElementById('importFile').addEventListener('change', async (e) => {
-  const file = e.target.files && e.target.files[0];
-  e.target.value = '';
-  if (!file) return;
-  await handleImportFile(file);
-});
+document.getElementById('importFile').addEventListener('change', async (e) => { const file = e.target.files && e.target.files[0]; e.target.value = ''; if (!file) return; await handleImportFile(file); });
 
 /* ============================================================
    BOOT
@@ -2314,10 +1279,7 @@ async function boot() {
   const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
   applyTheme(savedTheme || (prefersDark ? 'dark' : 'light'));
 
-  try {
-    const savedLastSync = localStorage.getItem('pam-last-sync');
-    if (savedLastSync) lastSyncAt = parseInt(savedLastSync) || 0;
-  } catch {}
+  try { const savedLastSync = localStorage.getItem('pam-last-sync'); if (savedLastSync) lastSyncAt = parseInt(savedLastSync) || 0; } catch {}
 
   if (!window.crypto || !window.crypto.subtle) {
     document.getElementById('lockScreen').innerHTML = `<div class="lock-card"><div class="lock-badge">${ICON.lock}</div><h1 class="lock-title">Secure context required</h1><p class="lock-sub">This app uses the Web Crypto API to encrypt your data. Please open it over <strong>https://</strong> or <strong>localhost</strong>.</p></div>`;
